@@ -1,0 +1,25 @@
+import { db } from "@/db";
+import { order } from "@/db/schema";
+import { eq } from "drizzle-orm";
+import type { Context } from "@/server/context";
+
+export class DeleteOrderUseCase {
+  constructor(
+    private readonly dbInstance: Context["db"] = db,
+    private readonly _actorId: string = "admin"
+  ) {}
+
+  async execute(id: string) {
+    const [deleted] = await this.dbInstance
+      .update(order)
+      .set({ isDeleted: true, deletedAt: new Date() })
+      .where(eq(order.id, id))
+      .returning({ id: order.id });
+    if (!deleted) {
+      return { success: false as const, error: "Order not found", message: "Order not found" };
+    }
+
+    return { success: true as const, data: undefined };
+  }
+}
+
