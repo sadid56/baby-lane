@@ -51,7 +51,7 @@ export class CreateOrderUseCase {
     }
 
     try {
-      const shipping = input.city === "Dhaka" ? 80 : input.city === "Outside Dhaka" ? 130 : Math.max(input.shippingCost ?? 0, 0);
+      const shipping = input.city === "Rajshahi" ? 70 : input.city === "All Bangladesh" ? 120 : Math.max(input.shippingCost ?? 0, 0);
       let promoDiscount = 0;
       let appliedPromoId: string | null = null;
       let appliedPromoCode: string | null = null;

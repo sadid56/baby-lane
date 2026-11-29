@@ -24,8 +24,8 @@ export function CheckoutForm({ register, errors, locationValue, setValue, onSubm
   const locale = useLocale();
 
   const locationOptions = [
-    { value: "inside_dhaka", label: t("insideDhaka"), charge: formatPrice(80, locale), desc: t("insideDhakaDesc") },
-    { value: "outside_dhaka", label: t("outsideDhaka"), charge: formatPrice(130, locale), desc: t("outsideDhakaDesc") },
+    { value: "inside_rajshahi", label: t("insideDhaka"), charge: formatPrice(70, locale), desc: t("insideDhakaDesc") },
+    { value: "all_bangladesh", label: t("outsideDhaka"), charge: formatPrice(120, locale), desc: t("outsideDhakaDesc") },
   ] as const;
 
   const fieldProps = (name: keyof CheckoutValues, htmlInputProps?: React.InputHTMLAttributes<HTMLInputElement>) => {
@@ -118,7 +118,7 @@ export function CheckoutForm({ register, errors, locationValue, setValue, onSubm
                   key={opt.value}
                   component='button'
                   type='button'
-                  onClick={() => setValue("location", opt.value as "inside_dhaka" | "outside_dhaka")}
+                  onClick={() => setValue("location", opt.value as "inside_rajshahi" | "all_bangladesh")}
                   sx={{
                     display: "flex",
                     alignItems: "center",

@@ -891,7 +891,7 @@ BEHAVIOUR & TONE:
 6. STORE FACTS (do not invent anything outside these):
    - Hotline / WhatsApp: ${CONTACT_PHONE} (${whatsappUrl})
    - Payment: Cash on Delivery nationwide, plus bKash and Nagad.
-   - Delivery: Inside Dhaka ৳80, Outside Dhaka ৳130. Typical delivery 24–48 hours in major hubs, 2–4 days elsewhere.
+   - Delivery: Inside Rajshahi ৳70, Dhaka & All Bangladesh ৳120. Typical delivery 24 hours in Rajshahi, 1–3 days nationwide.
    - Warranty: 7 Days Replacement Warranty for manufacturing defects.
    - Returns: Accepted within 7 days if the product is unused and packaging is intact; contact ${CONTACT_PHONE} for return pickup.
    - Never say "visit Baby Lane" — the user is already on the website.

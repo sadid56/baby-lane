@@ -479,7 +479,7 @@ function CheckoutPageContent() {
       name: "",
       phone: "",
       address: "",
-      location: "inside_dhaka",
+      location: "inside_rajshahi",
     },
   });
 
@@ -526,7 +526,7 @@ function CheckoutPageContent() {
   );
   const discountAmount = Math.max(originalSubtotal - activeSubtotal, 0);
   const promoDiscount = appliedPromo?.discountAmount ?? 0;
-  const deliveryCharge = locationValue === "inside_dhaka" ? 80 : 130;
+  const deliveryCharge = locationValue === "inside_rajshahi" ? 70 : 120;
   const totalAmount = Math.max(activeSubtotal - promoDiscount, 0) + deliveryCharge;
 
   const firstItem = productsToOrder[0];
@@ -582,7 +582,7 @@ function CheckoutPageContent() {
         customerName: data.name,
         phoneNumber: data.phone,
         address: data.address,
-        city: data.location === "inside_dhaka" ? "Dhaka" : "Outside Dhaka",
+        city: data.location === "inside_rajshahi" ? "Rajshahi" : "All Bangladesh",
         items: orderItems,
         totalAmount,
         shippingCost: deliveryCharge,

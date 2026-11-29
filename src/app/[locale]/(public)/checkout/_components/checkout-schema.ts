@@ -9,7 +9,7 @@ export const getCheckoutSchema = (t?: (key: string) => string) =>
       .min(11, t ? t("phoneInvalid") : "Valid 11-digit mobile number required")
       .max(11, t ? t("phoneInvalid") : "Valid 11-digit mobile number required"),
     address: z.string().min(10, t ? t("addressMin") : "Full delivery address required"),
-    location: z.enum(["inside_dhaka", "outside_dhaka"], {
+    location: z.enum(["inside_rajshahi", "all_bangladesh"], {
       message: t ? t("deliveryAreaRequired") : "Please select delivery area",
     }),
   });
