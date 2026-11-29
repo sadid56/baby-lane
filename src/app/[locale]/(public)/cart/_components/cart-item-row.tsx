@@ -2,8 +2,8 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
-import Box from "@mui/material/Box";
-import Typography from "@mui/material/Typography";
+import { Box } from "@/components/ui/box";
+import { Typography } from "@/components/ui/typography";
 import { IconButton } from "@/components/ui/icon-button";
 import RemoveIcon from "@mui/icons-material/Remove";
 import AddIcon from "@mui/icons-material/Add";
@@ -37,7 +37,7 @@ export default function CartItemRow({ item, isLast, onUpdateQty, onRemove }: Car
     <Box
       sx={{
         p: { xs: 1.5, sm: 2.5 },
-        borderBottom: isLast ? "none" : `1px solid ${tokens.borderSubtle}`,
+        borderBottom: isLast ? "none" : tokens.borderLineSubtle,
       }}
     >
       {/* Desktop View */}
@@ -49,22 +49,17 @@ export default function CartItemRow({ item, isLast, onUpdateQty, onRemove }: Car
           gap: 2,
         }}
       >
-        <Box sx={{ display: "flex", alignItems: "center", gap: 2, minWidth: 0 }}>
-          <Box
+        <Box variant="row" sx={{ gap: 2, minWidth: 0 }}>
+          <Box variant="center"
             component={Link}
             href={href}
-            sx={{
-              width: 64,
+            sx={{ width: 64,
               height: 64,
               borderRadius: "8px",
               bgcolor: tokens.bgCanvas,
-              border: `1px solid ${tokens.borderDefault}`,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
+              border: tokens.borderLine,
               overflow: "hidden",
-              flexShrink: 0,
-            }}
+              flexShrink: 0 }}
           >
             {imgSrc ? (
               <Box
@@ -121,7 +116,7 @@ export default function CartItemRow({ item, isLast, onUpdateQty, onRemove }: Car
             sx={{
               display: "inline-flex",
               alignItems: "center",
-              border: `1px solid ${tokens.borderDefault}`,
+              border: tokens.borderLine,
               borderRadius: "6px",
               bgcolor: tokens.bgPanel,
             }}
@@ -195,21 +190,16 @@ export default function CartItemRow({ item, isLast, onUpdateQty, onRemove }: Car
 
       {/* Mobile View */}
       <Box sx={{ display: { xs: "flex", sm: "none" }, gap: 1.5 }}>
-        <Box
+        <Box variant="center"
           component={Link}
           href={href}
-          sx={{
-            width: 72,
+          sx={{ width: 72,
             height: 72,
             borderRadius: "8px",
             bgcolor: tokens.bgCanvas,
-            border: `1px solid ${tokens.borderDefault}`,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
+            border: tokens.borderLine,
             overflow: "hidden",
-            flexShrink: 0,
-          }}
+            flexShrink: 0 }}
         >
           {imgSrc ? (
             <Box
@@ -222,7 +212,7 @@ export default function CartItemRow({ item, isLast, onUpdateQty, onRemove }: Car
             <Inventory2OutlinedIcon sx={{ fontSize: 24, color: tokens.textDisabled }} />
           )}
         </Box>
-        <Box sx={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
+        <Box variant="stack" sx={{ flex: 1, minWidth: 0, justifyContent: "space-between" }}>
           <Box sx={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 1 }}>
             <Typography
               component={Link}
@@ -251,7 +241,7 @@ export default function CartItemRow({ item, isLast, onUpdateQty, onRemove }: Car
             </IconButton>
           </Box>
 
-          <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", mt: 1 }}>
+          <Box variant="rowBetween" sx={{ mt: 1 }}>
             <Box>
               <Typography sx={{ fontSize: 14, fontWeight: 800, color: tokens.textPrimary }}>
                 {formatPrice(lineTotal, locale)}
@@ -267,7 +257,7 @@ export default function CartItemRow({ item, isLast, onUpdateQty, onRemove }: Car
               sx={{
                 display: "inline-flex",
                 alignItems: "center",
-                border: `1px solid ${tokens.borderDefault}`,
+                border: tokens.borderLine,
                 borderRadius: "6px",
               }}
             >

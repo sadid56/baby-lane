@@ -1,6 +1,6 @@
 import React, { type ComponentType, type ReactNode } from "react";
-import Box from "@mui/material/Box";
-import Typography from "@mui/material/Typography";
+import { Box } from "@/components/ui/box";
+import { Typography } from "@/components/ui/typography";
 import { type SxProps, type Theme } from "@mui/material";
 import { Card } from "@/components/ui/card";
 import { tokens } from "@/theme/theme";
@@ -36,8 +36,6 @@ export function StatsCard({
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          border: "none",
-          boxShadow: "none",
         },
         ...(Array.isArray(sx) ? sx : sx ? [sx] : []),
       ]}

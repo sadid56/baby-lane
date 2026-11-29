@@ -1,7 +1,7 @@
 "use client";
 
-import Box from "@mui/material/Box";
-import Typography from "@mui/material/Typography";
+import { Box } from "@/components/ui/box";
+import { Typography } from "@/components/ui/typography";
 import {
   Modal,
   ModalTitle,
@@ -86,13 +86,8 @@ export function OrderDetailsModal({ open, onOpenChange, order, onStatusChange }:
     >
       {/* Header */}
       <ModalTitle sx={{ pb: 1.5 }}>
-        <Box
-          sx={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            gap: 1.5,
-          }}
+        <Box variant="rowBetween"
+          sx={{ gap: 1.5 }}
         >
           <Typography
             component='h2'
@@ -104,7 +99,7 @@ export function OrderDetailsModal({ open, onOpenChange, order, onStatusChange }:
           >
             Order Details
           </Typography>
-          <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+          <Box variant="row" sx={{ gap: 1 }}>
             <FormControl size='small' sx={{ minWidth: { xs: 120, sm: 140 } }}>
               <Select
                 value={order.status}
@@ -133,7 +128,7 @@ export function OrderDetailsModal({ open, onOpenChange, order, onStatusChange }:
       </ModalTitle>
 
       <ModalContent dividers>
-        <Box sx={{ display: "flex", flexDirection: "column", gap: 3, pt: 1 }}>
+        <Box variant="stack" sx={{ gap: 3, pt: 1 }}>
           {/* Customer info + Order stats */}
           <Box
             sx={{
@@ -145,7 +140,7 @@ export function OrderDetailsModal({ open, onOpenChange, order, onStatusChange }:
             {/* Customer info */}
             <Box>
               <Typography sx={sectionTitleSx}>Customer info</Typography>
-              <Box sx={{ display: "flex", flexDirection: "column", gap: 1 }}>
+              <Box variant="stack" sx={{ gap: 1 }}>
                 <Box sx={infoRowSx}>
                   <PersonOutlineIcon sx={{ fontSize: 16, color: tokens.primary }} />
                   <Box component='span' sx={{ fontWeight: 600 }}>
@@ -170,7 +165,7 @@ export function OrderDetailsModal({ open, onOpenChange, order, onStatusChange }:
             {/* Order stats */}
             <Box>
               <Typography sx={sectionTitleSx}>Order stats</Typography>
-              <Box sx={{ display: "flex", flexDirection: "column", gap: 1 }}>
+              <Box variant="stack" sx={{ gap: 1 }}>
                 <Box sx={infoRowSx}>
                   <ScheduleIcon sx={{ fontSize: 16, color: tokens.primary }} />
                   <Box component='span'>{format(new Date(order.createdAt), "PPP p")}</Box>
@@ -209,13 +204,9 @@ export function OrderDetailsModal({ open, onOpenChange, order, onStatusChange }:
 
           {/* Products table */}
           <Box>
-            <Box
-              sx={{
-                display: "flex",
-                alignItems: "center",
-                gap: 1,
-                mb: 1.5,
-              }}
+            <Box variant="row"
+              sx={{ gap: 1,
+                mb: 1.5 }}
             >
               <LocalMallOutlinedIcon sx={{ fontSize: 16, color: tokens.primary }} />
               <Typography component='h3' sx={{ ...sectionTitleSx, mb: 0 }}>
@@ -288,7 +279,7 @@ export function OrderDetailsModal({ open, onOpenChange, order, onStatusChange }:
                       }}
                     >
                       <Box component='td' sx={{ px: { xs: 1.25, sm: 2 }, py: 1.5 }}>
-                        <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
+                        <Box variant="row" sx={{ gap: 1.5 }}>
                           {Boolean(item.image) && (
                             <Box
                               component='img'
@@ -407,20 +398,16 @@ export function OrderDetailsModal({ open, onOpenChange, order, onStatusChange }:
 
             {order.whatsappMessage && (
               <Box>
-                <Box
+                <Box variant="row"
                   component='h4'
-                  sx={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: 0.5,
+                  sx={{ gap: 0.5,
                     fontSize: 11,
                     fontWeight: 700,
                     textTransform: "uppercase",
                     letterSpacing: "0.15em",
                     color: "text.secondary",
                     m: 0,
-                    mb: 1,
-                  }}
+                    mb: 1 }}
                 >
                   <ChatBubbleOutlineIcon sx={{ fontSize: 12 }} />
                   Whatsapp preview

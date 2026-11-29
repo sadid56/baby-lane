@@ -9,7 +9,7 @@ import MuiDialogActions, { type DialogActionsProps as MuiDialogActionsProps } fr
 import MuiFade, { type FadeProps as MuiFadeProps } from "@mui/material/Fade";
 import MuiSlide, { type SlideProps as MuiSlideProps } from "@mui/material/Slide";
 import MuiCollapse, { type CollapseProps as MuiCollapseProps } from "@mui/material/Collapse";
-import Box, { type BoxProps } from "@mui/material/Box";
+import { Box, type BoxProps } from "@/components/ui/box";
 import CloseIcon from "@mui/icons-material/Close";
 import { useTheme } from "@mui/material/styles";
 import useMediaQuery from "@mui/material/useMediaQuery";
@@ -52,7 +52,7 @@ export function Modal({
               bgcolor: tokens.bgPanel,
               color: tokens.textPrimary,
               backgroundImage: "none",
-              border: isFullScreen ? "none" : `1px solid ${tokens.borderDefault}`,
+              border: isFullScreen ? "none" : tokens.borderLine,
               boxShadow: isFullScreen ? "none" : tokens.elevation3,
               position: "relative",
               display: "flex",
@@ -171,7 +171,7 @@ export function ModalActions({ sx, ...props }: MuiDialogActionsProps) {
 }
 
 export function ModalHeader({ sx, ...props }: BoxProps) {
-  return <Box sx={{ display: "flex", flexDirection: "column", gap: 1, p: 1, ...sx }} {...props} />;
+  return <Box variant="stack" sx={{ gap: 1, p: 1, ...sx }} {...props} />;
 }
 
 export function ModalClose({ onClick, children, ...props }: React.ComponentProps<typeof IconButton>) {

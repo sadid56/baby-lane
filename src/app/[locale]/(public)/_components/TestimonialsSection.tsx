@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import Box from "@mui/material/Box";
-import Typography from "@mui/material/Typography";
+import { Box } from "@/components/ui/box";
+import { Typography } from "@/components/ui/typography";
 import { Skeleton } from "@/components/ui/skeleton";
 import StarRoundedIcon from "@mui/icons-material/StarRounded";
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
@@ -32,7 +32,7 @@ function TestimonialSkeleton() {
         minHeight: 220,
       }}
     >
-      <Box sx={{ display: "flex", alignItems: "center", gap: 0.75, mb: 2 }}>
+      <Box variant="row" sx={{ gap: 0.75, mb: 2 }}>
         <Skeleton animation="wave" width={100} height={20} />
       </Box>
       <Box sx={{ flex: 1, mb: 2.5 }}>
@@ -40,7 +40,7 @@ function TestimonialSkeleton() {
         <Skeleton animation="wave" width="90%" height={16} sx={{ mb: 0.75 }} />
         <Skeleton animation="wave" width="70%" height={16} />
       </Box>
-      <Box sx={{ display: "flex", alignItems: "center", gap: 1.5, pt: 2, borderTop: `1px solid ${tokens.borderSubtle}` }}>
+      <Box variant="row" sx={{ gap: 1.5, pt: 2, borderTop: tokens.borderLineSubtle }}>
         <Skeleton animation="wave" variant="circular" width={44} height={44} />
         <Box sx={{ flex: 1 }}>
           <Skeleton animation="wave" width="50%" height={16} sx={{ mb: 0.5 }} />
@@ -106,15 +106,7 @@ export function TestimonialsSection() {
           >
             {t("testimonialsBadge")}
           </Typography>
-          <Typography
-            component="h2"
-            sx={{
-              fontWeight: 800,
-              fontSize: { xs: "1.5rem", sm: "1.85rem", md: "2.1rem" },
-              color: tokens.textPrimary,
-              letterSpacing: "-0.02em",
-            }}
-          >
+          <Typography component="h2" preset="sectionTitle">
             {t("testimonialsTitle")}
           </Typography>
         </Box>
@@ -127,7 +119,7 @@ export function TestimonialsSection() {
               size="small"
               sx={{
                 bgcolor: tokens.bgPanel,
-                border: `1px solid ${tokens.borderDefault}`,
+                border: tokens.borderLine,
                 color: tokens.textPrimary,
                 p: 0.75,
                 transition: "all 0.15s ease",
@@ -145,7 +137,7 @@ export function TestimonialsSection() {
               size="small"
               sx={{
                 bgcolor: tokens.bgPanel,
-                border: `1px solid ${tokens.borderDefault}`,
+                border: tokens.borderLine,
                 color: tokens.textPrimary,
                 p: 0.75,
                 transition: "all 0.15s ease",
@@ -207,15 +199,11 @@ export function TestimonialsSection() {
               />
 
               {/* Top Row: Stars rating */}
-              <Box
-                sx={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 0.75,
+              <Box variant="row"
+                sx={{ gap: 0.75,
                   mb: 2,
                   position: "relative",
-                  zIndex: 1,
-                }}
+                  zIndex: 1 }}
               >
                 <Box sx={{ display: "flex", gap: 0.25 }}>
                   {Array.from({ length: Math.min(Math.max(review.rating, 1), 5) }).map((_, idx) => (
@@ -255,16 +243,12 @@ export function TestimonialsSection() {
               </Box>
 
               {/* Bottom Row: Customer Info & Location */}
-              <Box
-                sx={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 1.5,
+              <Box variant="row"
+                sx={{ gap: 1.5,
                   pt: 2,
-                  borderTop: `1px solid ${tokens.borderSubtle}`,
+                  borderTop: tokens.borderLineSubtle,
                   position: "relative",
-                  zIndex: 1,
-                }}
+                  zIndex: 1 }}
               >
                 <Avatar
                   src={getAssetUrl(review.avatar) || "/images/default.png"}
@@ -289,7 +273,7 @@ export function TestimonialsSection() {
                   >
                     {review.name}
                   </Typography>
-                  <Box sx={{ display: "flex", alignItems: "center", gap: 0.75, mt: 0.35 }}>
+                  <Box variant="row" sx={{ gap: 0.75, mt: 0.35 }}>
                     <Typography
                       sx={{
                         fontSize: 12,

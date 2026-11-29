@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import Typography, { type TypographyProps } from "@mui/material/Typography";
+import { Typography, type TypographyProps } from "@/components/ui/typography";
 import { tokens } from "@/theme/theme";
 
 export interface LabelProps extends TypographyProps<"label"> {

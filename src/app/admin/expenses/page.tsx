@@ -5,8 +5,8 @@ import { useForm, type Resolver } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { format } from "date-fns";
 
-import Box from "@mui/material/Box";
-import Typography from "@mui/material/Typography";
+import { Box } from "@/components/ui/box";
+import { Typography } from "@/components/ui/typography";
 
 import {
   Button,
@@ -88,7 +88,7 @@ export default function ExpenseSummaryPage() {
   );
 
   return (
-    <Box sx={{ display: "flex", flexDirection: "column", gap: 3 }}>
+    <Box variant="stack" sx={{ gap: 3 }}>
       {/* Dashboard Header */}
       <DashboardHeader
         title="Expenses"
@@ -232,7 +232,7 @@ export default function ExpenseSummaryPage() {
       </Card>
 
       {/* Recent Expenses */}
-      <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
+      <Box variant="stack" sx={{ gap: 2 }}>
         <Typography component="h3" sx={{ fontSize: "1.05rem", fontWeight: 700, color: "text.primary" }}>
           Recent Expenses
         </Typography>

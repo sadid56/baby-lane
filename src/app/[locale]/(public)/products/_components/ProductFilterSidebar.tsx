@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useEffect, useMemo, useRef, useState } from "react";
-import Box from "@mui/material/Box";
-import Typography from "@mui/material/Typography";
+import { useEffect, useRef, useState, type ReactNode, type SyntheticEvent } from "react";
+import { Box } from "@/components/ui/box";
+import { Typography } from "@/components/ui/typography";
 import Collapse from "@mui/material/Collapse";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
@@ -62,13 +62,47 @@ export interface ProductFilterSidebarProps {
 }
 
 const MAX_SLIDER_PRICE = 10000;
+const EMPTY_BRANDS: BrandItem[] = [];
 
-const PRICE_PRESETS = [
-  { label: "Under ৳1,000", min: null, max: 1000 },
-  { label: "৳1,000 - ৳3,000", min: 1000, max: 3000 },
-  { label: "৳3,000 - ৳10,000", min: 3000, max: 10000 },
-  { label: "৳10,000+", min: 10000, max: null },
-] as const;
+const PRICE_PRESETS: ReadonlyArray<{ min: number | null; max: number | null }> = [
+  { min: null, max: 1000 },
+  { min: 1000, max: 3000 },
+  { min: 3000, max: 10000 },
+  { min: 10000, max: null },
+];
+
+const fmtNum = (n: number, locale: string) => (locale === "bn" ? toBengaliNumber(n) : n.toLocaleString("en-US"));
+
+const toSliderValue = (min: number | null, max: number | null): [number, number] => [
+  min !== null && min >= 0 ? min : 0,
+  max !== null && max > 0 ? max : MAX_SLIDER_PRICE,
+];
+
+const matchesPricePreset = (
+  preset: { min: number | null; max: number | null },
+  minPrice: number | null,
+  maxPrice: number | null,
+): boolean => {
+  const presetMin = preset.min ?? 0;
+  const presetMax = preset.max ?? MAX_SLIDER_PRICE;
+  const currentMin = minPrice ?? 0;
+  const currentMax = maxPrice ?? MAX_SLIDER_PRICE;
+  return presetMin === currentMin && presetMax === currentMax;
+};
+
+const presetLabel = (preset: { min: number | null; max: number | null }, locale: string): string => {
+  if (preset.min === null) return `Under ৳${fmtNum(preset.max!, locale)}`;
+  if (preset.max === null) return `৳${fmtNum(preset.min, locale)}+`;
+  return `৳${fmtNum(preset.min, locale)} - ৳${fmtNum(preset.max, locale)}`;
+};
+
+const focusRingSx = {
+  "&:focus-visible": {
+    outline: "2px solid",
+    outlineColor: tokens.primary,
+    outlineOffset: 2,
+  },
+};
 
 const sectionCardSx = {
   bgcolor: "#FFFFFF",
@@ -91,6 +125,7 @@ const sectionHeaderSx = {
   width: "100%",
   cursor: "pointer",
   userSelect: "none" as const,
+  ...focusRingSx,
 };
 
 const sectionTitleSx = {
@@ -99,19 +134,142 @@ const sectionTitleSx = {
   color: tokens.textPrimary,
 };
 
+const brandRowSx = (checked: boolean) => ({
+  all: "unset" as const,
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "space-between",
+  width: "100%",
+  cursor: "pointer",
+  userSelect: "none" as const,
+  px: 0.75,
+  py: 0.25,
+  borderRadius: "8px",
+  bgcolor: checked ? "rgba(232, 74, 138, 0.08)" : "transparent",
+  transition: "background-color 0.15s ease",
+  "&:hover": {
+    bgcolor: checked ? "rgba(232, 74, 138, 0.12)" : "rgba(0, 0, 0, 0.02)",
+  },
+  ...focusRingSx,
+});
+
+const ratingRowSx = (active: boolean) => ({
+  all: "unset" as const,
+  display: "flex",
+  alignItems: "center",
+  width: "100%",
+  gap: 0.75,
+  cursor: "pointer",
+  px: 1,
+  py: 0.35,
+  borderRadius: "8px",
+  bgcolor: active ? "rgba(232, 74, 138, 0.12)" : "#F8FAFC",
+  border: `1px solid ${active ? "rgba(232, 74, 138, 0.3)" : "rgba(0, 0, 0, 0.04)"}`,
+  ...focusRingSx,
+});
+
+const toggleRowSx = {
+  all: "unset" as const,
+  display: "flex",
+  alignItems: "center",
+  width: "100%",
+  gap: 0.75,
+  cursor: "pointer",
+  px: 0.5,
+  py: 0.25,
+  ...focusRingSx,
+};
+
+const linkButtonSx = {
+  background: "none",
+  border: "none",
+  color: tokens.primary,
+  fontSize: "0.75rem",
+  fontWeight: 600,
+  cursor: "pointer",
+  p: 0,
+  px: 0.75,
+  "&:hover": { textDecoration: "underline" },
+  ...focusRingSx,
+};
+
+const promoCardSx = {
+  position: "relative",
+  borderRadius: "14px",
+  overflow: "hidden",
+  bgcolor: "#07131F",
+  backgroundImage: "radial-gradient(at 100% 100%, rgba(232, 74, 138, 0.35) 0px, transparent 60%)",
+  border: "1px solid rgba(232, 74, 138, 0.25)",
+  p: 1.5,
+  color: "#FFFFFF",
+  mt: 0.5,
+};
+
+const presetButtonSx = {
+  fontSize: "0.6875rem",
+  py: 0.45,
+  px: 0.75,
+  minHeight: 28,
+  whiteSpace: "nowrap",
+  justifyContent: "center",
+};
+
+const headerBarSx = (isMobile: boolean) => ({
+  bgcolor: "#0B131D",
+  color: "#FFFFFF",
+  borderRadius: isMobile ? 0 : "14px",
+  p: isMobile ? 1.75 : 1.5,
+  px: 2,
+  border: "none",
+  borderBottom: isMobile ? "1px solid rgba(232, 74, 138, 0.2)" : "none",
+  boxShadow: "0 2px 8px rgba(0, 0, 0, 0.05)",
+  position: isMobile ? "sticky" : "static",
+  top: 0,
+  zIndex: 10,
+  flexShrink: 0,
+  touchAction: isMobile ? "none" : "auto",
+});
+
+const bodySx = (isMobile: boolean) => ({
+  gap: 1.25,
+  p: isMobile ? 1.5 : 0,
+  pb: isMobile ? 3 : 0,
+  flexGrow: isMobile ? 1 : 0,
+  flexShrink: isMobile ? 1 : 0,
+  flexBasis: isMobile ? "0px" : "auto",
+  minHeight: 0,
+  overflowY: isMobile ? "auto" : "visible",
+  overscrollBehavior: "contain",
+  WebkitOverflowScrolling: "touch",
+  touchAction: "pan-y",
+});
+
+const mobileFooterSx = {
+  flexShrink: 0,
+  bgcolor: "#FFFFFF",
+  borderTop: tokens.borderLine,
+  p: 1.5,
+  px: 2,
+  pb: "max(14px, env(safe-area-inset-bottom, 14px))",
+  gap: 1.25,
+  boxShadow: "0 -4px 16px rgba(15, 23, 42, 0.08)",
+  zIndex: 10,
+  touchAction: "none",
+};
+
 interface FilterSectionProps {
   title: string;
-  icon?: React.ReactNode;
+  icon?: ReactNode;
   open: boolean;
   onToggle: () => void;
-  children: React.ReactNode;
+  children: ReactNode;
 }
 
 function FilterSection({ title, icon, open, onToggle, children }: FilterSectionProps) {
   return (
     <Box sx={sectionCardSx}>
       <Box component='button' type='button' onClick={onToggle} aria-expanded={open} sx={{ ...sectionHeaderSx, mb: open ? 0.75 : 0 }}>
-        <Box sx={{ display: "flex", alignItems: "center", gap: 0.75 }}>
+        <Box variant='row' sx={{ gap: 0.75 }}>
           {icon}
           <Typography sx={sectionTitleSx}>{title}</Typography>
         </Box>
@@ -126,17 +284,19 @@ function FilterSection({ title, icon, open, onToggle, children }: FilterSectionP
   );
 }
 
-function matchesPricePreset(
-  preset: { min: number | null; max: number | null },
-  minPrice: number | null,
-  maxPrice: number | null,
-  maxSlider: number,
-): boolean {
-  const presetMin = preset.min ?? 0;
-  const presetMax = preset.max ?? maxSlider;
-  const currentMin = minPrice ?? 0;
-  const currentMax = maxPrice ?? maxSlider;
-  return presetMin === currentMin && presetMax === currentMax;
+interface ToggleRowProps {
+  label: string;
+  checked: boolean;
+  onToggle: () => void;
+}
+
+function ToggleRow({ label, checked, onToggle }: ToggleRowProps) {
+  return (
+    <Box component='button' type='button' role='checkbox' aria-checked={checked} onClick={onToggle} sx={toggleRowSx}>
+      <Checkbox checked={checked} size='small' tabIndex={-1} sx={{ pointerEvents: "none" }} />
+      <Typography sx={{ fontSize: "0.8125rem", color: tokens.textPrimary }}>{label}</Typography>
+    </Box>
+  );
 }
 
 export function ProductFilterSidebar({
@@ -148,7 +308,7 @@ export function ProductFilterSidebar({
   onPriceChange,
   brand,
   onBrandChange,
-  brands = [],
+  brands = EMPTY_BRANDS,
   inStock,
   onInStockChange,
   onSale,
@@ -171,24 +331,30 @@ export function ProductFilterSidebar({
     rating: false,
     availability: false,
   });
-  const toggle = (key: keyof typeof open) => setOpen((o) => ({ ...o, [key]: !o[key] }));
-
   const [showAllBrands, setShowAllBrands] = useState(false);
-
   const draggingRef = useRef(false);
-  const [sliderVal, setSliderVal] = useState<number[]>([
-    minPrice !== null && minPrice >= 0 ? minPrice : 0,
-    maxPrice !== null && maxPrice > 0 ? maxPrice : MAX_SLIDER_PRICE,
-  ]);
+  const [sliderVal, setSliderVal] = useState<number[]>(() => toSliderValue(minPrice, maxPrice));
 
   useEffect(() => {
     if (draggingRef.current) return;
-    const next: [number, number] = [
-      minPrice !== null && minPrice >= 0 ? minPrice : 0,
-      maxPrice !== null && maxPrice > 0 ? maxPrice : MAX_SLIDER_PRICE,
-    ];
+    const next = toSliderValue(minPrice, maxPrice);
     setSliderVal((prev) => (prev[0] === next[0] && prev[1] === next[1] ? prev : next));
   }, [minPrice, maxPrice]);
+
+  const toggle = (key: keyof typeof open) => setOpen((o) => ({ ...o, [key]: !o[key] }));
+
+  const brandLower = brand.toLowerCase();
+  const filteredBrands = showAllBrands ? brands : brands.slice(0, 5);
+
+  const closeIfMobile = () => {
+    if (isMobileDrawer) onCloseMobileDrawer?.();
+  };
+
+  const handleClearAll = () => {
+    setShowAllBrands(false);
+    onClearAll();
+    closeIfMobile();
+  };
 
   const handleSliderChange = (_: Event, newValue: number | number[]) => {
     if (!Array.isArray(newValue)) return;
@@ -196,121 +362,72 @@ export function ProductFilterSidebar({
     setSliderVal(newValue);
   };
 
-  const handleSliderCommitted = (_: React.SyntheticEvent | Event, newValue: number | number[]) => {
+  const handleSliderCommitted = (_: SyntheticEvent | Event, newValue: number | number[]) => {
     draggingRef.current = false;
     if (!Array.isArray(newValue)) return;
     const [min, max] = newValue;
     onPriceChange(min > 0 ? min : null, max < MAX_SLIDER_PRICE ? max : null);
   };
 
-  const brandLower = brand.toLowerCase();
-
-  const filteredBrands = useMemo(() => (showAllBrands ? brands : brands.slice(0, 5)), [brands, showAllBrands]);
-
-  const handleClearAll = () => {
-    setShowAllBrands(false);
-    onClearAll();
+  const toggleFlag = (current: boolean | null, set: (v: boolean | null) => void) => {
+    set(current ? null : true);
+    closeIfMobile();
   };
+
+  const categoryValue = categories.some((c) => c.slug === activeCategory) ? activeCategory : "all";
 
   return (
     <Box
+      variant='stack'
       sx={{
-        display: "flex",
-        flexDirection: "column",
         height: isMobileDrawer ? "100%" : "auto",
         maxHeight: isMobileDrawer ? "100%" : "unset",
         overflow: "hidden",
         gap: isMobileDrawer ? 0 : 1.25,
       }}
     >
-      <Box
-        sx={{
-          bgcolor: "#0B131D",
-          color: "#FFFFFF",
-          borderRadius: isMobileDrawer ? 0 : "14px",
-          p: isMobileDrawer ? 1.75 : 1.5,
-          px: 2,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          border: "none",
-          borderBottom: isMobileDrawer ? "1px solid rgba(232, 74, 138, 0.2)" : undefined,
-          boxShadow: "0 2px 8px rgba(0, 0, 0, 0.05)",
-          position: isMobileDrawer ? "sticky" : "static",
-          top: 0,
-          zIndex: 10,
-          flexShrink: 0,
-          touchAction: isMobileDrawer ? "none" : "auto",
-        }}
-      >
-        <Box sx={{ display: "flex", alignItems: "center", gap: 1.25 }}>
+      <Box variant='rowBetween' sx={headerBarSx(isMobileDrawer)}>
+        <Box variant='row' sx={{ gap: 1.25 }}>
           <FilterListRoundedIcon sx={{ fontSize: 20, color: tokens.primary }} />
           <Typography sx={{ fontWeight: 700, fontSize: "0.9375rem", color: "#FFFFFF" }}>{t("filterProducts")}</Typography>
         </Box>
 
-        <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+        <Box variant='row' sx={{ gap: 1 }}>
           {hasActiveFilters && !isMobileDrawer && (
-            <Typography
-              component='button'
-              type='button'
-              onClick={handleClearAll}
-              sx={{
-                background: "none",
-                border: "none",
-                color: tokens.primary,
-                fontSize: "0.8125rem",
-                fontWeight: 600,
-                cursor: "pointer",
-                p: 0,
-                "&:hover": { textDecoration: "underline" },
-              }}
-            >
+            <Typography component='button' type='button' onClick={handleClearAll} sx={{ ...linkButtonSx, fontSize: "0.8125rem" }}>
               {t("clearAll")}
             </Typography>
           )}
 
           {isMobileDrawer && onCloseMobileDrawer && (
-            <IconButton onClick={onCloseMobileDrawer} size='small' color='inherit' aria-label={t("filterProducts")}>
+            <IconButton onClick={onCloseMobileDrawer} size='small' color='inherit' aria-label='Close'>
               <CloseRoundedIcon sx={{ fontSize: 20 }} />
             </IconButton>
           )}
         </Box>
       </Box>
 
-      <Box
-        sx={{
-          display: "flex",
-          flexDirection: "column",
-          gap: 1.25,
-          p: isMobileDrawer ? 1.5 : 0,
-          pb: isMobileDrawer ? 3 : 0,
-          flexGrow: isMobileDrawer ? 1 : 0,
-          flexShrink: isMobileDrawer ? 1 : 0,
-          flexBasis: isMobileDrawer ? "0px" : "auto",
-          minHeight: 0,
-          overflowY: isMobileDrawer ? "auto" : "visible",
-          overscrollBehavior: "contain",
-          WebkitOverflowScrolling: "touch",
-          touchAction: "pan-y",
-        }}
-      >
+      <Box variant='stack' sx={bodySx(isMobileDrawer)}>
         <Box sx={sectionCardSx}>
           <Typography sx={{ ...sectionTitleSx, mb: 0.75 }}>{t("category")}</Typography>
 
           <Select
             size='small'
-            value={categories.some((c) => c.slug === activeCategory) ? activeCategory : "all"}
-            onChange={(e) => onSelectCategory(String(e.target.value))}
+            value={categoryValue}
+            onChange={(e) => {
+              onSelectCategory(String(e.target.value));
+              closeIfMobile();
+            }}
             IconComponent={KeyboardArrowDownRoundedIcon}
             fullWidth
           >
             {categories.map((cat) => {
               const countVal = cat.slug === "all" ? totalProductsCount : cat.count;
-              const formattedCount = countVal != null ? `(${locale === "bn" ? toBengaliNumber(countVal) : countVal.toLocaleString()})` : "";
+              const countLabel = countVal != null ? `(${fmtNum(countVal, locale)})` : "";
               const displayName = cat.slug === "all" ? t("allProducts") : cat.name;
               return (
                 <MenuItem key={cat.slug} value={cat.slug}>
-                  {displayName} {formattedCount}
+                  {displayName} {countLabel}
                 </MenuItem>
               );
             })}
@@ -327,41 +444,49 @@ export function ProductFilterSidebar({
               max={MAX_SLIDER_PRICE}
               step={100}
               valueLabelDisplay='auto'
-              valueLabelFormat={(v) => `৳${locale === "bn" ? toBengaliNumber(v) : v.toLocaleString()}`}
+              valueLabelFormat={(v) => `৳${fmtNum(v, locale)}`}
             />
           </Box>
 
-          <Box sx={{ display: "flex", justifyContent: "space-between", mt: -0.25, mb: 0.75 }}>
+          <Box
+            sx={{
+              display: "flex",
+              justifyContent: "space-between",
+              mt: -0.25,
+              mb: 0.75,
+            }}
+          >
             <Typography sx={{ fontSize: "0.6875rem", color: tokens.textSecondary, fontWeight: 600 }}>
-              ৳{locale === "bn" ? toBengaliNumber(sliderVal[0]) : sliderVal[0].toLocaleString()}
+              ৳{fmtNum(sliderVal[0], locale)}
             </Typography>
             <Typography sx={{ fontSize: "0.6875rem", color: tokens.textSecondary, fontWeight: 600 }}>
-              ৳{locale === "bn" ? toBengaliNumber(sliderVal[1]) : sliderVal[1].toLocaleString()}{sliderVal[1] >= MAX_SLIDER_PRICE ? "+" : ""}
+              ৳{fmtNum(sliderVal[1], locale)}
+              {sliderVal[1] >= MAX_SLIDER_PRICE ? "+" : ""}
             </Typography>
           </Box>
 
-          <Box sx={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 0.75 }}>
-            {PRICE_PRESETS.map((p) => {
-              const isSelected = matchesPricePreset(p, minPrice, maxPrice, MAX_SLIDER_PRICE);
+          <Box
+            sx={{
+              display: "grid",
+              gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
+              gap: 0.75,
+            }}
+          >
+            {PRICE_PRESETS.map((p, i) => {
+              const isSelected = matchesPricePreset(p, minPrice, maxPrice);
               return (
                 <Button
-                  key={p.label}
+                  key={i}
                   variant={isSelected ? "primary" : "outline"}
                   size='sm'
-                  sx={{
-                    fontSize: "0.6875rem",
-                    py: 0.45,
-                    px: 0.75,
-                    minHeight: 28,
-                    whiteSpace: "nowrap",
-                    justifyContent: "center",
-                  }}
+                  sx={presetButtonSx}
                   onClick={() => {
                     setSliderVal([p.min ?? 0, p.max ?? MAX_SLIDER_PRICE]);
                     onPriceChange(p.min, p.max);
+                    closeIfMobile();
                   }}
                 >
-                  {p.label}
+                  {presetLabel(p, locale)}
                 </Button>
               );
             })}
@@ -370,31 +495,24 @@ export function ProductFilterSidebar({
 
         {brands.length > 0 && (
           <FilterSection title={t("brand")} open={open.brand} onToggle={() => toggle("brand")}>
-            <Box sx={{ display: "flex", flexDirection: "column", gap: 0.25, pt: 0.25 }}>
+            <Box variant='stack' sx={{ gap: 0.25, pt: 0.25 }}>
               {filteredBrands.map((b) => {
                 const isChecked = brandLower === b.name.toLowerCase();
                 return (
                   <Box
                     key={b.name}
-                    onClick={() => onBrandChange(isChecked ? "" : b.name)}
-                    sx={{
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "space-between",
-                      cursor: "pointer",
-                      userSelect: "none",
-                      px: 0.75,
-                      py: 0.25,
-                      borderRadius: "8px",
-                      bgcolor: isChecked ? "rgba(232, 74, 138, 0.08)" : "transparent",
-                      transition: "background-color 0.15s ease",
-                      "&:hover": {
-                        bgcolor: isChecked ? "rgba(232, 74, 138, 0.12)" : "rgba(0, 0, 0, 0.02)",
-                      },
+                    component='button'
+                    type='button'
+                    role='checkbox'
+                    aria-checked={isChecked}
+                    onClick={() => {
+                      onBrandChange(isChecked ? "" : b.name);
+                      closeIfMobile();
                     }}
+                    sx={brandRowSx(isChecked)}
                   >
-                    <Box sx={{ display: "flex", alignItems: "center", gap: 0.75 }}>
-                      <Checkbox checked={isChecked} size='small' />
+                    <Box variant='row' sx={{ gap: 0.75 }}>
+                      <Checkbox checked={isChecked} size='small' tabIndex={-1} sx={{ pointerEvents: "none" }} />
                       <Typography
                         sx={{
                           fontSize: "0.8125rem",
@@ -411,24 +529,7 @@ export function ProductFilterSidebar({
               })}
 
               {brands.length > 5 && (
-                <Typography
-                  component='button'
-                  type='button'
-                  onClick={() => setShowAllBrands((v) => !v)}
-                  sx={{
-                    background: "none",
-                    border: "none",
-                    color: tokens.primary,
-                    fontSize: "0.75rem",
-                    fontWeight: 600,
-                    cursor: "pointer",
-                    textAlign: "left",
-                    p: 0,
-                    mt: 0.25,
-                    px: 0.75,
-                    "&:hover": { textDecoration: "underline" },
-                  }}
-                >
+                <Typography component='button' type='button' onClick={() => setShowAllBrands((v) => !v)} sx={linkButtonSx}>
                   {showAllBrands ? `${t("showLess")} ▴` : `${t("showMore")} ▾`}
                 </Typography>
               )}
@@ -442,24 +543,21 @@ export function ProductFilterSidebar({
           open={open.rating}
           onToggle={() => toggle("rating")}
         >
-          <Box sx={{ display: "flex", flexDirection: "column", gap: 0.5, pt: 0.25 }}>
+          <Box variant='stack' sx={{ gap: 0.5, pt: 0.25 }}>
             {[4, 3].map((val) => {
               const isActive = rating === val;
               return (
                 <Box
                   key={val}
-                  onClick={() => onRatingChange(isActive ? null : val)}
-                  sx={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: 0.75,
-                    cursor: "pointer",
-                    px: 1,
-                    py: 0.35,
-                    borderRadius: "8px",
-                    bgcolor: isActive ? "rgba(232, 74, 138, 0.12)" : "#F8FAFC",
-                    border: `1px solid ${isActive ? "rgba(232, 74, 138, 0.3)" : "rgba(0, 0, 0, 0.04)"}`,
+                  component='button'
+                  type='button'
+                  role='checkbox'
+                  aria-checked={isActive}
+                  onClick={() => {
+                    onRatingChange(isActive ? null : val);
+                    closeIfMobile();
                   }}
+                  sx={ratingRowSx(isActive)}
                 >
                   <StarRoundedIcon sx={{ fontSize: 16, color: tokens.warning }} />
                   <Typography
@@ -469,7 +567,7 @@ export function ProductFilterSidebar({
                       fontWeight: isActive ? 600 : 400,
                     }}
                   >
-                    {locale === "bn" ? toBengaliNumber(val) : val}.0★ {t("ratingAbove")}
+                    {fmtNum(val, locale)}.0★ {t("ratingAbove")}
                   </Typography>
                 </Box>
               );
@@ -483,74 +581,25 @@ export function ProductFilterSidebar({
           open={open.availability}
           onToggle={() => toggle("availability")}
         >
-          <Box sx={{ display: "flex", flexDirection: "column", gap: 0.25, pt: 0.25 }}>
-            <Box
-              onClick={() => onInStockChange(inStock ? null : true)}
-              sx={{ display: "flex", alignItems: "center", gap: 0.75, cursor: "pointer", px: 0.5, py: 0.25 }}
-            >
-              <Checkbox checked={!!inStock} size='small' />
-              <Typography sx={{ fontSize: "0.8125rem", color: tokens.textPrimary }}>{t("inStockOnly")}</Typography>
-            </Box>
-
-            <Box
-              onClick={() => onOnSaleChange(onSale ? null : true)}
-              sx={{ display: "flex", alignItems: "center", gap: 0.75, cursor: "pointer", px: 0.5, py: 0.25 }}
-            >
-              <Checkbox checked={!!onSale} size='small' />
-              <Typography sx={{ fontSize: "0.8125rem", color: tokens.textPrimary }}>{t("onSale")}</Typography>
-            </Box>
-
-            <Box
-              onClick={() => onFeaturedChange(featured ? null : true)}
-              sx={{ display: "flex", alignItems: "center", gap: 0.75, cursor: "pointer", px: 0.5, py: 0.25 }}
-            >
-              <Checkbox checked={!!featured} size='small' />
-              <Typography sx={{ fontSize: "0.8125rem", color: tokens.textPrimary }}>{t("featured")}</Typography>
-            </Box>
+          <Box variant='stack' sx={{ gap: 0.25, pt: 0.25 }}>
+            <ToggleRow label={t("inStockOnly")} checked={!!inStock} onToggle={() => toggleFlag(inStock, onInStockChange)} />
+            <ToggleRow label={t("onSale")} checked={!!onSale} onToggle={() => toggleFlag(onSale, onOnSaleChange)} />
+            <ToggleRow label={t("featured")} checked={!!featured} onToggle={() => toggleFlag(featured, onFeaturedChange)} />
           </Box>
         </FilterSection>
 
-        <Box
-          sx={{
-            position: "relative",
-            borderRadius: "14px",
-            overflow: "hidden",
-            bgcolor: "#07131F",
-            backgroundImage: "radial-gradient(at 100% 100%, rgba(232, 74, 138, 0.35) 0px, transparent 60%)",
-            border: "1px solid rgba(232, 74, 138, 0.25)",
-            p: 1.5,
-            color: "#FFFFFF",
-            mt: 0.5,
-          }}
-        >
+        <Box sx={promoCardSx}>
           <Typography sx={{ fontSize: "0.75rem", color: "rgba(255,255,255,0.7)", fontWeight: 500 }}>{t("saveMore")}</Typography>
           <Typography sx={{ fontSize: "0.9375rem", fontWeight: 800, mb: 1, letterSpacing: "-0.01em" }}>{t("shopSmarter")}</Typography>
 
-          <Button component={Link} href='/products?onSale=true' variant='primary' size='sm'>
+          <Button component={Link} href='/products?onSale=true' variant='primary' size='sm' onClick={closeIfMobile}>
             {t("viewDeals")}
           </Button>
         </Box>
-
-        {isMobileDrawer && <Box sx={{ height: 64, flexShrink: 0 }} />}
       </Box>
 
       {isMobileDrawer && onCloseMobileDrawer && (
-        <Box
-          sx={{
-            flexShrink: 0,
-            bgcolor: "#FFFFFF",
-            borderTop: `1px solid ${tokens.borderDefault}`,
-            p: 1.5,
-            px: 2,
-            pb: "max(14px, env(safe-area-inset-bottom, 14px))",
-            display: "flex",
-            alignItems: "center",
-            gap: 1.25,
-            boxShadow: "0 -4px 16px rgba(15, 23, 42, 0.08)",
-            zIndex: 10,
-            touchAction: "none",
-          }}
-        >
+        <Box variant='row' sx={mobileFooterSx}>
           {hasActiveFilters && (
             <Button variant='outline' size='sm' onClick={handleClearAll}>
               {t("reset")}
@@ -558,7 +607,7 @@ export function ProductFilterSidebar({
           )}
           <Box sx={{ flexGrow: 1 }}>
             <Button variant='primary' fullWidth onClick={onCloseMobileDrawer}>
-              {t("viewProducts", { count: locale === "bn" ? toBengaliNumber(totalProductsCount) : totalProductsCount.toLocaleString() })}
+              {t("viewProducts", { count: fmtNum(totalProductsCount, locale) })}
             </Button>
           </Box>
         </Box>

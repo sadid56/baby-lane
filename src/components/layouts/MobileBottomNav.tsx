@@ -4,8 +4,8 @@ import React, { Suspense, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { useLocale } from "next-intl";
 import { Link, usePathname, useRouter } from "@/i18n/routing";
-import Box from "@mui/material/Box";
-import Typography from "@mui/material/Typography";
+import { Box } from "@/components/ui/box";
+import { Typography } from "@/components/ui/typography";
 import Menu from "@mui/material/Menu";
 import { MenuItem } from "@/components/ui/select";
 import { Divider } from "@/components/ui/divider";
@@ -110,7 +110,7 @@ function MobileBottomNavContent() {
           bgcolor: "rgba(255, 255, 255, 0.94)",
           backdropFilter: "blur(16px)",
           WebkitBackdropFilter: "blur(16px)",
-          borderTop: `1px solid ${tokens.borderDefault}`,
+          borderTop: tokens.borderLine,
           boxShadow: "0 -6px 24px rgba(15, 23, 42, 0.06)",
           pb: "env(safe-area-inset-bottom)",
           height: "calc(62px + env(safe-area-inset-bottom))",
@@ -292,7 +292,7 @@ function MobileBottomNavContent() {
               minWidth: 210,
               borderRadius: "14px",
               boxShadow: tokens.elevation3,
-              border: `1px solid ${tokens.borderDefault}`,
+              border: tokens.borderLine,
               mb: 1,
             },
           },

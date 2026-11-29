@@ -4,8 +4,8 @@ import { useMemo } from "react";
 import { format } from "date-fns";
 import { useListQuery } from "@/hooks/use-list-query";
 
-import Box from "@mui/material/Box";
-import Typography from "@mui/material/Typography";
+import { Box } from "@/components/ui/box";
+import { Typography } from "@/components/ui/typography";
 import { InputBase } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Avatar } from "@/components/ui/avatar";
@@ -34,7 +34,7 @@ export default function UsersPage() {
         id: "user",
         header: "User",
         cell: (user) => (
-          <Box sx={{ display: "flex", alignItems: "center", gap: 1.25 }}>
+          <Box variant="row" sx={{ gap: 1.25 }}>
             <Avatar
               src={user.image || undefined}
               alt={user.name || "User"}
@@ -107,7 +107,7 @@ export default function UsersPage() {
   );
 
   return (
-    <Box sx={{ display: "flex", flexDirection: "column", gap: 3 }}>
+    <Box variant="stack" sx={{ gap: 3 }}>
       {/* Dashboard Header */}
       <DashboardHeader
         title='Users'
@@ -115,7 +115,7 @@ export default function UsersPage() {
       />
 
       {/* Search Bar */}
-      <Box sx={{ display: "flex", alignItems: "center", gap: 1, maxWidth: 384 }}>
+      <Box variant="row" sx={{ gap: 1, maxWidth: 384 }}>
         <InputBase
           placeholder='Search users...'
           value={search}

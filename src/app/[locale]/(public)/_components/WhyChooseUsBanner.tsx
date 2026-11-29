@@ -1,8 +1,8 @@
 "use client";
 
 import { Link } from "@/i18n/routing";
-import Box from "@mui/material/Box";
-import Typography from "@mui/material/Typography";
+import { Box } from "@/components/ui/box";
+import { Typography } from "@/components/ui/typography";
 import VerifiedUserOutlinedIcon from "@mui/icons-material/VerifiedUserOutlined";
 import LocalOfferOutlinedIcon from "@mui/icons-material/LocalOfferOutlined";
 import LocalShippingOutlinedIcon from "@mui/icons-material/LocalShippingOutlined";
@@ -51,7 +51,7 @@ export function WhyChooseUsBanner() {
         sx={{
           bgcolor: tokens.bgDarkSurface,
           borderRadius: { xs: "20px", md: "28px" },
-          border: `1px solid ${tokens.borderDark}`,
+          border: tokens.borderLineDark,
           p: { xs: 3, md: 4, lg: 5 },
           display: "grid",
           gridTemplateColumns: { xs: "1fr", md: "0.85fr 1fr 1fr", lg: "0.8fr 1.1fr 1.1fr" },
@@ -84,7 +84,7 @@ export function WhyChooseUsBanner() {
             borderRadius: "18px",
             overflow: "hidden",
             position: "relative",
-            border: `1px solid ${tokens.borderDarkSubtle}`,
+            border: tokens.borderLineDarkSubtle,
           }}
         >
           <Box
@@ -106,7 +106,7 @@ export function WhyChooseUsBanner() {
         </Box>
 
         {/* 2. Middle: Story & Headline */}
-        <Box sx={{ display: "flex", flexDirection: "column", gap: 1.5 }}>
+        <Box variant="stack" sx={{ gap: 1.5 }}>
           <Typography
             sx={{
               color: tokens.accent,
@@ -189,18 +189,13 @@ export function WhyChooseUsBanner() {
                   gap: 1.75,
                 }}
               >
-                <Box
-                  sx={{
-                    width: 38,
+                <Box variant="center"
+                  sx={{ width: 38,
                     height: 38,
                     borderRadius: "10px",
                     bgcolor: tokens.primarySubtle,
-                    border: `1px solid ${tokens.borderDarkSubtle}`,
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    flexShrink: 0,
-                  }}
+                    border: tokens.borderLineDarkSubtle,
+                    flexShrink: 0 }}
                 >
                   <Icon sx={{ color: tokens.accent, fontSize: 20 }} />
                 </Box>

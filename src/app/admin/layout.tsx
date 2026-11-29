@@ -1,7 +1,7 @@
 import * as React from "react";
 import { redirect } from "next/navigation";
 import type { Metadata } from "next";
-import Box from "@mui/material/Box";
+import { Box } from "@/components/ui/box";
 import { CircularProgress } from "@/components/ui/spinner";
 
 import { requireAdmin } from "@/lib/auth";
@@ -34,14 +34,9 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     <RootDocumentShell locale="en">
       <React.Suspense
         fallback={
-          <Box
-            sx={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              minHeight: "100vh",
-              bgcolor: tokens.bgCanvas,
-            }}
+          <Box variant="center"
+            sx={{ minHeight: "100vh",
+              bgcolor: tokens.bgCanvas }}
           >
             <CircularProgress size={36} sx={{ color: tokens.primary }} />
           </Box>

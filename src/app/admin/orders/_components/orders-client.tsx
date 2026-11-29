@@ -4,7 +4,7 @@ import { useCallback, useMemo, useState } from "react";
 import { parseAsString } from "nuqs";
 import { format } from "date-fns";
 
-import Box from "@mui/material/Box";
+import { Box } from "@/components/ui/box";
 import {
   Button,
   InputBase,
@@ -238,10 +238,10 @@ export function OrdersClient() {
   );
 
   return (
-    <Box sx={{ display: "flex", flexDirection: "column", gap: 3 }}>
+    <Box variant="stack" sx={{ gap: 3 }}>
       {/* Search & Filter Bar */}
-      <Box sx={{ display: "flex", alignItems: "center", gap: 2, flexWrap: "wrap" }}>
-        <Box sx={{ display: "flex", alignItems: "center", flex: 1, maxWidth: 384 }}>
+      <Box variant="row" sx={{ gap: 2, flexWrap: "wrap" }}>
+        <Box variant="row" sx={{ flex: 1, maxWidth: 384 }}>
           <InputBase
             placeholder='Search name, phone, or address...'
             value={search}

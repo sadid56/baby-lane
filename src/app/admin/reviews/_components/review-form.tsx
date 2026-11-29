@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useForm, type Resolver } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
-import Box from "@mui/material/Box";
+import { Box } from "@/components/ui/box";
 import { Button } from "@/components/ui/button";
 import { TextField } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -142,15 +142,11 @@ export function ReviewForm({ initialData, onSuccess }: ReviewFormProps) {
 
   return (
     <Form {...form}>
-      <Box
+      <Box variant="stack"
         component='form'
         onSubmit={form.handleSubmit(onSubmit)}
-        sx={{
-          display: "flex",
-          flexDirection: "column",
-          gap: 2,
-          pb: 2,
-        }}
+        sx={{ gap: 2,
+          pb: 2 }}
       >
         <FormField
           control={form.control}
@@ -192,7 +188,7 @@ export function ReviewForm({ initialData, onSuccess }: ReviewFormProps) {
         {/* Profile Photo */}
         <Box>
           <Label sx={{ mb: 0.75, display: "block" }}>Profile Photo (Optional)</Label>
-          <Box sx={{ display: "flex", flexDirection: "column", gap: 1.25 }}>
+          <Box variant="stack" sx={{ gap: 1.25 }}>
             <FileDropdown
               value={picPreview}
               onFilesSelect={(files) => {

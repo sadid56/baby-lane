@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { format, isFuture, isPast } from "date-fns";
 import { parseAsString } from "nuqs";
-import Box from "@mui/material/Box";
+import { Box } from "@/components/ui/box";
 import Switch from "@mui/material/Switch";
 
 import AddIcon from "@mui/icons-material/Add";
@@ -111,7 +111,7 @@ export default function AdminPromoCodesPage() {
       header: "Promo Code",
       minWidth: 200,
       cell: (row) => (
-        <Box sx={{ display: "flex", alignItems: "center", gap: 1.25 }}>
+        <Box variant="row" sx={{ gap: 1.25 }}>
           <Box
             sx={{
               width: 34,
@@ -219,7 +219,7 @@ export default function AdminPromoCodesPage() {
       cell: (row) => {
         const status = getPromoStatus(row);
         return (
-          <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+          <Box variant="row" sx={{ gap: 1 }}>
             <Badge variant={status.variant}>{status.label}</Badge>
             <Switch
               size='small'
@@ -311,7 +311,7 @@ export default function AdminPromoCodesPage() {
       />
 
       {/* Search & Filter Bar */}
-      <Box sx={{ mb: 2.5, display: "flex", gap: 1.5, flexWrap: "wrap", alignItems: "center" }}>
+      <Box variant="row" sx={{ mb: 2.5, gap: 1.5, flexWrap: "wrap" }}>
         <InputBase
           size='small'
           placeholder='Search promo code or description...'

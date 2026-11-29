@@ -6,8 +6,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
 import dynamic from "next/dynamic";
 
-import Box from "@mui/material/Box";
-import Typography from "@mui/material/Typography";
+import { Box } from "@/components/ui/box";
+import { Typography } from "@/components/ui/typography";
 import Autocomplete from "@mui/material/Autocomplete";
 import Chip from "@mui/material/Chip";
 import { Button } from "@/components/ui/button";
@@ -259,10 +259,10 @@ export function ProductForm({ initialData }: ProductFormProps) {
 
   return (
     <Form {...form}>
-      <Box
+      <Box variant="stack"
         component='form'
         onSubmit={form.handleSubmit(onSubmit)}
-        sx={{ display: "flex", flexDirection: "column", gap: 3.5, width: "100%" }}
+        sx={{ gap: 3.5, width: "100%" }}
       >
         {/* Title & Slug */}
         <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" }, gap: 3 }}>
@@ -449,8 +449,8 @@ export function ProductForm({ initialData }: ProductFormProps) {
         </Box>
 
       {/* Dynamic Key Attributes & Technical Specifications */}
-      <Card sx={{ p: { xs: 2, sm: 2.5 }, display: "flex", flexDirection: "column", gap: 2 }}>
-        <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 1 }}>
+      <Card sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
+        <Box variant="rowBetween" sx={{ flexWrap: "wrap", gap: 1 }}>
           <Box>
             <Typography sx={{ fontSize: 16, fontWeight: 700, color: "text.primary" }}>
               Key Attributes & Technical Specifications
@@ -471,7 +471,7 @@ export function ProductForm({ initialData }: ProductFormProps) {
         </Box>
 
         {/* Suggestion Chips */}
-        <Box sx={{ display: "flex", alignItems: "center", gap: 0.75, flexWrap: "wrap", pt: 0.5 }}>
+        <Box variant="row" sx={{ gap: 0.75, flexWrap: "wrap", pt: 0.5 }}>
           <Typography sx={{ fontSize: 12, fontWeight: 700, color: "text.secondary", mr: 0.5 }}>
             Quick Suggestions:
           </Typography>
@@ -488,7 +488,7 @@ export function ProductForm({ initialData }: ProductFormProps) {
         </Box>
 
         {/* Dynamic Key-Value Rows */}
-        <Box sx={{ display: "flex", flexDirection: "column", gap: 1.25, mt: 0.5 }}>
+        <Box variant="stack" sx={{ gap: 1.25, mt: 0.5 }}>
           {specsList.map((spec, index) => (
             <Box
               key={spec.id}
@@ -566,7 +566,7 @@ export function ProductForm({ initialData }: ProductFormProps) {
           name='inStock'
           render={({ field }) => (
             <FormItem>
-              <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+              <Box variant="rowBetween">
                 <Box>
                   <Typography sx={{ fontSize: 14, fontWeight: 600 }}>Stock Availability</Typography>
                   <Typography variant='caption' sx={{ color: "text.secondary", display: "block", mt: 0.25 }}>
@@ -629,7 +629,7 @@ export function ProductForm({ initialData }: ProductFormProps) {
         render={({ field }) => (
           <FormItem>
             <FormLabel>Tags (Keywords for search)</FormLabel>
-            <Box sx={{ display: "flex", flexDirection: "column", gap: 1.5 }}>
+            <Box variant="stack" sx={{ gap: 1.5 }}>
               <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1 }}>
                 {(field.value || []).map((tag, idx) => (
                   <Badge

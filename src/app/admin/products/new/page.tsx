@@ -2,8 +2,8 @@
 
 import { useRouter } from "next/navigation";
 
-import Box from "@mui/material/Box";
-import Typography from "@mui/material/Typography";
+import { Box } from "@/components/ui/box";
+import { Typography } from "@/components/ui/typography";
 import { Button } from "@/components/ui/button";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 
@@ -13,19 +13,13 @@ export default function CreateProductPage() {
   const router = useRouter();
 
   return (
-    <Box sx={{ display: "flex", flexDirection: "column", gap: 3 }}>
-      <Box sx={{ display: "flex", alignItems: "center", gap: 0.5 }}>
+    <Box variant="stack" sx={{ gap: 3 }}>
+      <Box variant="row" sx={{ gap: 0.5 }}>
         <Button variant='text' disableElevation onClick={() => router.back()} aria-label='Go back'>
           <ArrowBackIcon sx={{ fontSize: 18 }} />
         </Button>
-        <Typography
+        <Typography preset="pageTitle"
           component='h1'
-          sx={{
-            fontSize: 24,
-            fontWeight: 700,
-            letterSpacing: "-0.02em",
-            color: "text.primary",
-          }}
         >
           Create Product
         </Typography>

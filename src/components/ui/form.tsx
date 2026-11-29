@@ -1,8 +1,8 @@
 "use client";
 
 import * as React from "react";
-import Box, { type BoxProps } from "@mui/material/Box";
-import Typography, { type TypographyProps } from "@mui/material/Typography";
+import { Box, type BoxProps } from "@/components/ui/box";
+import { Typography, type TypographyProps } from "@/components/ui/typography";
 import {
   Controller,
   FormProvider,
@@ -77,14 +77,10 @@ function FormItem({ sx, ...props }: BoxProps) {
 
   return (
     <FormItemContext.Provider value={{ id }}>
-      <Box
-        sx={{
-          display: "flex",
-          flexDirection: "column",
-          gap: 0.75,
+      <Box variant="stack"
+        sx={{ gap: 0.75,
           width: "100%",
-          ...sx,
-        }}
+          ...sx }}
         {...props}
       />
     </FormItemContext.Provider>

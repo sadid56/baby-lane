@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
-import Box from "@mui/material/Box";
+import { Box } from "@/components/ui/box";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import ShoppingBagOutlinedIcon from "@mui/icons-material/ShoppingBagOutlined";

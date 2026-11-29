@@ -56,7 +56,7 @@ export function AlertDialog({
               bgcolor: tokens.bgPanel,
               color: tokens.textPrimary,
               backgroundImage: "none",
-              border: `1px solid ${tokens.borderDefault}`,
+              border: tokens.borderLine,
               boxShadow: tokens.elevation3,
             },
             ...(Array.isArray(paperProps.sx)
@@ -80,7 +80,22 @@ export function AlertDialog({
         </DialogContent>
       )}
       {children}
-      <DialogActions sx={{ p: 2, pt: 1, gap: 1 }}>
+      <DialogActions
+        disableSpacing
+        sx={{
+          p: 2,
+          pt: 1,
+          gap: 1,
+          flexWrap: "wrap",
+          "& > button, & > a": {
+            height: { xs: 38, sm: 40 },
+            minHeight: { xs: 38, sm: 40 },
+            px: { xs: 1.75, sm: 2.5 },
+            fontSize: { xs: "0.8rem", sm: "0.88rem" },
+            whiteSpace: "nowrap",
+          },
+        }}
+      >
         <Button variant="outline" onClick={onClose} disabled={loading}>
           {cancelText}
         </Button>

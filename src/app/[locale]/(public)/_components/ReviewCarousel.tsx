@@ -1,7 +1,7 @@
 "use client";
 
-import Box from "@mui/material/Box";
-import Typography from "@mui/material/Typography";
+import { Box } from "@/components/ui/box";
+import { Typography } from "@/components/ui/typography";
 import Container from "@mui/material/Container";
 import { CircularProgress } from "@/components/ui/spinner";
 import { tokens } from "@/theme/theme";
@@ -36,14 +36,10 @@ export function ReviewCarousel() {
       }}
     >
       <Container maxWidth='lg' sx={{ mb: 8, textAlign: "center" }}>
-        <Box
-          sx={{
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
+        <Box variant="stack"
+          sx={{ alignItems: "center",
             gap: 1,
-            mb: 2,
-          }}
+            mb: 2 }}
         >
           <Box sx={{ height: 1, width: 32, bgcolor: tokens.primary, mb: 1 }} />
           <Typography

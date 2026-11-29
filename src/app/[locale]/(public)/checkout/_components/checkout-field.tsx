@@ -1,14 +1,14 @@
 "use client";
 
 import React from "react";
-import Box from "@mui/material/Box";
-import Typography from "@mui/material/Typography";
+import { Box } from "@/components/ui/box";
+import { Typography } from "@/components/ui/typography";
 import { tokens } from "@/theme/theme";
 import { BN } from "./checkout-constants";
 
 export function Field({ label, hint, error, children }: { label: string; hint?: string; error?: string; children: React.ReactNode }) {
   return (
-    <Box sx={{ display: "flex", flexDirection: "column", gap: 0.75 }}>
+    <Box variant="stack" sx={{ gap: 0.75 }}>
       <Box
         sx={{
           display: "flex",

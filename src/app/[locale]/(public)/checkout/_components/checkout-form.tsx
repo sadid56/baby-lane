@@ -1,8 +1,8 @@
 "use client";
 
 import type { FormEventHandler } from "react";
-import Box from "@mui/material/Box";
-import Typography from "@mui/material/Typography";
+import { Box } from "@/components/ui/box";
+import { Typography } from "@/components/ui/typography";
 import { TextField } from "@/components/ui/input";
 import { tokens } from "@/theme/theme";
 import { Field } from "./checkout-field";
@@ -63,7 +63,7 @@ export function CheckoutForm({ register, errors, locationValue, setValue, onSubm
           color: tokens.textPrimary,
           mb: { xs: 2.5, md: 3 },
           pb: 1.5,
-          borderBottom: `1px solid ${tokens.borderDefault}`,
+          borderBottom: tokens.borderLine,
         }}
       >
         {t("formTitle")}
@@ -135,7 +135,7 @@ export function CheckoutForm({ register, errors, locationValue, setValue, onSubm
                     },
                   }}
                 >
-                  <Box sx={{ display: "flex", alignItems: "center", gap: 1.25 }}>
+                  <Box variant="row" sx={{ gap: 1.25 }}>
                     <Box
                       sx={{
                         width: 16,

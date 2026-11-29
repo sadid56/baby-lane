@@ -2,8 +2,8 @@
 
 import * as React from "react";
 import MuiDrawer, { type DrawerProps as MuiDrawerProps } from "@mui/material/Drawer";
-import Box, { type BoxProps } from "@mui/material/Box";
-import Typography, { type TypographyProps } from "@mui/material/Typography";
+import { Box, type BoxProps } from "@/components/ui/box";
+import { Typography, type TypographyProps } from "@/components/ui/typography";
 import { tokens } from "@/theme/theme";
 
 export interface DrawerProps extends MuiDrawerProps {
@@ -40,7 +40,7 @@ export function Drawer({
                     borderTopRightRadius: `${tokens.radiusXxl}px`,
                     borderBottomLeftRadius: 0,
                     borderBottomRightRadius: 0,
-                    borderTop: `1px solid ${tokens.borderDefault}`,
+                    borderTop: tokens.borderLine,
                     maxHeight: "85vh",
                   }
                 : chosenAnchor === "top"
@@ -49,7 +49,7 @@ export function Drawer({
                     borderTopRightRadius: 0,
                     borderBottomLeftRadius: `${tokens.radiusXxl}px`,
                     borderBottomRightRadius: `${tokens.radiusXxl}px`,
-                    borderBottom: `1px solid ${tokens.borderDefault}`,
+                    borderBottom: tokens.borderLine,
                   }
                 : chosenAnchor === "left"
                 ? {
@@ -57,14 +57,14 @@ export function Drawer({
                     borderBottomLeftRadius: 0,
                     borderTopRightRadius: `${tokens.radiusXl}px`,
                     borderBottomRightRadius: `${tokens.radiusXl}px`,
-                    borderRight: `1px solid ${tokens.borderDefault}`,
+                    borderRight: tokens.borderLine,
                   }
                 : {
                     borderTopLeftRadius: `${tokens.radiusXl}px`,
                     borderBottomLeftRadius: `${tokens.radiusXl}px`,
                     borderTopRightRadius: 0,
                     borderBottomRightRadius: 0,
-                    borderLeft: `1px solid ${tokens.borderDefault}`,
+                    borderLeft: tokens.borderLine,
                   }),
             },
             ...(Array.isArray(paperProps.sx) ? paperProps.sx : paperProps.sx ? [paperProps.sx] : []),

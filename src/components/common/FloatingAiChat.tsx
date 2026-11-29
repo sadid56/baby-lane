@@ -5,9 +5,9 @@ import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { useLocale } from "next-intl";
 import { Link } from "@/i18n/routing";
-import Box from "@mui/material/Box";
+import { Box } from "@/components/ui/box";
 import Drawer from "@mui/material/Drawer";
-import Typography from "@mui/material/Typography";
+import { Typography } from "@/components/ui/typography";
 import IconButton from "@mui/material/IconButton";
 import { CircularProgress } from "@/components/ui/spinner";
 
@@ -509,7 +509,7 @@ export function FloatingAiChat() {
                 py: 0.9,
                 borderRadius: "18px 18px 4px 18px",
                 bgcolor: tokens.bgPanel,
-                border: `1px solid ${tokens.primaryBorder}`,
+                border: tokens.borderLinePrimary,
                 boxShadow: "0 8px 24px rgba(15, 23, 42, 0.12)",
                 color: tokens.textPrimary,
                 fontSize: 12,
@@ -598,17 +598,12 @@ export function FloatingAiChat() {
         }}
       >
         {/* Minimal M3 Side Sheet Header */}
-        <Box
-          sx={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            px: 2.5,
+        <Box variant="rowBetween"
+          sx={{ px: 2.5,
             pt: 2.25,
             pb: 1.5,
             bgcolor: tokens.bgSurfaceContainerLow,
-            flexShrink: 0,
-          }}
+            flexShrink: 0 }}
         >
           <Box>
             <Typography
@@ -622,14 +617,14 @@ export function FloatingAiChat() {
             >
               {isBn ? "বেবি লেন AI" : "Baby Lane AI"}
             </Typography>
-            <Box sx={{ display: "flex", alignItems: "center", gap: 0.65, mt: 0.4 }}>
+            <Box variant="row" sx={{ gap: 0.65, mt: 0.4 }}>
               <Typography sx={{ fontSize: 11.5, color: tokens.textMuted, lineHeight: 1 }}>
                 {isBn ? "তাৎক্ষণিক স্টোর সহায়তা" : "Instant store assistance"}
               </Typography>
             </Box>
           </Box>
 
-          <Box sx={{ display: "flex", alignItems: "center", gap: 0.65 }}>
+          <Box variant="row" sx={{ gap: 0.65 }}>
             <Box
               component='a'
               href={getWhatsAppUrl()}
@@ -674,7 +669,7 @@ export function FloatingAiChat() {
                 py: 0.45,
                 borderRadius: "999px",
                 bgcolor: tokens.primaryLight,
-                border: `1px solid ${tokens.primaryBorder}`,
+                border: tokens.borderLinePrimary,
                 color: tokens.primaryDark,
                 fontSize: 11.5,
                 fontWeight: 700,
@@ -722,23 +717,18 @@ export function FloatingAiChat() {
         </Box>
 
         {activeProductContext && (
-          <Box
-            sx={{
-              mx: 2.5,
+          <Box variant="rowBetween"
+            sx={{ mx: 2.5,
               mb: 1,
               px: 1.25,
               py: 0.75,
               borderRadius: "12px",
               bgcolor: tokens.primaryLight,
-              border: `1px solid ${tokens.primaryBorder}`,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
+              border: tokens.borderLinePrimary,
               gap: 1,
-              flexShrink: 0,
-            }}
+              flexShrink: 0 }}
           >
-            <Box sx={{ minWidth: 0, display: "flex", alignItems: "center", gap: 0.75 }}>
+            <Box variant="row" sx={{ minWidth: 0, gap: 0.75 }}>
               <AutoAwesomeRoundedIcon sx={{ fontSize: 14, color: tokens.primaryDark, flexShrink: 0 }} />
               <Typography
                 sx={{
@@ -783,7 +773,7 @@ export function FloatingAiChat() {
           }}
         >
           {messages.length === 0 ? (
-            <Box sx={{ display: "flex", flexDirection: "column", pt: 1 }}>
+            <Box variant="stack" sx={{ pt: 1 }}>
               <Box sx={{ mb: 2.5 }}>
                 <Typography
                   sx={{
@@ -844,17 +834,12 @@ export function FloatingAiChat() {
                         textAlign: "left",
                       }}
                     >
-                      <Box
-                        sx={{
-                          width: 36,
+                      <Box variant="center"
+                        sx={{ width: 36,
                           height: 36,
                           borderRadius: "12px",
                           bgcolor: tokens.bgSurfaceContainerLow,
-                          color: tokens.primaryDark,
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "center",
-                        }}
+                          color: tokens.primaryDark }}
                       >
                         <IconComp sx={{ fontSize: 18 }} />
                       </Box>
@@ -874,14 +859,10 @@ export function FloatingAiChat() {
               const isLastModel = msg.role === "model" && idx === messages.length - 1;
               const isActivelyStreaming = isLastModel && isStreamingText;
               return (
-                <Box
+                <Box variant="stack"
                   key={idx}
-                  sx={{
-                    display: "flex",
-                    flexDirection: "column",
-                    alignItems: msg.role === "user" ? "flex-end" : "flex-start",
-                    gap: 1,
-                  }}
+                  sx={{ alignItems: msg.role === "user" ? "flex-end" : "flex-start",
+                    gap: 1 }}
                 >
                   {(msg.role === "user" || msg.text.length > 0) && (
                     <Box
@@ -971,7 +952,7 @@ export function FloatingAiChat() {
 
                   {/* Rich Mini Product Cards (Generative UI from tool calling) */}
                   {msg.role === "model" && msg.products && msg.products.length > 0 && (
-                    <Box sx={{ width: "100%", display: "flex", flexDirection: "column", gap: 0.85 }}>
+                    <Box variant="stack" sx={{ width: "100%", gap: 0.85 }}>
                       {msg.products.map((p) => (
                         <AiMiniProductCard key={p.id} product={p} onNavigate={() => setIsOpen(false)} />
                       ))}
@@ -1025,7 +1006,7 @@ export function FloatingAiChat() {
                 py: 0.9,
                 borderRadius: "14px 14px 14px 4px",
                 bgcolor: tokens.bgPanel,
-                border: `1px solid ${tokens.borderSubtle}`,
+                border: tokens.borderLineSubtle,
                 color: tokens.textMuted,
                 fontSize: 12.5,
                 fontWeight: 500,
@@ -1050,18 +1031,14 @@ export function FloatingAiChat() {
             flexShrink: 0,
           }}
         >
-          <Box
-            sx={{
-              display: "flex",
-              alignItems: "center",
-              gap: 1,
+          <Box variant="row"
+            sx={{ gap: 1,
               pl: 2,
               pr: 0.75,
               py: 0.65,
               borderRadius: "28px",
               bgcolor: tokens.bgPanel,
-              boxShadow: "0 2px 12px rgba(15, 23, 42, 0.05)",
-            }}
+              boxShadow: "0 2px 12px rgba(15, 23, 42, 0.05)" }}
           >
             <Box
               component='input'

@@ -3,9 +3,8 @@
 import { useState, type ElementType } from "react";
 import { useTranslations } from "next-intl";
 import { Link, useRouter } from "@/i18n/routing";
-import Box from "@mui/material/Box";
-import Typography from "@mui/material/Typography";
-import { IconButton } from "@/components/ui/icon-button";
+import { Box } from "@/components/ui/box";
+import { Typography } from "@/components/ui/typography";
 import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import Menu from "@mui/material/Menu";
@@ -76,7 +75,7 @@ export function NavbarUserDropdown() {
           textDecoration: "none",
           color: tokens.textPrimary,
           bgcolor: "#FFFFFF",
-          border: `1px solid ${tokens.borderDefault}`,
+          border: tokens.borderLine,
           transition: "all 0.2s ease",
           "&:hover": {
             color: tokens.primary,
@@ -124,7 +123,7 @@ export function NavbarUserDropdown() {
           pr: 1.4,
           borderRadius: "999px",
           bgcolor: "#FFFFFF",
-          border: `1px solid ${tokens.borderDefault}`,
+          border: tokens.borderLine,
           cursor: "pointer",
           display: "inline-flex",
           alignItems: "center",
@@ -186,7 +185,7 @@ export function NavbarUserDropdown() {
             alignItems: "center",
             textAlign: "center",
             bgcolor: tokens.bgSubtle,
-            border: `1px solid ${tokens.borderSubtle}`,
+            border: tokens.borderLineSubtle,
             borderRadius: `${tokens.radiusMd}px`,
             p: 2,
             mb: 1,

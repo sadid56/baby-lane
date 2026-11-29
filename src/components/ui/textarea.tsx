@@ -1,5 +1,7 @@
 import React from "react";
-import { Box, Stack, Typography, TextField, type TextFieldProps, type SxProps, type Theme } from "@mui/material";
+import { Stack, TextField, type TextFieldProps, type SxProps, type Theme } from "@mui/material";
+import { Box } from "@/components/ui/box";
+import { Typography } from "@/components/ui/typography";
 import { tokens } from "../../theme/theme";
 
 export interface TextareaProps extends Omit<TextFieldProps, "variant"> {

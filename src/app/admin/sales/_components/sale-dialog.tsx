@@ -5,7 +5,7 @@ import { useForm, type Resolver } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useToast } from "@/context/toast-context";
 
-import Box from "@mui/material/Box";
+import { Box } from "@/components/ui/box";
 import { Button } from "@/components/ui/button";
 import { TextField } from "@/components/ui/input";
 import { Modal, ModalTitle, ModalContent, ModalContentText, ModalActions } from "@/components/ui/modal";
@@ -140,7 +140,7 @@ export function SaleDialog({ initialData, open, onOpenChange, onSuccess }: SaleD
       slotProps={{ paper: { sx: { borderRadius: "12px", maxWidth: { xs: "100%", sm: 625 } } } }}
     >
       <Form {...form}>
-        <Box component='form' onSubmit={form.handleSubmit(onSubmit)} sx={{ display: "flex", flexDirection: "column" }}>
+        <Box variant="stack" component='form' onSubmit={form.handleSubmit(onSubmit)}>
           <ModalTitle sx={{ fontSize: 18, fontWeight: 700, pb: 1 }}>{initialData ? "Edit Sale" : "Add Sale"}</ModalTitle>
 
           <ModalContent dividers>
@@ -148,7 +148,7 @@ export function SaleDialog({ initialData, open, onOpenChange, onSuccess }: SaleD
               {initialData ? "Update the sale details." : "Record a new manual sale."}
             </ModalContentText>
 
-            <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
+            <Box variant="stack" sx={{ gap: 2 }}>
               <FormField
                 control={form.control}
                 name='productName'

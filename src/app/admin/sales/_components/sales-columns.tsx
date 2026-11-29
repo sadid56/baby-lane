@@ -2,7 +2,7 @@
 
 import { format } from "date-fns";
 
-import Box from "@mui/material/Box";
+import { Box } from "@/components/ui/box";
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import DeleteOutlineIcon from "@mui/icons-material/DeleteOutlineOutlined";
 

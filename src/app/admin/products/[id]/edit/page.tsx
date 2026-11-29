@@ -3,8 +3,8 @@
 import { useParams } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
 
-import Box from "@mui/material/Box";
-import Typography from "@mui/material/Typography";
+import { Box } from "@/components/ui/box";
+import { Typography } from "@/components/ui/typography";
 import { EmptyState, Skeleton } from "@/components/ui";
 
 import { ProductForm } from "@/components/admin/product-form";
@@ -26,9 +26,9 @@ export default function EditProductPage() {
 
   if (isLoading) {
     return (
-      <Box sx={{ display: "flex", flexDirection: "column", gap: 2.5 }}>
+      <Box variant="stack" sx={{ gap: 2.5 }}>
         <Skeleton variant="rounded" animation="wave" width={180} height={32} />
-        <Box sx={{ bgcolor: "background.paper", borderRadius: "12px", p: 3, display: "flex", flexDirection: "column", gap: 2 }}>
+        <Box variant="stack" sx={{ bgcolor: "background.paper", borderRadius: "12px", p: 3, gap: 2 }}>
           <Skeleton variant="rounded" animation="wave" width="100%" height={42} />
           <Skeleton variant="rounded" animation="wave" width="100%" height={42} />
           <Skeleton variant="rounded" animation="wave" width="100%" height={140} />
@@ -42,15 +42,9 @@ export default function EditProductPage() {
   }
 
   return (
-    <Box sx={{ display: "flex", flexDirection: "column", gap: 3 }}>
-      <Typography
+    <Box variant="stack" sx={{ gap: 3 }}>
+      <Typography preset="pageTitle"
         component='h1'
-        sx={{
-          fontSize: 24,
-          fontWeight: 700,
-          letterSpacing: "-0.02em",
-          color: "text.primary",
-        }}
       >
         Edit Product
       </Typography>

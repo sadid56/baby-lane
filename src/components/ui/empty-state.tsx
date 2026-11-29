@@ -1,8 +1,9 @@
 import * as React from "react";
-import Box, { type BoxProps } from "@mui/material/Box";
-import Typography from "@mui/material/Typography";
+import { type BoxProps } from "@/components/ui/box";
+import { Typography } from "@/components/ui/typography";
 import SearchOffRoundedIcon from "@mui/icons-material/SearchOffRounded";
 import { type SxProps, type Theme } from "@mui/material";
+import { Box } from "@/components/ui/box";
 
 import { tokens } from "@/theme/theme";
 import { Button, type ButtonVariant, type ButtonSize } from "./button";
@@ -114,19 +115,14 @@ export const EmptyState = React.forwardRef<HTMLDivElement, EmptyStateProps>(
         {...props}
       >
         {showIcon && (
-          <Box
-            sx={{
-              width: 64,
+          <Box variant="center"
+            sx={{ width: 64,
               height: 64,
               borderRadius: "50%",
               bgcolor: tokens.bgSubtle,
               border: "none",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
               mb: 2.5,
-              flexShrink: 0,
-            }}
+              flexShrink: 0 }}
           >
             {icon && icon !== true ? icon : defaultIcon}
           </Box>

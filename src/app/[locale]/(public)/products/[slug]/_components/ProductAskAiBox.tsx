@@ -1,8 +1,8 @@
 "use client";
 
-import Box from "@mui/material/Box";
+import { Box } from "@/components/ui/box";
 import Chip from "@mui/material/Chip";
-import Typography from "@mui/material/Typography";
+import { Typography } from "@/components/ui/typography";
 import AutoAwesomeRoundedIcon from "@mui/icons-material/AutoAwesomeRounded";
 import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
 import { useLocale } from "next-intl";
@@ -31,8 +31,8 @@ export function ProductAskAiBox({ productContext }: ProductAskAiBoxProps) {
       sx={{
         p: 1.75,
         borderRadius: "16px",
-        bgcolor: tokens.bgSurfaceContainerLow,
-        border: `1px solid ${tokens.borderSubtle}`,
+        bgcolor: tokens.bgSurface,
+        border: tokens.borderLineSubtle,
         transition: "border-color 180ms ease",
         "&:hover": {
           borderColor: tokens.primaryBorder,
@@ -40,20 +40,15 @@ export function ProductAskAiBox({ productContext }: ProductAskAiBoxProps) {
       }}
     >
       {/* Header Row with Ask AI CTA */}
-      <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 1.5, mb: 1.25 }}>
-        <Box sx={{ display: "flex", alignItems: "center", gap: 1, minWidth: 0 }}>
-          <Box
-            sx={{
-              width: 32,
+      <Box variant="rowBetween" sx={{ gap: 1.5, mb: 1.25 }}>
+        <Box variant="row" sx={{ gap: 1, minWidth: 0 }}>
+          <Box variant="center"
+            sx={{ width: 32,
               height: 32,
               borderRadius: "10px",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
               bgcolor: tokens.primaryLight,
               color: tokens.primaryDark,
-              flexShrink: 0,
-            }}
+              flexShrink: 0 }}
           >
             <AutoAwesomeRoundedIcon sx={{ fontSize: 17 }} />
           </Box>

@@ -1,8 +1,8 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import Box from "@mui/material/Box";
-import Typography from "@mui/material/Typography";
+import { Box } from "@/components/ui/box";
+import { Typography } from "@/components/ui/typography";
 import { Button } from "@/components/ui/button";
 import { IconButton } from "@/components/ui/icon-button";
 import { CircularProgress } from "@/components/ui/spinner";
@@ -62,15 +62,11 @@ export function OrderSummary({
       }}
     >
       {/* Header */}
-      <Box
-        sx={{
-          display: "flex",
-          alignItems: "center",
-          gap: 1,
+      <Box variant="row"
+        sx={{ gap: 1,
           mb: 2,
           pb: 1.5,
-          borderBottom: `1px solid ${tokens.borderDefault}`,
-        }}
+          borderBottom: tokens.borderLine }}
       >
         <ShoppingBagOutlinedIcon sx={{ fontSize: 18, color: tokens.primary }} />
         <Typography
@@ -117,7 +113,7 @@ export function OrderSummary({
                 p: 1.25,
                 bgcolor: tokens.bgCanvas,
                 borderRadius: "10px",
-                border: `1px solid ${tokens.borderDefault}`,
+                border: tokens.borderLine,
               }}
             >
               {/* Image */}
@@ -129,7 +125,7 @@ export function OrderSummary({
                   bgcolor: tokens.bgPanel,
                   borderRadius: "8px",
                   overflow: "hidden",
-                  border: `1px solid ${tokens.borderDefault}`,
+                  border: tokens.borderLine,
                   flexShrink: 0,
                 }}
               >
@@ -163,14 +159,10 @@ export function OrderSummary({
               </Box>
 
               {/* Content */}
-              <Box
-                sx={{
-                  display: "flex",
-                  flexDirection: "column",
-                  justifyContent: "space-between",
+              <Box variant="stack"
+                sx={{ justifyContent: "space-between",
                   flex: 1,
-                  minWidth: 0,
-                }}
+                  minWidth: 0 }}
               >
                 <Typography
                   sx={{
@@ -189,7 +181,7 @@ export function OrderSummary({
                 </Typography>
 
                 {/* Price */}
-                <Box sx={{ display: "flex", alignItems: "center", gap: 1, mt: 0.5 }}>
+                <Box variant="row" sx={{ gap: 1, mt: 0.5 }}>
                   {price > salePrice && (
                     <Typography
                       component='span'
@@ -208,19 +200,14 @@ export function OrderSummary({
                 </Box>
 
                 {/* Actions */}
-                <Box
-                  sx={{
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                    mt: 1,
-                  }}
+                <Box variant="rowBetween"
+                  sx={{ mt: 1 }}
                 >
                   <Box
                     sx={{
                       display: "inline-flex",
                       alignItems: "center",
-                      border: `1px solid ${tokens.borderDefault}`,
+                      border: tokens.borderLine,
                       borderRadius: "6px",
                       bgcolor: tokens.bgPanel,
                       overflow: "hidden",
@@ -300,8 +287,8 @@ export function OrderSummary({
       </Box>
 
       {/* Price breakdown */}
-      <Box sx={{ mt: 2.5, pt: 2, borderTop: `1px solid ${tokens.borderDefault}` }}>
-        <Box sx={{ display: "flex", flexDirection: "column", gap: 1.25 }}>
+      <Box sx={{ mt: 2.5, pt: 2, borderTop: tokens.borderLine }}>
+        <Box variant="stack" sx={{ gap: 1.25 }}>
           <Box sx={{ display: "flex", justifyContent: "space-between", fontSize: 13 }}>
             <Box component='span' sx={{ color: tokens.textSecondary }}>
               {t("subtotal")}
@@ -349,7 +336,7 @@ export function OrderSummary({
               alignItems: "baseline",
               pt: 1.5,
               mt: 0.5,
-              borderTop: `1px solid ${tokens.borderDefault}`,
+              borderTop: tokens.borderLine,
             }}
           >
             <Box component='span' sx={{ fontSize: 15, fontWeight: 700, color: tokens.textPrimary }}>
@@ -382,7 +369,7 @@ export function OrderSummary({
           }}
         >
           {isSubmitting ? (
-            <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+            <Box variant="row" sx={{ gap: 1 }}>
               <CircularProgress size={16} sx={{ color: tokens.textWhite }} />
               <span>{t("placingOrder")}</span>
             </Box>

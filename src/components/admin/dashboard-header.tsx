@@ -1,8 +1,8 @@
 "use client";
 
 import React from "react";
-import Box, { type BoxProps } from "@mui/material/Box";
-import Typography, { type TypographyProps } from "@mui/material/Typography";
+import { Box, type BoxProps } from "@/components/ui/box";
+import { Typography, type TypographyProps } from "@/components/ui/typography";
 import { type SxProps, type Theme } from "@mui/material/styles";
 
 export interface DashboardHeaderProps extends Omit<BoxProps, "title"> {
@@ -72,14 +72,10 @@ export function DashboardHeader({
       </Box>
 
       {(action || children) && (
-        <Box
-          sx={{
-            display: "flex",
-            alignItems: "center",
-            gap: 1.5,
+        <Box variant="row"
+          sx={{ gap: 1.5,
             flexWrap: "wrap",
-            flexShrink: 0,
-          }}
+            flexShrink: 0 }}
         >
           {action}
           {children}

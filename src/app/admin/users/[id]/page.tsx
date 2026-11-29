@@ -4,8 +4,8 @@ import { useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { format } from "date-fns";
 
-import Box from "@mui/material/Box";
-import Typography from "@mui/material/Typography";
+import { Box } from "@/components/ui/box";
+import { Typography } from "@/components/ui/typography";
 import { Button } from "@/components/ui/button";
 import { IconButton } from "@/components/ui/icon-button";
 import { Badge } from "@/components/ui/badge";
@@ -42,7 +42,7 @@ export default function UserDetailsPage() {
 
   if (isLoading) {
     return (
-      <Box sx={{ display: "flex", flexDirection: "column", gap: 2.5 }}>
+      <Box variant="stack" sx={{ gap: 2.5 }}>
         <Skeleton variant="rounded" animation="wave" width={200} height={32} />
         <Skeleton variant="rounded" animation="wave" width="100%" height={180} />
         <Skeleton variant="rounded" animation="wave" width="100%" height={220} />
@@ -74,9 +74,9 @@ export default function UserDetailsPage() {
   };
 
   return (
-    <Box sx={{ display: "flex", flexDirection: "column", gap: 3 }}>
+    <Box variant="stack" sx={{ gap: 3 }}>
       {/* Header */}
-      <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
+      <Box variant="row" sx={{ gap: 1.5 }}>
         <IconButton
           onClick={() => router.back()}
           aria-label='Go back'
@@ -84,14 +84,8 @@ export default function UserDetailsPage() {
         >
           <ArrowBackIcon sx={{ fontSize: 18 }} />
         </IconButton>
-        <Typography
+        <Typography preset="pageTitle"
           component='h1'
-          sx={{
-            fontSize: 24,
-            fontWeight: 700,
-            letterSpacing: "-0.02em",
-            color: "text.primary",
-          }}
         >
           User Details
         </Typography>
@@ -112,7 +106,7 @@ export default function UserDetailsPage() {
           />
           <CardContent sx={{ display: "flex", flexDirection: "column", gap: 2.5 }}>
             {/* Avatar row */}
-            <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
+            <Box variant="row" sx={{ gap: 2 }}>
               <Avatar
                 src={user.image || undefined}
                 alt={user.name || "User"}
@@ -169,7 +163,7 @@ export default function UserDetailsPage() {
                 <Box component='span' sx={{ fontSize: 14, color: "text.secondary" }}>
                   Status
                 </Box>
-                <Box sx={{ display: "flex", alignItems: "center", gap: 1, mt: 0.5 }}>
+                <Box variant="row" sx={{ gap: 1, mt: 0.5 }}>
                   {user.banned ? (
                     <Badge variant='danger'>Banned</Badge>
                   ) : (
@@ -180,17 +174,13 @@ export default function UserDetailsPage() {
             </Box>
 
             {/* Role + Ban */}
-            <Box
-              sx={{
-                display: "flex",
-                flexDirection: "column",
-                gap: 2,
+            <Box variant="stack"
+              sx={{ gap: 2,
                 pt: 2,
                 borderTop: "1px solid",
-                borderColor: "divider",
-              }}
+                borderColor: "divider" }}
             >
-              <Box sx={{ display: "flex", flexDirection: "column", gap: 1 }}>
+              <Box variant="stack" sx={{ gap: 1 }}>
                 <Label htmlFor='user-role' sx={{ mb: 1, display: "block" }}>
                   Role
                 </Label>
@@ -220,12 +210,12 @@ export default function UserDetailsPage() {
         </Card>
 
         {/* Right column */}
-        <Box sx={{ display: "flex", flexDirection: "column", gap: 3 }}>
+        <Box variant="stack" sx={{ gap: 3 }}>
           {/* Permissions card */}
           <Card>
             <CardHeader title='Permissions' />
             <CardContent sx={{ pt: 1 }}>
-              <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 1 }}>
+              <Box variant="row" sx={{ gap: 1, mb: 1 }}>
                 {user.role === "ADMIN" ? (
                   <GppBadIcon sx={{ fontSize: 20, color: tokens.danger }} />
                 ) : (
@@ -248,27 +238,22 @@ export default function UserDetailsPage() {
             <CardHeader title='Active Sessions' />
             <CardContent sx={{ pt: 1 }}>
               {user.sessions && user.sessions.length > 0 ? (
-                <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
+                <Box variant="stack" sx={{ gap: 2 }}>
                   {user.sessions.map((session: { id: string; userAgent?: string | null; ipAddress?: string | null; createdAt: string | Date; expiresAt: string | Date }, idx: number) => {
                     const { device, os, browser } = parseDevice(session.userAgent);
                     const isMobile = device === "mobile";
                     const DeviceIcon = isMobile ? SmartphoneIcon : MonitorIcon;
                     const isLast = idx === (user.sessions?.length ?? 0) - 1;
                     return (
-                      <Box
+                      <Box variant="rowBetween"
                         key={session.id}
-                        sx={{
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "space-between",
-                          gap: 2,
+                        sx={{ gap: 2,
                           pb: isLast ? 0 : 2,
                           borderBottom: isLast ? "none" : "1px solid",
-                          borderColor: "divider",
-                        }}
+                          borderColor: "divider" }}
                       >
                         <Box sx={{ fontSize: 14, minWidth: 0 }}>
-                          <Box sx={{ display: "flex", alignItems: "center", gap: 1, fontWeight: 500, color: "text.primary" }}>
+                          <Box variant="row" sx={{ gap: 1, fontWeight: 500, color: "text.primary" }}>
                             <DeviceIcon sx={{ fontSize: 16, color: "text.secondary" }} />
                             <Box component='span'>
                               {os} • {browser}

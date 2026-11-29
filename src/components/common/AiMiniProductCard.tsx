@@ -1,7 +1,7 @@
 "use client";
 
-import Box from "@mui/material/Box";
-import Typography from "@mui/material/Typography";
+import { Box } from "@/components/ui/box";
+import { Typography } from "@/components/ui/typography";
 import CheckRoundedIcon from "@mui/icons-material/CheckRounded";
 import ShoppingCartOutlinedIcon from "@mui/icons-material/ShoppingCartOutlined";
 import BoltRoundedIcon from "@mui/icons-material/BoltRounded";
@@ -60,16 +60,12 @@ export function AiMiniProductCard({ product, onNavigate }: AiMiniProductCardProp
   };
 
   return (
-    <Box
-      sx={{
-        display: "flex",
-        alignItems: "center",
-        gap: 1.5,
+    <Box variant="row"
+      sx={{ gap: 1.5,
         p: 1.35,
         borderRadius: "20px",
         bgcolor: tokens.bgPanel,
-        border: "none",
-      }}
+        border: "none" }}
     >
       <Box
         component={Link}
@@ -116,7 +112,7 @@ export function AiMiniProductCard({ product, onNavigate }: AiMiniProductCardProp
           {product.title}
         </Typography>
 
-        <Box sx={{ display: "flex", alignItems: "center", gap: 0.75, mt: 0.25, flexWrap: "wrap" }}>
+        <Box variant="row" sx={{ gap: 0.75, mt: 0.25, flexWrap: "wrap" }}>
           <Typography sx={{ fontSize: 12.5, fontWeight: 800, color: tokens.primaryDark }}>
             {formatPrice(effectivePrice, locale)}
           </Typography>
@@ -147,7 +143,7 @@ export function AiMiniProductCard({ product, onNavigate }: AiMiniProductCardProp
           </Box>
         </Box>
 
-        <Box sx={{ display: "flex", alignItems: "center", gap: 0.75, mt: 0.9 }}>
+        <Box variant="row" sx={{ gap: 0.75, mt: 0.9 }}>
           <Box
             component='button'
             type='button'

@@ -1,9 +1,9 @@
 "use client";
 
 import { Suspense, useCallback, useMemo, useState } from "react";
-import { useQueryState, parseAsString, parseAsInteger, parseAsBoolean } from "nuqs";
+import { parseAsString, parseAsInteger, parseAsBoolean } from "nuqs";
 import { useTranslations } from "next-intl";
-import Box from "@mui/material/Box";
+import { Box } from "@/components/ui/box";
 import { SectionContainer } from "@/components/common/SectionContainer";
 import { tokens } from "@/theme/theme";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -13,19 +13,32 @@ import { EmptyState } from "@/components/ui/empty-state";
 
 import { useProducts, useBrands } from "@/query-client/products";
 import { useCategories } from "@/query-client/categories";
-import type { ListProductsInput } from "@/server/schemas/products.schema";
 import { useDebounce } from "@/hooks/use-debounce";
 import { useBodyScrollLock } from "@/hooks/use-body-scroll-lock";
+import { useListQuery } from "@/hooks/use-list-query";
 import { ProductCard } from "../../_components/ProductCard";
+import { ProductCardSkeleton } from "../../_components/ProductCardSkeleton";
 import { ProductFilterSidebar, type CategoryItem } from "./ProductFilterSidebar";
 import { ProductTopBar } from "./ProductTopBar";
 
 const ITEMS_PER_PAGE = 12;
 const SKELETON_COUNT = 8;
-const SCROLL_TOP_OFFSET = 100;
 const SEARCH_DEBOUNCE_MS = 300;
 
 const SHALLOW = { shallow: false } as const;
+
+const PRODUCT_FILTER_PARSERS = {
+  category: parseAsString.withDefault("all").withOptions(SHALLOW),
+  brand: parseAsString.withDefault("").withOptions(SHALLOW),
+  minPrice: parseAsInteger.withOptions(SHALLOW),
+  maxPrice: parseAsInteger.withOptions(SHALLOW),
+  inStock: parseAsBoolean.withOptions(SHALLOW),
+  onSale: parseAsBoolean.withOptions(SHALLOW),
+  filter: parseAsString.withOptions(SHALLOW),
+  featured: parseAsBoolean.withOptions(SHALLOW),
+  rating: parseAsInteger.withOptions(SHALLOW),
+  page: parseAsInteger.withDefault(1).withOptions(SHALLOW),
+};
 
 const PRODUCT_GRID_SX = {
   display: "grid",
@@ -39,36 +52,11 @@ const PRODUCT_GRID_SX = {
   gap: { xs: 1.5, sm: 2 },
 } as const;
 
-function ProductSkeleton() {
-  return (
-    <Box
-      sx={{
-        bgcolor: tokens.bgPanel,
-        borderRadius: "20px",
-        border: `1px solid ${tokens.borderDefault}`,
-        p: 2,
-        display: "flex",
-        flexDirection: "column",
-        gap: 1.5,
-      }}
-    >
-      <Skeleton variant='rectangular' height={180} sx={{ borderRadius: "16px" }} />
-      <Skeleton variant='text' width='40%' height={16} />
-      <Skeleton variant='text' width='85%' height={22} />
-      <Skeleton variant='text' width='50%' height={18} />
-      <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", mt: 1 }}>
-        <Skeleton variant='rectangular' width='70%' height={38} sx={{ borderRadius: "999px" }} />
-        <Skeleton variant='circular' width={38} height={38} />
-      </Box>
-    </Box>
-  );
-}
-
 function ProductSkeletonGrid() {
   return (
     <Box sx={PRODUCT_GRID_SX}>
       {Array.from({ length: SKELETON_COUNT }, (_, i) => (
-        <ProductSkeleton key={i} />
+        <ProductCardSkeleton key={i} />
       ))}
     </Box>
   );
@@ -76,16 +64,11 @@ function ProductSkeletonGrid() {
 
 function PageFallback() {
   return (
-    <Box
-      sx={{
-        bgcolor: tokens.bgCanvas,
-        minHeight: "100vh",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-      }}
+    <Box variant="center"
+      sx={{ bgcolor: tokens.bgCanvas,
+        minHeight: "100vh" }}
     >
-      <Box sx={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 2 }}>
+      <Box variant="stack" sx={{ alignItems: "center", gap: 2 }}>
         <Skeleton variant='rectangular' width={280} height={40} />
         <Skeleton variant='rectangular' width={600} height={300} />
       </Box>
@@ -95,17 +78,21 @@ function PageFallback() {
 
 function ShopPageContent() {
   const t = useTranslations("products");
-  const [search, setSearch] = useQueryState("search", parseAsString.withDefault("").withOptions(SHALLOW));
-  const [category, setCategory] = useQueryState("category", parseAsString.withDefault("all").withOptions(SHALLOW));
-  const [brand, setBrand] = useQueryState("brand", parseAsString.withDefault("").withOptions(SHALLOW));
-  const [minPrice, setMinPrice] = useQueryState("minPrice", parseAsInteger.withOptions(SHALLOW));
-  const [maxPrice, setMaxPrice] = useQueryState("maxPrice", parseAsInteger.withOptions(SHALLOW));
-  const [inStock, setInStock] = useQueryState("inStock", parseAsBoolean.withOptions(SHALLOW));
-  const [onSale, setOnSale] = useQueryState("onSale", parseAsBoolean.withOptions(SHALLOW));
-  const [filter, setFilter] = useQueryState("filter", parseAsString.withOptions(SHALLOW));
-  const [featured, setFeatured] = useQueryState("featured", parseAsBoolean.withOptions(SHALLOW));
-  const [rating, setRating] = useQueryState("rating", parseAsInteger.withOptions(SHALLOW));
-  const [page, setPage] = useQueryState("page", parseAsInteger.withDefault(1).withOptions(SHALLOW));
+  const {
+    search,
+    category,
+    brand,
+    minPrice,
+    maxPrice,
+    inStock,
+    onSale,
+    filter,
+    featured,
+    rating,
+    page,
+    setSearch,
+    setQuery,
+  } = useListQuery(PRODUCT_FILTER_PARSERS);
 
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
   useBodyScrollLock(mobileDrawerOpen);
@@ -164,95 +151,108 @@ function ShopPageContent() {
 
   const hasActiveFilters = activeFilterCount > 0;
 
-  const resetPage = useCallback(() => setPage(null), [setPage]);
-
   const handleClearAll = useCallback(() => {
-    setSearch(null);
-    setCategory(null);
-    setBrand(null);
-    setMinPrice(null);
-    setMaxPrice(null);
-    setInStock(null);
-    setOnSale(null);
-    setFilter(null);
-    setFeatured(null);
-    setRating(null);
-    setPage(null);
-  }, [setSearch, setCategory, setBrand, setMinPrice, setMaxPrice, setInStock, setOnSale, setFilter, setFeatured, setRating, setPage]);
+    void setQuery({
+      search: null,
+      category: null,
+      brand: null,
+      minPrice: null,
+      maxPrice: null,
+      inStock: null,
+      onSale: null,
+      filter: null,
+      featured: null,
+      rating: null,
+      page: null,
+    });
+  }, [setQuery]);
 
   const handlePriceChange = useCallback(
     (min: number | null, max: number | null) => {
-      setMinPrice(min !== null ? Math.max(0, min) : null);
-      setMaxPrice(max !== null ? Math.max(0, max) : null);
-      resetPage();
+      void setQuery({
+        minPrice: min !== null ? Math.max(0, min) : null,
+        maxPrice: max !== null ? Math.max(0, max) : null,
+        page: null,
+      });
     },
-    [setMinPrice, setMaxPrice, resetPage],
+    [setQuery],
   );
 
   const handleSelectCategory = useCallback(
     (slug: string) => {
-      setCategory(slug === "all" ? null : slug);
-      resetPage();
+      void setQuery({
+        category: slug === "all" ? null : slug,
+        page: null,
+      });
     },
-    [setCategory, resetPage],
+    [setQuery],
   );
 
   const handleBrandChange = useCallback(
     (val: string) => {
-      setBrand(val || null);
-      resetPage();
+      void setQuery({
+        brand: val || null,
+        page: null,
+      });
     },
-    [setBrand, resetPage],
+    [setQuery],
   );
 
   const handleInStockChange = useCallback(
     (val: boolean | null) => {
-      setInStock(val);
-      resetPage();
+      void setQuery({
+        inStock: val,
+        page: null,
+      });
     },
-    [setInStock, resetPage],
+    [setQuery],
   );
 
   const handleOnSaleChange = useCallback(
     (val: boolean | null) => {
-      setOnSale(val);
-      setFilter(null);
-      resetPage();
+      void setQuery({
+        onSale: val,
+        filter: null,
+        page: null,
+      });
     },
-    [setOnSale, setFilter, resetPage],
+    [setQuery],
   );
 
   const handleFeaturedChange = useCallback(
     (val: boolean | null) => {
-      setFeatured(val);
-      resetPage();
+      void setQuery({
+        featured: val,
+        page: null,
+      });
     },
-    [setFeatured, resetPage],
+    [setQuery],
   );
 
   const handleRatingChange = useCallback(
     (val: number | null) => {
-      setRating(val);
-      resetPage();
+      void setQuery({
+        rating: val,
+        page: null,
+      });
     },
-    [setRating, resetPage],
+    [setQuery],
   );
 
   const handleSearchChange = useCallback(
     (val: string) => {
       setSearch(val ? val : null);
-      resetPage();
     },
-    [setSearch, resetPage],
+    [setSearch],
   );
 
   const handlePageSelect = useCallback(
     (newPage: number) => {
-      setPage(newPage === 1 ? null : newPage);
+      void setQuery({ page: newPage === 1 ? null : newPage });
       window.scrollTo({ top: 0, behavior: "smooth" });
       window.dispatchEvent(new Event("babylane:show-navbar"));
     },
-    [setPage],
+    [setQuery],
   );
 
   const handleOpenMobileFilters = useCallback(() => setMobileDrawerOpen(true), []);

@@ -5,8 +5,8 @@ import { format } from "date-fns";
 import { parseAsStringLiteral } from "nuqs";
 import { useListQuery } from "@/hooks/use-list-query";
 
-import Box from "@mui/material/Box";
-import Typography from "@mui/material/Typography";
+import { Box } from "@/components/ui/box";
+import { Typography } from "@/components/ui/typography";
 import Stack from "@mui/material/Stack";
 
 import { Button, InputBase, Badge, Avatar, Select, MenuItem, DataTable, type DataTableColumn, AlertDialog } from "@/components/ui";
@@ -87,7 +87,7 @@ export default function TrashPage() {
         cell: (item) => {
           const imageUrl = item.image ? getAssetUrl(item.image) : null;
           return (
-            <Box sx={{ display: "flex", alignItems: "center", gap: 1.5, minWidth: 240 }}>
+            <Box variant="row" sx={{ gap: 1.5, minWidth: 240 }}>
               {imageUrl ? (
                 <Avatar
                   src={imageUrl}
@@ -96,18 +96,13 @@ export default function TrashPage() {
                   sx={{ width: 42, height: 42, bgcolor: "action.hover", flexShrink: 0 }}
                 />
               ) : (
-                <Box
-                  sx={{
-                    width: 42,
+                <Box variant="center"
+                  sx={{ width: 42,
                     height: 42,
                     borderRadius: 1.5,
                     bgcolor: "action.hover",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
                     color: "text.secondary",
-                    flexShrink: 0,
-                  }}
+                    flexShrink: 0 }}
                 >
                   <DeleteOutlineOutlinedIcon sx={{ fontSize: 20 }} />
                 </Box>

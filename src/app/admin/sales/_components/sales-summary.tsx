@@ -1,7 +1,7 @@
 "use client";
 
-import Box from "@mui/material/Box";
-import Typography from "@mui/material/Typography";
+import { Box } from "@/components/ui/box";
+import { Typography } from "@/components/ui/typography";
 
 import { Card } from "@/components/ui/card";
 import { formatBdt } from "@/lib/utils";
@@ -111,15 +111,11 @@ export function SalesSummary({ totals, productWise }: SalesSummaryProps) {
             <Typography component='h3' sx={{ fontSize: 14, fontWeight: 700, mb: 1.5, color: "text.primary" }}>
               {item.label}
             </Typography>
-            <Box
-              sx={{
-                display: "flex",
-                flexDirection: "column",
-                gap: 1,
+            <Box variant="stack"
+              sx={{ gap: 1,
                 maxHeight: 208,
                 overflowY: "auto",
-                pr: 0.5,
-              }}
+                pr: 0.5 }}
             >
               {item.rows.length === 0 ? (
                 <Box component='p' sx={{ fontSize: 12, color: "text.secondary", m: 0 }}>
@@ -127,9 +123,9 @@ export function SalesSummary({ totals, productWise }: SalesSummaryProps) {
                 </Box>
               ) : (
                 item.rows.slice(0, 8).map((row) => (
-                  <Box
+                  <Box variant="rowBetween"
                     key={`${item.label}-${row.productName}`}
-                    sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: 13 }}
+                    sx={{ fontSize: 13 }}
                   >
                     <Box
                       component='span'

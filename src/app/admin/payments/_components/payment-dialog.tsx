@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { useForm, type Resolver } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useToast } from "@/context/toast-context";
-import Box from "@mui/material/Box";
+import { Box } from "@/components/ui/box";
 import { Button } from "@/components/ui/button";
 import { TextField } from "@/components/ui/input";
 import { Modal, ModalTitle, ModalContent, ModalContentText, ModalActions } from "@/components/ui/modal";
@@ -114,7 +114,7 @@ export function PaymentDialog({ initialData, open, onOpenChange, onSuccess }: Pa
       slotProps={{ paper: { sx: { borderRadius: "12px", maxWidth: { xs: "100%", sm: 525 } } } }}
     >
       <Form {...form}>
-        <Box component='form' onSubmit={form.handleSubmit(onSubmit)} sx={{ display: "flex", flexDirection: "column" }}>
+        <Box variant="stack" component='form' onSubmit={form.handleSubmit(onSubmit)}>
           <ModalTitle sx={{ fontSize: 18, fontWeight: 700, pb: 1 }}>{initialData ? "Edit Payment" : "Add Payment"}</ModalTitle>
 
           <ModalContent dividers>
@@ -122,7 +122,7 @@ export function PaymentDialog({ initialData, open, onOpenChange, onSuccess }: Pa
               {initialData ? "Update the payment details." : "Add a new payment record to the history."}
             </ModalContentText>
 
-            <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
+            <Box variant="stack" sx={{ gap: 2 }}>
               <FormField
                 control={form.control}
                 name='amount'

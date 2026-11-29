@@ -6,7 +6,7 @@ import {
   type MouseEvent as ReactMouseEvent,
   type PointerEvent as ReactPointerEvent,
 } from "react";
-import Box from "@mui/material/Box";
+import { Box } from "@/components/ui/box";
 import { tokens } from "@/theme/theme";
 
 const BASE_MARGIN = 10;

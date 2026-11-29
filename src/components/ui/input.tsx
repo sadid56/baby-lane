@@ -1,17 +1,7 @@
 import React from "react";
-import {
-  Box,
-  Stack,
-  Typography,
-  TextField as MuiTextField,
-  InputBase as MuiInputBase,
-  InputAdornment as MuiInputAdornment,
-  type TextFieldProps as MuiTextFieldProps,
-  type InputBaseProps as MuiInputBaseProps,
-  type InputAdornmentProps as MuiInputAdornmentProps,
-  type SxProps,
-  type Theme,
-} from "@mui/material";
+import { Stack, TextField as MuiTextField, InputBase as MuiInputBase, InputAdornment as MuiInputAdornment, type TextFieldProps as MuiTextFieldProps, type InputBaseProps as MuiInputBaseProps, type InputAdornmentProps as MuiInputAdornmentProps, type SxProps, type Theme } from "@mui/material";
+import { Box } from "@/components/ui/box";
+import { Typography } from "@/components/ui/typography";
 import { tokens } from "../../theme/theme";
 
 export type TextFieldProps = MuiTextFieldProps;

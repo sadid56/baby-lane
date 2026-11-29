@@ -2,9 +2,9 @@
 
 import * as React from "react";
 import dayjs, { type Dayjs } from "dayjs";
-import Box from "@mui/material/Box";
+import { Box } from "@/components/ui/box";
 import IconButton from "@mui/material/IconButton";
-import Typography from "@mui/material/Typography";
+import { Typography } from "@/components/ui/typography";
 import Popover from "@mui/material/Popover";
 import CalendarTodayOutlinedIcon from "@mui/icons-material/CalendarTodayOutlined";
 import CloseIcon from "@mui/icons-material/Close";
@@ -160,7 +160,7 @@ export function DatePicker({
             sx: {
               mt: 0.75,
               borderRadius: `${tokens.radiusLg}px`,
-              border: `1px solid ${tokens.borderDefault}`,
+              border: tokens.borderLine,
               boxShadow: tokens.shadowPopover,
               bgcolor: tokens.bgPanel,
               p: 0.5,
@@ -273,7 +273,7 @@ export function DateTimePicker({
             sx: {
               mt: 0.75,
               borderRadius: `${tokens.radiusLg}px`,
-              border: `1px solid ${tokens.borderDefault}`,
+              border: tokens.borderLine,
               boxShadow: tokens.shadowPopover,
               bgcolor: tokens.bgPanel,
               p: 1,
@@ -288,20 +288,15 @@ export function DateTimePicker({
         />
 
         {/* Time Selector Row */}
-        <Box
-          sx={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            gap: 1,
+        <Box variant="rowBetween"
+          sx={{ gap: 1,
             pt: 1.25,
             mt: 0.5,
             px: 1,
             pb: 0.5,
-            borderTop: `1px solid ${tokens.borderSubtle}`,
-          }}
+            borderTop: tokens.borderLineSubtle }}
         >
-          <Box sx={{ display: "flex", alignItems: "center", gap: 0.75 }}>
+          <Box variant="row" sx={{ gap: 0.75 }}>
             <Select
               size="small"
               value={hours}
@@ -329,7 +324,7 @@ export function DateTimePicker({
             </Select>
           </Box>
 
-          <Box sx={{ display: "flex", alignItems: "center", gap: 0.75 }}>
+          <Box variant="row" sx={{ gap: 0.75 }}>
             {value && (
               <Button
                 variant="outline"

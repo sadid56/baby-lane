@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Box from "@mui/material/Box";
+import { Box } from "@/components/ui/box";
 import Container from "@mui/material/Container";
-import Typography from "@mui/material/Typography";
+import { Typography } from "@/components/ui/typography";
 import PhoneOutlinedIcon from "@mui/icons-material/PhoneOutlined";
 import MailOutlinedIcon from "@mui/icons-material/MailOutlined";
 import PlaceOutlinedIcon from "@mui/icons-material/PlaceOutlined";
@@ -143,36 +143,27 @@ export default async function ContactUsPage() {
             const isClickable = Boolean(item.href);
 
             return (
-              <Box
+              <Box variant="stack"
                 key={item.title}
                 component={isClickable ? "a" : "div"}
                 href={item.href}
                 target={item.href?.startsWith("http") ? "_blank" : undefined}
                 rel={item.href?.startsWith("http") ? "noopener noreferrer" : undefined}
-                sx={{
-                  display: "flex",
-                  flexDirection: "column",
-                  p: 3,
+                sx={{ p: 3,
                   bgcolor: tokens.bgPanel,
                   border: "1px solid",
                   borderColor: tokens.borderDefault,
                   borderRadius: "16px",
                   textDecoration: "none",
-                  color: "inherit",
-                }}
+                  color: "inherit" }}
               >
-                <Box
-                  sx={{
-                    width: 44,
+                <Box variant="center"
+                  sx={{ width: 44,
                     height: 44,
                     borderRadius: "12px",
                     bgcolor: tokens.primaryLight,
                     color: tokens.primary,
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    mb: 2,
-                  }}
+                    mb: 2 }}
                 >
                   <IconComponent sx={{ fontSize: 22 }} />
                 </Box>
@@ -242,16 +233,11 @@ export default async function ContactUsPage() {
             mb: { xs: 4, md: 6 },
           }}
         >
-          <Box
-            sx={{
-              px: 3,
+          <Box variant="rowBetween"
+            sx={{ px: 3,
               py: 2,
               borderBottom: "1px solid",
-              borderColor: tokens.borderSubtle,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-            }}
+              borderColor: tokens.borderSubtle }}
           >
             <Typography sx={{ fontSize: 15, fontWeight: 700, color: tokens.textPrimary }}>
               {t("mapTitle")}

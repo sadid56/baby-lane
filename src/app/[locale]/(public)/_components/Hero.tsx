@@ -3,9 +3,9 @@
 import React, { useRef, useState } from "react";
 import NextImage from "next/image";
 import { Link, useRouter } from "@/i18n/routing";
-import { useLocale } from "next-intl";
-import Box from "@mui/material/Box";
-import Typography from "@mui/material/Typography";
+import { useLocale, useTranslations } from "next-intl";
+import { Box } from "@/components/ui/box";
+import { Typography } from "@/components/ui/typography";
 import IconButton from "@mui/material/IconButton";
 import { CircularProgress } from "@/components/ui/spinner";
 
@@ -33,7 +33,7 @@ const TRENDING_TAGS = ["Nail Trimmer", "Head Shaping Pillow", "Bath Tub", "Bottl
 export function Hero() {
   const router = useRouter();
   const locale = useLocale();
-  const isBn = locale === "bn";
+  const t = useTranslations("home");
   const searchBoxRef = useRef<HTMLDivElement | null>(null);
 
   const [searchQuery, setSearchQuery] = useState("");
@@ -84,10 +84,10 @@ export function Hero() {
           position: "relative",
           width: "100%",
           minHeight: { xs: 420, sm: 500, md: 540, lg: 570 },
-          borderRadius: { xs: "22px", sm: "28px", md: "32px", lg: "36px" },
-          border: `1px solid ${tokens.borderDefault}`,
-          boxShadow: "0 18px 48px -12px rgba(35, 22, 32, 0.08), 0 4px 16px -2px rgba(35, 22, 32, 0.03)",
-          bgcolor: "#FCE7F3",
+          borderRadius: { xs: "22px", sm: `${tokens.radiusXxl}px`, md: "32px", lg: "36px" },
+          border: tokens.borderLine,
+          boxShadow: tokens.shadowHero,
+          bgcolor: tokens.primaryContainer,
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
@@ -136,18 +136,14 @@ export function Hero() {
         </Box>
 
         {/* All Hero Content - Strictly Center Aligned */}
-        <Box
-          sx={{
-            position: "relative",
+        <Box variant="stack"
+          sx={{ position: "relative",
             zIndex: 10,
-            display: "flex",
-            flexDirection: "column",
             alignItems: "center",
             textAlign: "center",
             maxWidth: 740,
             mx: "auto",
-            width: "100%",
-          }}
+            width: "100%" }}
         >
           {/* Main Display Heading (Bilingual BN & EN) */}
           <Typography
@@ -156,15 +152,14 @@ export function Hero() {
               fontSize: { xs: 28, sm: 38, md: 46, xl: 52 },
               fontWeight: 800,
               lineHeight: 1.15,
-              letterSpacing: isBn ? "normal" : "-0.03em",
+              letterSpacing: t("heroHeadingLetterSpacing"),
               color: tokens.textPrimary,
               mb: 1.5,
             }}
           >
-            {isBn ? (
-              <>
-                আপনার কী প্রয়োজন জানান...
-                <br />
+            {t.rich("heroAiHeading", {
+              br: () => <br />,
+              ai: (chunks) => (
                 <Box
                   component='span'
                   sx={{
@@ -174,7 +169,7 @@ export function Hero() {
                     pb: "4px",
                   }}
                 >
-                  AI
+                  {chunks}
                   <Box
                     component='svg'
                     viewBox='0 0 60 10'
@@ -191,44 +186,9 @@ export function Hero() {
                   >
                     <path d='M2 7C18 2 42 2 58 7' stroke={tokens.primary} strokeWidth='3.5' strokeLinecap='round' />
                   </Box>
-                </Box>{" "}
-                খুঁজে দেবে আপনার জন্য!
-              </>
-            ) : (
-              <>
-                Tell us what you need...
-                <br />
-                Let{" "}
-                <Box
-                  component='span'
-                  sx={{
-                    position: "relative",
-                    display: "inline-block",
-                    color: tokens.primary,
-                    pb: "4px",
-                  }}
-                >
-                  AI
-                  <Box
-                    component='svg'
-                    viewBox='0 0 60 10'
-                    fill='none'
-                    sx={{
-                      position: "absolute",
-                      left: 0,
-                      right: 0,
-                      bottom: 0,
-                      width: "100%",
-                      height: 8,
-                      pointerEvents: "none",
-                    }}
-                  >
-                    <path d='M2 7C18 2 42 2 58 7' stroke={tokens.primary} strokeWidth='3.5' strokeLinecap='round' />
-                  </Box>
-                </Box>{" "}
-                find it for you!
-              </>
-            )}
+                </Box>
+              ),
+            })}
           </Typography>
 
           {/* Subtitle */}
@@ -243,9 +203,7 @@ export function Hero() {
               mb: 2.5,
             }}
           >
-            {isBn
-              ? "নবজাতকের যত্ন থেকে ইউনিক বেবি কেয়ার — আরও সহজ, নিরাপদ ও আপনার সোনামণির জন্য!"
-              : "From newborn care to smart baby essentials — safer, gentler, and just for your little one!"}
+            {t("heroAiSubtitle")}
           </Typography>
 
           {/* Clean Search Container + 1-Click Concierge Shortcut */}
@@ -267,11 +225,9 @@ export function Hero() {
                 position: "relative",
                 zIndex: 90,
                 width: "100%",
-                borderRadius: "999px",
+                borderRadius: `${tokens.radiusPill}px`,
                 bgcolor: tokens.bgPanel,
-                boxShadow: isNormalExpanded
-                  ? "0 14px 40px rgba(17, 24, 23, 0.13), 0 3px 12px rgba(17, 24, 23, 0.04)"
-                  : "0 6px 22px rgba(17, 24, 23, 0.08)",
+                boxShadow: isNormalExpanded ? tokens.shadowHeroDropdown : tokens.shadowHeroSearch,
                 transition: "box-shadow 220ms ease",
                 display: "flex",
                 alignItems: "center",
@@ -286,7 +242,7 @@ export function Hero() {
               <Box
                 component='input'
                 type='text'
-                aria-label={isBn ? "বেবি প্রোডাক্ট খুঁজুন" : "Search baby products"}
+                aria-label={t("heroSearchAriaLabel")}
                 value={searchQuery}
                 onFocus={() => {
                   setHasFocusedSearch(true);
@@ -297,7 +253,7 @@ export function Hero() {
                   if (!hasFocusedSearch) setHasFocusedSearch(true);
                   if (!isNormalExpanded) setIsNormalExpanded(true);
                 }}
-                placeholder={isBn ? "বেবি নেল ট্রিমার, পিলো, বাথটাব খুঁজুন..." : "Search nail trimmers, baby pillows, bath gear..."}
+                placeholder={t("heroSearchInputPlaceholder")}
                 sx={{
                   flex: 1,
                   minWidth: 0,
@@ -327,10 +283,10 @@ export function Hero() {
                   gap: 0.6,
                   px: { xs: 1.2, sm: 1.5 },
                   py: 0.65,
-                  borderRadius: "999px",
-                  border: "1px solid rgba(232, 74, 138, 0.38)",
+                  borderRadius: `${tokens.radiusPill}px`,
+                  border: tokens.borderLinePrimaryStrong,
                   background: "linear-gradient(135deg, rgba(232, 74, 138, 0.12) 0%, rgba(244, 114, 182, 0.16) 100%)",
-                  boxShadow: "0 2px 10px rgba(232, 74, 138, 0.14)",
+                  boxShadow: tokens.shadowPrimarySubtle,
                   color: tokens.primaryDark,
                   fontSize: { xs: 11.5, sm: 12 },
                   fontWeight: 700,
@@ -341,12 +297,12 @@ export function Hero() {
                   "&:hover": {
                     background: "linear-gradient(135deg, rgba(232, 74, 138, 0.18) 0%, rgba(244, 114, 182, 0.22) 100%)",
                     borderColor: "rgba(232, 74, 138, 0.55)",
-                    boxShadow: "0 3px 12px rgba(232, 74, 138, 0.18)",
+                    boxShadow: tokens.shadowPrimarySubtleHover,
                   },
                 }}
               >
                 <AutoAwesomeRoundedIcon sx={{ fontSize: 14, color: tokens.primary }} />
-                <span>{isBn ? "বটকে জিজ্ঞেস করুন" : "Ask Bot"}</span>
+                <span>{t("heroAskBot")}</span>
               </Box>
 
               <IconButton
@@ -375,8 +331,8 @@ export function Hero() {
                 right: 0,
                 zIndex: 95,
                 bgcolor: tokens.bgPanel,
-                borderRadius: { xs: "20px", sm: "24px" },
-                boxShadow: "0 14px 40px rgba(17, 24, 23, 0.13), 0 3px 12px rgba(17, 24, 23, 0.04)",
+                borderRadius: { xs: "20px", sm: `${tokens.radiusXl}px` },
+                boxShadow: tokens.shadowHeroDropdown,
                 display: "grid",
                 gridTemplateRows: isNormalExpanded ? "1fr" : "0fr",
                 opacity: isNormalExpanded ? 1 : 0,
@@ -395,22 +351,16 @@ export function Hero() {
                   }}
                 >
                   {/* Header + Close */}
-                  <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", mb: 1.25 }}>
+                  <Box variant="rowBetween" sx={{ mb: 1.25 }}>
                     <Typography
                       sx={{ fontSize: 11.5, fontWeight: 700, color: tokens.textMuted, display: "flex", alignItems: "center", gap: 0.5 }}
                     >
                       <TrendingUpRoundedIcon sx={{ fontSize: 14, color: tokens.primary }} />
-                      {debouncedQuery
-                        ? isBn
-                          ? "খুঁজে পাওয়া পণ্য"
-                          : "Matching Products"
-                        : isBn
-                          ? "জনপ্রিয় সার্চ ও সেরা পছন্দ"
-                          : "Popular Searches & Top Picks"}
+                      {debouncedQuery ? t("heroSearchMatching") : t("heroSearchPopular")}
                     </Typography>
                     <IconButton
                       size='small'
-                      aria-label={isBn ? "সার্চ বন্ধ করুন" : "Close search results"}
+                      aria-label={t("heroSearchCloseAria")}
                       onClick={(e) => {
                         e.stopPropagation();
                         setIsNormalExpanded(false);
@@ -435,7 +385,7 @@ export function Hero() {
                           px: 1.25,
                           py: 0.45,
                           borderRadius: `${tokens.radiusPill}px`,
-                          border: `1px solid ${tokens.borderDefault}`,
+                          border: tokens.borderLine,
                           bgcolor: tokens.bgSurface,
                           fontSize: 11.5,
                           fontWeight: 600,
@@ -452,14 +402,14 @@ export function Hero() {
 
                   {/* Live Results */}
                   {isDropdownLoading ? (
-                    <Box sx={{ display: "flex", alignItems: "center", gap: 1, py: 2, justifyContent: "center", color: tokens.textMuted }}>
+                    <Box variant="center" sx={{ gap: 1, py: 2, color: tokens.textMuted }}>
                       <CircularProgress size={16} sx={{ color: tokens.primary }} />
-                      <Typography sx={{ fontSize: 12.5 }}>{isBn ? "খোঁজা হচ্ছে..." : "Searching..."}</Typography>
+                      <Typography sx={{ fontSize: 12.5 }}>{t("heroSearching")}</Typography>
                     </Box>
                   ) : normalResults.length === 0 ? (
                     <Box sx={{ py: 1.5, textAlign: "center" }}>
                       <Typography sx={{ fontSize: 12.5, color: tokens.textMuted, mb: 1 }}>
-                        {isBn ? "সরাসরি কোনো পণ্য পাওয়া যায়নি।" : "No matching products found."}
+                        {t("heroSearchNoResults")}
                       </Typography>
                       <Box
                         component='button'
@@ -474,10 +424,10 @@ export function Hero() {
                           gap: 0.65,
                           px: 1.75,
                           py: 0.7,
-                          borderRadius: "999px",
+                          borderRadius: `${tokens.radiusPill}px`,
                           border: "none",
                           background: "linear-gradient(135deg, #D63376 0%, #E84A8A 55%, #F472B6 100%)",
-                          boxShadow: "0 4px 14px rgba(232, 74, 138, 0.28)",
+                          boxShadow: tokens.shadowPrimary,
                           color: tokens.onPrimary,
                           fontSize: 12,
                           fontWeight: 700,
@@ -485,16 +435,16 @@ export function Hero() {
                           transition: "transform 160ms ease, box-shadow 160ms ease",
                           "&:hover": {
                             transform: "translateY(-1px)",
-                            boxShadow: "0 6px 18px rgba(232, 74, 138, 0.36)",
+                            boxShadow: tokens.shadowPrimaryHover,
                           },
                         }}
                       >
                         <AutoAwesomeRoundedIcon sx={{ fontSize: 14 }} />
-                        <span>{isBn ? "বটকে জিজ্ঞেস করুন" : "Ask Bot"}</span>
+                        <span>{t("heroAskBot")}</span>
                       </Box>
                     </Box>
                   ) : (
-                    <Box sx={{ display: "flex", flexDirection: "column", gap: 0.5, maxHeight: 280, overflowY: "auto", pr: 0.5 }}>
+                    <Box variant="stack" sx={{ gap: 0.5, maxHeight: 280, overflowY: "auto", pr: 0.5 }}>
                       {normalResults.map((item) => {
                         const rawImg = item.thumbnail || "";
                         const imgSrc = (rawImg ? getAssetUrl(rawImg) : null) || "/images/default.png";
@@ -582,7 +532,7 @@ export function Hero() {
                 borderRadius: `${tokens.radiusPill}px`,
                 bgcolor: "rgba(255, 255, 255, 0.95)",
                 backdropFilter: { xs: "none", md: "blur(10px)" },
-                border: `1px solid ${tokens.borderSubtle}`,
+                border: tokens.borderLineSubtle,
                 boxShadow: tokens.shadowSm,
                 fontSize: { xs: 11.5, sm: 12.5 },
                 fontWeight: 600,
@@ -603,7 +553,7 @@ export function Hero() {
               }}
             >
               <WhatshotRoundedIcon sx={{ fontSize: 16, color: "#F97316" }} />
-              <span>{isBn ? "ট্রেন্ডিং" : "Trending"}</span>
+              <span>{t("heroPillTrending")}</span>
             </Box>
             <Box
               component={Link}
@@ -618,7 +568,7 @@ export function Hero() {
                 borderRadius: `${tokens.radiusPill}px`,
                 bgcolor: "rgba(255, 255, 255, 0.95)",
                 backdropFilter: { xs: "none", md: "blur(10px)" },
-                border: `1px solid ${tokens.borderSubtle}`,
+                border: tokens.borderLineSubtle,
                 boxShadow: tokens.shadowSm,
                 fontSize: { xs: 11.5, sm: 12.5 },
                 fontWeight: 600,
@@ -639,7 +589,7 @@ export function Hero() {
               }}
             >
               <AcUnitRoundedIcon sx={{ fontSize: 15, color: "#0284C7" }} />
-              <span>{isBn ? "উইন্টার এসেনশিয়ালস" : "Winter Essentials"}</span>
+              <span>{t("heroPillWinter")}</span>
             </Box>
             <Box
               component={Link}
@@ -654,7 +604,7 @@ export function Hero() {
                 borderRadius: `${tokens.radiusPill}px`,
                 bgcolor: "rgba(255, 255, 255, 0.95)",
                 backdropFilter: { xs: "none", md: "blur(10px)" },
-                border: `1px solid ${tokens.borderSubtle}`,
+                border: tokens.borderLineSubtle,
                 boxShadow: tokens.shadowSm,
                 fontSize: { xs: 11.5, sm: 12.5 },
                 fontWeight: 600,
@@ -675,7 +625,7 @@ export function Hero() {
               }}
             >
               <SavingsRoundedIcon sx={{ fontSize: 16, color: "#EAB308" }} />
-              <span>{isBn ? "বেস্ট বাজেট" : "Best Budget"}</span>
+              <span>{t("heroPillBudget")}</span>
             </Box>
             <IconButton
               component={Link}
@@ -688,7 +638,7 @@ export function Hero() {
                 height: 32,
                 bgcolor: "rgba(255, 255, 255, 0.95)",
                 backdropFilter: { xs: "none", md: "blur(10px)" },
-                border: `1px solid ${tokens.borderSubtle}`,
+                border: tokens.borderLineSubtle,
                 boxShadow: tokens.shadowSm,
                 color: tokens.textPrimary,
                 p: 0,

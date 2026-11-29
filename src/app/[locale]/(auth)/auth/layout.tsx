@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Box from "@mui/material/Box";
+import { Box } from "@/components/ui/box";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/routing";
@@ -63,7 +63,7 @@ export default async function AuthLayout({ children }: { children: React.ReactNo
               py: 0.9,
               borderRadius: `${tokens.radiusPill}px`,
               bgcolor: tokens.bgPanel,
-              border: `1px solid ${tokens.borderDefault}`,
+              border: tokens.borderLine,
               transition: "all 0.18s ease",
               "&:hover": {
                 bgcolor: tokens.bgSubtle,
@@ -83,26 +83,18 @@ export default async function AuthLayout({ children }: { children: React.ReactNo
       </Box>
 
       {/* Main Centered Content */}
-      <Box
+      <Box variant="stack"
         component='main'
-        sx={{
-          flex: 1,
-          display: "flex",
-          flexDirection: "column",
+        sx={{ flex: 1,
           alignItems: "center",
           justifyContent: "center",
           width: "100%",
-          my: "auto",
-        }}
+          my: "auto" }}
       >
-        <Box
-          sx={{
-            width: "100%",
+        <Box variant="stack"
+          sx={{ width: "100%",
             maxWidth: 440,
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-          }}
+            alignItems: "center" }}
         >
           {/* Brand Logo Above Card */}
           <Box sx={{ mb: { xs: 1.75, sm: 3 } }}>

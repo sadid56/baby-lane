@@ -3,8 +3,8 @@
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
-import Box from "@mui/material/Box";
-import Typography from "@mui/material/Typography";
+import { Box } from "@/components/ui/box";
+import { Typography } from "@/components/ui/typography";
 import { IconButton } from "@/components/ui/icon-button";
 import { Divider } from "@/components/ui/divider";
 import FacebookIcon from "@mui/icons-material/Facebook";
@@ -40,7 +40,7 @@ export function Footer() {
         pb: 4,
         borderTopLeftRadius: { xs: 24, md: 36 },
         borderTopRightRadius: { xs: 24, md: 36 },
-        borderTop: `1px solid ${tokens.borderDarkSubtle}`,
+        borderTop: tokens.borderLineDarkSubtle,
         overflow: "hidden",
       }}
     >
@@ -86,7 +86,7 @@ export function Footer() {
                 aria-label="Baby Lane on Facebook"
                 sx={{
                   color: tokens.textDarkMuted,
-                  border: `1px solid ${tokens.borderDark}`,
+                  border: tokens.borderLineDark,
                   "&:hover": { color: tokens.textWhite, bgcolor: "rgba(255, 255, 255, 0.08)" },
                 }}
               >
@@ -101,7 +101,7 @@ export function Footer() {
                 aria-label="Baby Lane on YouTube"
                 sx={{
                   color: tokens.textDarkMuted,
-                  border: `1px solid ${tokens.borderDark}`,
+                  border: tokens.borderLineDark,
                   "&:hover": { color: tokens.textWhite, bgcolor: "rgba(255, 255, 255, 0.08)" },
                 }}
               >
@@ -116,7 +116,7 @@ export function Footer() {
                 aria-label="Baby Lane on Instagram"
                 sx={{
                   color: tokens.textDarkMuted,
-                  border: `1px solid ${tokens.borderDark}`,
+                  border: tokens.borderLineDark,
                   "&:hover": { color: tokens.textWhite, bgcolor: "rgba(255, 255, 255, 0.08)" },
                 }}
               >
@@ -131,7 +131,7 @@ export function Footer() {
                 aria-label="Baby Lane on X"
                 sx={{
                   color: tokens.textDarkMuted,
-                  border: `1px solid ${tokens.borderDark}`,
+                  border: tokens.borderLineDark,
                   "&:hover": { color: tokens.textWhite, bgcolor: "rgba(255, 255, 255, 0.08)" },
                 }}
               >
@@ -142,17 +142,10 @@ export function Footer() {
 
           {/* 2. Shop links */}
           <Box>
-            <Typography
-              sx={{
-                fontSize: 13,
-                fontWeight: 700,
-                color: tokens.textWhite,
-                mb: 2,
-              }}
-            >
+            <Typography preset="footerHeading" sx={{ mb: 2 }}>
               {t("shopTitle")}
             </Typography>
-            <Box sx={{ display: "flex", flexDirection: "column", gap: 1.2 }}>
+            <Box variant="stack" sx={{ gap: 1.2 }}>
               <Box component={Link} href="/products" sx={linkSx}>{t("allCategories")}</Box>
               <Box component={Link} href="/products?category=newborn-bath-gear" sx={linkSx}>{t("bathGear")}</Box>
               <Box component={Link} href="/products?category=nail-grooming-care" sx={linkSx}>{t("nailCare")}</Box>
@@ -164,17 +157,10 @@ export function Footer() {
 
           {/* 3. Support links */}
           <Box>
-            <Typography
-              sx={{
-                fontSize: 13,
-                fontWeight: 700,
-                color: tokens.textWhite,
-                mb: 2,
-              }}
-            >
+            <Typography preset="footerHeading" sx={{ mb: 2 }}>
               {t("supportTitle")}
             </Typography>
-            <Box sx={{ display: "flex", flexDirection: "column", gap: 1.2 }}>
+            <Box variant="stack" sx={{ gap: 1.2 }}>
               <Box component={Link} href="/contact-us" sx={linkSx}>{t("helpCenter")}</Box>
               <Box component={Link} href="/terms" sx={linkSx}>{t("shippingPolicy")}</Box>
               <Box component={Link} href="/terms" sx={linkSx}>{t("returnRefund")}</Box>
@@ -185,17 +171,10 @@ export function Footer() {
 
           {/* 4. Company links */}
           <Box>
-            <Typography
-              sx={{
-                fontSize: 13,
-                fontWeight: 700,
-                color: tokens.textWhite,
-                mb: 2,
-              }}
-            >
+            <Typography preset="footerHeading" sx={{ mb: 2 }}>
               {t("companyTitle")}
             </Typography>
-            <Box sx={{ display: "flex", flexDirection: "column", gap: 1.2 }}>
+            <Box variant="stack" sx={{ gap: 1.2 }}>
               <Box component={Link} href="/about" sx={linkSx}>{t("aboutUs")}</Box>
               <Box component={Link} href="/about" sx={linkSx}>{t("ourStory")}</Box>
               <Box component={Link} href="/about" sx={linkSx}>{t("careers")}</Box>

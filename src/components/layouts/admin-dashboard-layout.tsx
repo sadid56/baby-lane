@@ -1,8 +1,8 @@
 "use client";
 
 import * as React from "react";
-import Box from "@mui/material/Box";
-import Typography from "@mui/material/Typography";
+import { Box } from "@/components/ui/box";
+import { Typography } from "@/components/ui/typography";
 import AppBar from "@mui/material/AppBar";
 import Toolbar from "@mui/material/Toolbar";
 import { Button } from "@/components/ui/button";
@@ -75,7 +75,7 @@ function CustomAccount() {
         </IconButton>
       }
       title={
-        <Box sx={{ display: "flex", alignItems: "center", gap: 1.25, py: 0.5 }}>
+        <Box variant="row" sx={{ gap: 1.25, py: 0.5 }}>
           <Avatar
             src={user.image || ""}
             alt={user.name || "User"}

@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { format } from "date-fns";
 
-import Box from "@mui/material/Box";
+import { Box } from "@/components/ui/box";
 import { Button } from "@/components/ui/button";
 import { InputBase } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";

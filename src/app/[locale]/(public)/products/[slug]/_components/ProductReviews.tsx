@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import Box from "@mui/material/Box";
-import Typography from "@mui/material/Typography";
+import { Box } from "@/components/ui/box";
+import { Typography } from "@/components/ui/typography";
 import Chip from "@mui/material/Chip";
 import LinearProgress from "@mui/material/LinearProgress";
 import CircularProgress from "@mui/material/CircularProgress";
@@ -148,7 +148,7 @@ export function ProductReviews({ productId, rating: initialRating, reviewsCount 
   };
 
   return (
-    <Box sx={{ display: "flex", flexDirection: "column", gap: 3.5 }}>
+    <Box variant="stack" sx={{ gap: 3.5 }}>
       {/* 1. Alibaba Rating Summary & Score Card */}
       <Box
         sx={{
@@ -197,7 +197,7 @@ export function ProductReviews({ productId, rating: initialRating, reviewsCount 
         </Box>
 
         {/* 5-Star Distribution Bars */}
-        <Box sx={{ display: "flex", flexDirection: "column", gap: 0.75 }}>
+        <Box variant="stack" sx={{ gap: 0.75 }}>
           {[5, 4, 3, 2, 1].map((star) => {
             const count = ratingCounts[star] || 0;
             const pct = totalReviews > 0 ? (count / totalReviews) * 100 : 0;
@@ -267,7 +267,7 @@ export function ProductReviews({ productId, rating: initialRating, reviewsCount 
             Share Your Experience with this Product
           </Typography>
 
-          <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
+          <Box variant="row" sx={{ gap: 2 }}>
             <Typography sx={{ fontSize: 14, fontWeight: 600, color: "text.secondary" }}>Overall Rating:</Typography>
             <Rating value={newRating} onChange={(_, val) => setNewRating(val || 5)} size='large' sx={{ color: tokens.warning }} />
           </Box>
@@ -295,7 +295,7 @@ export function ProductReviews({ productId, rating: initialRating, reviewsCount 
           {/* Photos Upload */}
           <Box>
             <Typography sx={{ fontSize: 13, fontWeight: 600, color: "text.secondary", mb: 1 }}>Add Photos (Optional, max 4):</Typography>
-            <Box sx={{ display: "flex", alignItems: "center", gap: 1.5, flexWrap: "wrap" }}>
+            <Box variant="row" sx={{ gap: 1.5, flexWrap: "wrap" }}>
               {newImages.map((img, idx) => (
                 <Box
                   key={idx}
@@ -382,9 +382,9 @@ export function ProductReviews({ productId, rating: initialRating, reviewsCount 
 
       {/* 4. Reviews List */}
       {isLoading ? (
-        <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
+        <Box variant="stack" sx={{ gap: 2 }}>
           {[1, 2, 3].map((i) => (
-            <Skeleton key={i} variant='rounded' height={140} sx={{ borderRadius: "14px" }} />
+            <Skeleton key={i} variant='rounded' height={140} />
           ))}
         </Box>
       ) : reviews.length === 0 ? (
@@ -405,7 +405,7 @@ export function ProductReviews({ productId, rating: initialRating, reviewsCount 
           </Typography>
         </Box>
       ) : (
-        <Box sx={{ display: "flex", flexDirection: "column", gap: 2.5 }}>
+        <Box variant="stack" sx={{ gap: 2.5 }}>
           {reviews.map((rev) => (
             <ReviewItemCard
               key={rev.id}
@@ -480,7 +480,7 @@ function ReviewItemCard({
     >
       {/* Header: User Avatar + Name + Rating + Date */}
       <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 2 }}>
-        <Box sx={{ display: "flex", gap: 1.5, alignItems: "center" }}>
+        <Box variant="row" sx={{ gap: 1.5 }}>
           <Avatar
             src={review.userAvatar ? getAssetUrl(review.userAvatar) : undefined}
             sx={{ width: 44, height: 44, bgcolor: tokens.primary, fontSize: 16, fontWeight: 700 }}
@@ -488,7 +488,7 @@ function ReviewItemCard({
             {review.userName.charAt(0).toUpperCase()}
           </Avatar>
           <Box>
-            <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+            <Box variant="row" sx={{ gap: 1 }}>
               <Typography sx={{ fontWeight: 700, fontSize: 14.5, color: "text.primary" }}>
                 {review.userName}
               </Typography>
@@ -557,7 +557,7 @@ function ReviewItemCard({
       )}
 
       {/* Actions: Helpful (Like) & Reply Button */}
-      <Box sx={{ display: "flex", alignItems: "center", gap: 2, pt: 1, borderTop: "1px solid", borderColor: "action.hover" }}>
+      <Box variant="row" sx={{ gap: 2, pt: 1, borderTop: "1px solid", borderColor: "action.hover" }}>
         <Button
           size="small"
           variant="ghost"
@@ -608,37 +608,25 @@ function ReviewItemCard({
 
       {/* Nested Replies Thread with Facebook-style Chain Border & Cards */}
       {review.replies && review.replies.length > 0 && (
-        <Box
-          sx={{
-            mt: 2,
+        <Box variant="stack"
+          sx={{ mt: 2,
             pt: 2,
-            borderTop: `1px solid ${tokens.borderSubtle}`,
-            display: "flex",
-            flexDirection: "column",
-            gap: 2,
-          }}
+            borderTop: tokens.borderLineSubtle,
+            gap: 2 }}
         >
-          <Box
-            sx={{
-              display: "flex",
-              alignItems: "center",
-              gap: 1,
+          <Box variant="row"
+            sx={{ gap: 1,
               color: tokens.textSecondary,
               fontSize: 12.5,
-              fontWeight: 700,
-            }}
+              fontWeight: 700 }}
           >
             <ReplyOutlinedIcon sx={{ fontSize: 16, transform: "rotate(180deg)", color: tokens.primary }} />
             <span>Discussion & Replies ({review.replies.length})</span>
           </Box>
 
-          <Box
-            sx={{
-              display: "flex",
-              flexDirection: "column",
-              gap: 2.25,
-              position: "relative",
-            }}
+          <Box variant="stack"
+            sx={{ gap: 2.25,
+              position: "relative" }}
           >
             {review.replies.map((reply, idx) => (
               <ReplyItemComponent
@@ -752,11 +740,11 @@ function ReplyItemComponent({
         </Avatar>
 
         {/* Card-based Comment Bubble */}
-        <Box sx={{ display: "flex", flexDirection: "column", gap: 0.5, flex: 1, minWidth: 0 }}>
+        <Box variant="stack" sx={{ gap: 0.5, flex: 1, minWidth: 0 }}>
           <Box
             sx={{
               bgcolor: tokens.bgPanel,
-              border: `1px solid ${tokens.borderDefault}`,
+              border: tokens.borderLine,
               borderRadius: "16px",
               p: 1.75,
               py: 1.25,
@@ -772,16 +760,11 @@ function ReplyItemComponent({
             }}
           >
             {/* Header: User name + role badge + date */}
-            <Box
-              sx={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-                gap: 1,
-                flexWrap: "wrap",
-              }}
+            <Box variant="rowBetween"
+              sx={{ gap: 1,
+                flexWrap: "wrap" }}
             >
-              <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+              <Box variant="row" sx={{ gap: 1 }}>
                 <Typography sx={{ fontWeight: 700, fontSize: 13, color: tokens.textPrimary }}>
                   {reply.userName}
                 </Typography>
@@ -809,7 +792,7 @@ function ReplyItemComponent({
           </Box>
 
           {/* Action Row below the card bubble */}
-          <Box sx={{ display: "flex", alignItems: "center", gap: 2, pl: 1, mt: 0.25 }}>
+          <Box variant="row" sx={{ gap: 2, pl: 1, mt: 0.25 }}>
             <Box
               component="button"
               type="button"
@@ -843,7 +826,7 @@ function ReplyItemComponent({
                 p: 1.25,
                 bgcolor: tokens.bgCanvas,
                 borderRadius: "14px",
-                border: `1px solid ${tokens.borderSubtle}`,
+                border: tokens.borderLineSubtle,
               }}
             >
               <TextField
@@ -875,13 +858,9 @@ function ReplyItemComponent({
 
           {/* Recursively render child replies with indented chain */}
           {reply.replies && reply.replies.length > 0 && (
-            <Box
-              sx={{
-                mt: 1.5,
-                display: "flex",
-                flexDirection: "column",
-                gap: 1.75,
-              }}
+            <Box variant="stack"
+              sx={{ mt: 1.5,
+                gap: 1.75 }}
             >
               {reply.replies.map((childReply: ReviewReplyItem, cIdx: number) => (
                 <ReplyItemComponent

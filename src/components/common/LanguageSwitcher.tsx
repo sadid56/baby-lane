@@ -2,8 +2,8 @@
 
 import KeyboardArrowDownRoundedIcon from "@mui/icons-material/KeyboardArrowDownRounded";
 import LanguageRoundedIcon from "@mui/icons-material/LanguageRounded";
-import Box from "@mui/material/Box";
-import Typography from "@mui/material/Typography";
+import { Box } from "@/components/ui/box";
+import { Typography } from "@/components/ui/typography";
 import { useLocale } from "next-intl";
 import { useTransition } from "react";
 
@@ -51,7 +51,7 @@ export function LanguageSwitcher({ variant = "footer", showIcon: _showIcon = tru
         renderValue={(value) => {
           const item = LOCALE_MAP[value as Locale];
           return (
-            <Box sx={{ display: "flex", alignItems: "center", gap: 0.85 }}>
+            <Box variant="row" sx={{ gap: 0.85 }}>
               <LanguageRoundedIcon sx={{ fontSize: 16, color: isFooter ? tokens.primary : tokens.textSecondary }} />
               <span>{item?.nativeName ?? String(value)}</span>
             </Box>

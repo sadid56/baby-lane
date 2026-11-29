@@ -5,8 +5,8 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useToast } from "@/context/toast-context";
 
-import Box from "@mui/material/Box";
-import Typography from "@mui/material/Typography";
+import { Box } from "@/components/ui/box";
+import { Typography } from "@/components/ui/typography";
 
 import {
   Button,
@@ -248,7 +248,7 @@ export default function CategoriesPage() {
   );
 
   return (
-    <Box sx={{ display: "flex", flexDirection: "column", gap: 3 }}>
+    <Box variant="stack" sx={{ gap: 3 }}>
       {/* Dashboard Header */}
       <DashboardHeader
         title="Categories"
@@ -284,7 +284,7 @@ export default function CategoriesPage() {
         fullWidth
       >
         <Form {...form}>
-          <Box component='form' onSubmit={form.handleSubmit(onSubmit)} sx={{ display: "flex", flexDirection: "column" }}>
+          <Box variant="stack" component='form' onSubmit={form.handleSubmit(onSubmit)}>
             <ModalTitle sx={{ fontSize: 18, fontWeight: 700, pb: 1 }}>
               {editingId ? "Edit Category" : "Create Category"}
             </ModalTitle>
@@ -293,7 +293,7 @@ export default function CategoriesPage() {
                 Manage your product categories here.
               </ModalContentText>
 
-              <Box sx={{ display: "flex", flexDirection: "column", gap: 2.5 }}>
+              <Box variant="stack" sx={{ gap: 2.5 }}>
                 <FormField
                   control={form.control}
                   name='name'
@@ -341,7 +341,7 @@ export default function CategoriesPage() {
                 />
 
                 {/* Image */}
-                <Box sx={{ display: "flex", flexDirection: "column", gap: 1 }}>
+                <Box variant="stack" sx={{ gap: 1 }}>
                   <Label sx={{ display: "block" }}>
                     Image
                   </Label>

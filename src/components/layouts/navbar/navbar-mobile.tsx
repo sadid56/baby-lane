@@ -3,8 +3,8 @@
 import React, { useState } from "react";
 import { useLocale } from "next-intl";
 import { Link } from "@/i18n/routing";
-import Box from "@mui/material/Box";
-import Typography from "@mui/material/Typography";
+import { Box } from "@/components/ui/box";
+import { Typography } from "@/components/ui/typography";
 import Collapse from "@mui/material/Collapse";
 import { IconButton } from "@/components/ui/icon-button";
 import { Divider } from "@/components/ui/divider";
@@ -71,7 +71,7 @@ export function NavbarMobile({ open, onClose }: NavbarMobileProps) {
       }}
     >
       {/* Header */}
-      <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", mb: 2 }}>
+      <Box variant="rowBetween" sx={{ mb: 2 }}>
         <BrandLogo variant="dark" size="sm" href="/" />
         <IconButton onClick={onClose} aria-label="Close menu" sx={{ color: tokens.textWhite }}>
           <CloseIcon />
@@ -96,7 +96,7 @@ export function NavbarMobile({ open, onClose }: NavbarMobileProps) {
           {locale === "bn" ? "বেবি কালেকশন" : "Baby Collections"}
         </Typography>
 
-        <Box sx={{ display: "flex", flexDirection: "column", gap: 1 }}>
+        <Box variant="stack" sx={{ gap: 1 }}>
           {NAV_CATEGORIES.map((category) => {
             const isExpanded = expandedCategoryId === category.id;
             const displayName = locale === "bn" ? category.nameBn : category.name;
@@ -146,28 +146,19 @@ export function NavbarMobile({ open, onClose }: NavbarMobileProps) {
 
                 {/* Subcategories Accordion Content */}
                 <Collapse in={isExpanded}>
-                  <Box
-                    sx={{
-                      p: "6px 14px 14px",
+                  <Box variant="stack"
+                    sx={{ p: "6px 14px 14px",
                       borderTop: "1px solid rgba(255, 255, 255, 0.06)",
-                      display: "flex",
-                      flexDirection: "column",
-                      gap: 1.5,
-                    }}
+                      gap: 1.5 }}
                   >
                     {subCategories.map((sub) => (
                       <Box key={sub.id}>
-                        <Box
+                        <Box variant="rowBetween"
                           component={Link}
                           href={sub.href}
                           onClick={onClose}
-                          sx={{
-                            display: "flex",
-                            alignItems: "center",
-                            justifyContent: "space-between",
-                            textDecoration: "none",
-                            mb: 0.75,
-                          }}
+                          sx={{ textDecoration: "none",
+                            mb: 0.75 }}
                         >
                           <Typography
                             sx={{
@@ -183,7 +174,7 @@ export function NavbarMobile({ open, onClose }: NavbarMobileProps) {
                           <ArrowForwardRoundedIcon sx={{ fontSize: 12, color: tokens.primary }} />
                         </Box>
 
-                        <Box sx={{ display: "flex", flexDirection: "column", gap: 0.4 }}>
+                        <Box variant="stack" sx={{ gap: 0.4 }}>
                           {sub.items.map((item) => (
                             <Box
                               key={item.title}
@@ -214,21 +205,17 @@ export function NavbarMobile({ open, onClose }: NavbarMobileProps) {
                       </Box>
                     ))}
 
-                    <Box
+                    <Box variant="row"
                       component={Link}
                       href={category.href}
                       onClick={onClose}
-                      sx={{
-                        display: "flex",
-                        alignItems: "center",
-                        gap: 0.75,
+                      sx={{ gap: 0.75,
                         pt: 1,
                         borderTop: "1px solid rgba(255, 255, 255, 0.08)",
                         color: tokens.primary,
                         fontSize: 12.5,
                         fontWeight: 600,
-                        textDecoration: "none",
-                      }}
+                        textDecoration: "none" }}
                     >
                       <span>Explore All {displayName} →</span>
                     </Box>
@@ -241,14 +228,9 @@ export function NavbarMobile({ open, onClose }: NavbarMobileProps) {
       </Box>
 
       {/* Language Switcher in Mobile Drawer */}
-      <Box
-        sx={{
-          pt: 2,
-          borderTop: "1px solid rgba(255, 255, 255, 0.1)",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-        }}
+      <Box variant="rowBetween"
+        sx={{ pt: 2,
+          borderTop: "1px solid rgba(255, 255, 255, 0.1)" }}
       >
         <Typography sx={{ fontSize: "0.8125rem", color: "rgba(255, 255, 255, 0.7)", fontWeight: 500 }}>
           Language / ভাষা

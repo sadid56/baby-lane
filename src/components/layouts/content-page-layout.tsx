@@ -2,9 +2,9 @@
 
 import React from "react";
 import { Link } from "@/i18n/routing";
-import Box from "@mui/material/Box";
+import { Box } from "@/components/ui/box";
 import Container from "@mui/material/Container";
-import Typography from "@mui/material/Typography";
+import { Typography } from "@/components/ui/typography";
 import ReactMarkdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { tokens } from "@/theme/theme";
@@ -301,7 +301,7 @@ export function ContentPageLayout({
 
           {sections &&
             sections.map((section, idx) => (
-              <Box key={idx} component="section" sx={{ display: "flex", flexDirection: "column", gap: 1.5 }}>
+              <Box variant="stack" key={idx} component="section" sx={{ gap: 1.5 }}>
                 {section.title && (
                   <Typography
                     component="h2"

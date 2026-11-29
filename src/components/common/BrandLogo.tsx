@@ -2,8 +2,8 @@
 
 import NextLink from "next/link";
 import { tokens } from "@/theme/theme";
-import Box from "@mui/material/Box";
-import Typography from "@mui/material/Typography";
+import { Box } from "@/components/ui/box";
+import { Typography } from "@/components/ui/typography";
 
 export interface BrandLogoProps {
   variant?: "dark" | "light";

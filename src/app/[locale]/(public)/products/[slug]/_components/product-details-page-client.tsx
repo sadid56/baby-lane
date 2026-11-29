@@ -4,12 +4,12 @@ import { SectionContainer } from "@/components/common/SectionContainer";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Link, useRouter } from "@/i18n/routing";
-import Box from "@mui/material/Box";
+import { Box } from "@/components/ui/box";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
 import TableCell from "@mui/material/TableCell";
 import TableRow from "@mui/material/TableRow";
-import Typography from "@mui/material/Typography";
+import { Typography } from "@/components/ui/typography";
 import NextImage from "next/image";
 import dynamic from "next/dynamic";
 import { useParams } from "next/navigation";
@@ -40,7 +40,7 @@ const ProductReviews = dynamic(() => import("./ProductReviews").then((m) => m.Pr
   loading: () => (
     <Box sx={{ pt: { xs: "8px", sm: "12px", md: "16px" }, pb: 4, display: "flex", flexDirection: "column", gap: 2 }}>
       {[1, 2].map((i) => (
-        <Skeleton key={i} variant="rounded" height={120} sx={{ borderRadius: "14px" }} />
+        <Skeleton key={i} variant="rounded" height={120} />
       ))}
     </Box>
   ),
@@ -48,7 +48,7 @@ const ProductReviews = dynamic(() => import("./ProductReviews").then((m) => m.Pr
 
 const ProductDescriptionMarkdown = dynamic(() => import("./ProductDescriptionMarkdown"), {
   loading: () => (
-    <Box sx={{ display: "flex", flexDirection: "column", gap: 1.5 }}>
+    <Box variant="stack" sx={{ gap: 1.5 }}>
       <Skeleton variant="rounded" width="60%" height={24} />
       <Skeleton variant="rounded" width="100%" height={18} />
       <Skeleton variant="rounded" width="90%" height={18} />
@@ -313,17 +313,13 @@ export default function ProductDetailsPage({ slug: propSlug, initialProduct, ini
 
   if (!product) {
     return (
-      <Box
-        sx={{
-          minHeight: "70vh",
-          display: "flex",
-          flexDirection: "column",
+      <Box variant="stack"
+        sx={{ minHeight: "70vh",
           alignItems: "center",
           justifyContent: "center",
           bgcolor: tokens.bgCanvas,
           p: 3,
-          textAlign: "center",
-        }}
+          textAlign: "center" }}
       >
         <Inventory2OutlinedIcon
           sx={{ fontSize: 64, color: tokens.textMuted, mb: 2 }}
@@ -462,7 +458,7 @@ export default function ProductDetailsPage({ slug: propSlug, initialProduct, ini
             }}
           >
             {/* 1. Left Gallery Column (Vertical Thumbnails + Main View) */}
-            <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
+            <Box variant="stack" sx={{ gap: 2 }}>
               <Box
                 sx={{
                   display: "flex",
@@ -530,22 +526,17 @@ export default function ProductDetailsPage({ slug: propSlug, initialProduct, ini
                 )}
 
                 {/* Main Large Image / Video Player with Hover Zoom */}
-                <Box
+                <Box variant="center"
                   onMouseEnter={handleMouseEnter}
                   onMouseMove={handleMouseMove}
                   onMouseLeave={handleMouseLeave}
-                  sx={{
-                    position: "relative",
+                  sx={{ position: "relative",
                     flex: 1,
                     aspectRatio: "1 / 1",
                     borderRadius: "14px",
                     overflow: "hidden",
                     bgcolor: tokens.bgCanvas,
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    cursor: mediaMode === "photos" ? (isZoomed ? "zoom-out" : "zoom-in") : "default",
-                  }}
+                    cursor: mediaMode === "photos" ? (isZoomed ? "zoom-out" : "zoom-in") : "default" }}
                 >
                   {mediaMode === "video" && videoLinks.length > 0 ? (
                     <Box
@@ -584,15 +575,12 @@ export default function ProductDetailsPage({ slug: propSlug, initialProduct, ini
                       </Box>
 
                       {/* Zoom hint badge */}
-                      <Box
-                        sx={{
-                          position: "absolute",
+                      <Box variant="row"
+                        sx={{ position: "absolute",
                           bottom: 12,
                           right: 12,
                           opacity: isZoomed ? 0 : 1,
                           transition: "opacity 150ms ease",
-                          display: "flex",
-                          alignItems: "center",
                           gap: 0.5,
                           px: 1,
                           py: 0.35,
@@ -602,8 +590,7 @@ export default function ProductDetailsPage({ slug: propSlug, initialProduct, ini
                           fontSize: 11,
                           fontWeight: 600,
                           pointerEvents: "none",
-                          backdropFilter: "blur(4px)",
-                        }}
+                          backdropFilter: "blur(4px)" }}
                       >
                         <ZoomInIcon sx={{ fontSize: 14 }} />
                         <span>{locale === "bn" ? "জুম করতে হোভার করুন" : "Hover to zoom"}</span>
@@ -685,14 +672,9 @@ export default function ProductDetailsPage({ slug: propSlug, initialProduct, ini
             }}
           >
             {/* Top Row: Category & Stock Status */}
-            <Box
-              sx={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-                gap: 1.5,
-                flexWrap: "wrap",
-              }}
+            <Box variant="rowBetween"
+              sx={{ gap: 1.5,
+                flexWrap: "wrap" }}
             >
               {product.category?.name ? (
                 <Link
@@ -732,13 +714,9 @@ export default function ProductDetailsPage({ slug: propSlug, initialProduct, ini
             </Typography>
 
             {/* Rating & Delivered Row */}
-            <Box
-              sx={{
-                display: "flex",
-                alignItems: "center",
-                gap: 1.5,
-                flexWrap: "wrap",
-              }}
+            <Box variant="row"
+              sx={{ gap: 1.5,
+                flexWrap: "wrap" }}
             >
               <Box
                 onClick={handleJumpToReviews}
@@ -803,7 +781,8 @@ export default function ProductDetailsPage({ slug: propSlug, initialProduct, ini
             <Box
               sx={{
                 p: 2,
-                bgcolor: tokens.bgCanvas,
+                bgcolor: tokens.bgSurface,
+                border: tokens.borderLineSubtle,
                 borderRadius: "14px",
               }}
             >
@@ -864,13 +843,8 @@ export default function ProductDetailsPage({ slug: propSlug, initialProduct, ini
 
             {/* Quick Key Attributes / Product Highlights */}
             {keyAttributes.length > 0 ? (
-              <Box sx={{ display: "flex", flexDirection: "column", gap: 1 }}>
-                <Box
-                  sx={{
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                  }}
+              <Box variant="stack" sx={{ gap: 1 }}>
+                <Box variant="rowBetween"
                 >
                   <Typography
                     sx={{
@@ -923,7 +897,8 @@ export default function ProductDetailsPage({ slug: propSlug, initialProduct, ini
                         minWidth: 0,
                         p: 1.25,
                         borderRadius: "12px",
-                        bgcolor: tokens.bgCanvas,
+                        bgcolor: tokens.bgSurface,
+                        border: tokens.borderLineSubtle,
                       }}
                     >
                       <Typography
@@ -961,7 +936,8 @@ export default function ProductDetailsPage({ slug: propSlug, initialProduct, ini
                       px: 1.5,
                       py: 0.6,
                       borderRadius: "9999px",
-                      bgcolor: tokens.bgCanvas,
+                      bgcolor: tokens.bgSurface,
+                      border: tokens.borderLineSubtle,
                       fontSize: 12,
                       fontWeight: 600,
                       color: tokens.textPrimary,
@@ -974,14 +950,15 @@ export default function ProductDetailsPage({ slug: propSlug, initialProduct, ini
             ) : null}
 
             {/* Quantity Stepper + Direct Order Now Row */}
-            <Box ref={buyBoxCtaRef} sx={{ display: "flex", flexDirection: "column", gap: 1, pt: 0.5 }}>
-              <Box sx={{ display: "flex", alignItems: "center", gap: 1.25 }}>
+            <Box variant="stack" ref={buyBoxCtaRef} sx={{ gap: 1, pt: 0.5 }}>
+              <Box variant="row" sx={{ gap: 1.25 }}>
                 <Box
                   sx={{
                     display: "inline-flex",
                     alignItems: "center",
                     borderRadius: `${tokens.radiusPill}px`,
-                    bgcolor: tokens.bgCanvas,
+                    bgcolor: tokens.bgSurface,
+                    border: tokens.borderLineSubtle,
                     overflow: "hidden",
                     flexShrink: 0,
                     height: 40,
@@ -995,17 +972,12 @@ export default function ProductDetailsPage({ slug: propSlug, initialProduct, ini
                   >
                     −
                   </Box>
-                  <Box
-                    sx={{
-                      minWidth: 32,
+                  <Box variant="center"
+                    sx={{ minWidth: 32,
                       height: 40,
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
                       fontSize: 14,
                       fontWeight: 700,
-                      color: tokens.textPrimary,
-                    }}
+                      color: tokens.textPrimary }}
                   >
                     {formatNumber(qty)}
                   </Box>
@@ -1125,7 +1097,7 @@ export default function ProductDetailsPage({ slug: propSlug, initialProduct, ini
           <Box sx={{ p: { xs: 2.5, md: 4 } }}>
             {/* 1. Key Attributes & Specifications Striped Table (Alibaba Style) */}
             {activeTab === "specs" && (
-              <Box sx={{ display: "flex", flexDirection: "column", gap: 3 }}>
+              <Box variant="stack" sx={{ gap: 3 }}>
                 <Typography
                   variant='h6'
                   sx={{
@@ -1166,8 +1138,8 @@ export default function ProductDetailsPage({ slug: propSlug, initialProduct, ini
                                 fontWeight: 600,
                                 color: tokens.textSecondary,
                                 bgcolor: tokens.primaryLight,
-                                borderBottom: `1px solid ${tokens.borderDefault}`,
-                                borderRight: `1px solid ${tokens.borderDefault}`,
+                                borderBottom: tokens.borderLine,
+                                borderRight: tokens.borderLine,
                                 textTransform: "capitalize",
                               }}
                             >
@@ -1182,7 +1154,7 @@ export default function ProductDetailsPage({ slug: propSlug, initialProduct, ini
                                 fontWeight: 700,
                                 color: tokens.textPrimary,
                                 bgcolor: "#FFFFFF",
-                                borderBottom: `1px solid ${tokens.borderDefault}`,
+                                borderBottom: tokens.borderLine,
                               }}
                             >
                               {attr.value}
@@ -1217,8 +1189,8 @@ export default function ProductDetailsPage({ slug: propSlug, initialProduct, ini
                                   fontWeight: 600,
                                   color: tokens.textSecondary,
                                   bgcolor: tokens.primaryLight,
-                                  borderBottom: `1px solid ${tokens.borderDefault}`,
-                                  borderRight: `1px solid ${tokens.borderDefault}`,
+                                  borderBottom: tokens.borderLine,
+                                  borderRight: tokens.borderLine,
                                   textTransform: "capitalize",
                                 }}
                               >
@@ -1234,8 +1206,8 @@ export default function ProductDetailsPage({ slug: propSlug, initialProduct, ini
                                   fontWeight: 700,
                                   color: tokens.textPrimary,
                                   bgcolor: "#FFFFFF",
-                                  borderBottom: `1px solid ${tokens.borderDefault}`,
-                                  borderRight: { md: `1px solid ${tokens.borderDefault}` },
+                                  borderBottom: tokens.borderLine,
+                                  borderRight: { md: tokens.borderLine },
                                 }}
                               >
                                 {first.value}
@@ -1254,8 +1226,8 @@ export default function ProductDetailsPage({ slug: propSlug, initialProduct, ini
                                       fontWeight: 600,
                                       color: tokens.textSecondary,
                                       bgcolor: tokens.primaryLight,
-                                      borderBottom: `1px solid ${tokens.borderDefault}`,
-                                      borderRight: `1px solid ${tokens.borderDefault}`,
+                                      borderBottom: tokens.borderLine,
+                                      borderRight: tokens.borderLine,
                                       textTransform: "capitalize",
                                     }}
                                   >
@@ -1271,7 +1243,7 @@ export default function ProductDetailsPage({ slug: propSlug, initialProduct, ini
                                       fontWeight: 700,
                                       color: tokens.textPrimary,
                                       bgcolor: "#FFFFFF",
-                                      borderBottom: `1px solid ${tokens.borderDefault}`,
+                                      borderBottom: tokens.borderLine,
                                     }}
                                   >
                                     {second.value}
@@ -1284,8 +1256,8 @@ export default function ProductDetailsPage({ slug: propSlug, initialProduct, ini
                                       display: { xs: "none", md: "table-cell" },
                                       width: "20%",
                                       bgcolor: tokens.primaryLight,
-                                      borderBottom: `1px solid ${tokens.borderDefault}`,
-                                      borderRight: `1px solid ${tokens.borderDefault}`,
+                                      borderBottom: tokens.borderLine,
+                                      borderRight: tokens.borderLine,
                                     }}
                                   />
                                   <TableCell
@@ -1293,7 +1265,7 @@ export default function ProductDetailsPage({ slug: propSlug, initialProduct, ini
                                       display: { xs: "none", md: "table-cell" },
                                       width: "30%",
                                       bgcolor: "#FFFFFF",
-                                      borderBottom: `1px solid ${tokens.borderDefault}`,
+                                      borderBottom: tokens.borderLine,
                                     }}
                                   />
                                 </>
@@ -1344,7 +1316,7 @@ export default function ProductDetailsPage({ slug: propSlug, initialProduct, ini
 
             {/* 3. Packaging & Delivery Details */}
             {activeTab === "packaging" && (
-              <Box sx={{ display: "flex", flexDirection: "column", gap: 3 }}>
+              <Box variant="stack" sx={{ gap: 3 }}>
                 <Typography
                   variant='h6'
                   sx={{
@@ -1389,13 +1361,9 @@ export default function ProductDetailsPage({ slug: propSlug, initialProduct, ini
                     >
                       {packagingInfo.packaging}
                     </Typography>
-                    <Box
-                      sx={{
-                        mt: 2,
-                        display: "flex",
-                        flexDirection: "column",
-                        gap: 0.5,
-                      }}
+                    <Box variant="stack"
+                      sx={{ mt: 2,
+                        gap: 0.5 }}
                     >
                       <Typography sx={{ fontSize: 12.5, color: tokens.textMuted }}>
                         <strong>Dimensions:</strong> {packagingInfo.boxDimensions}
@@ -1432,13 +1400,9 @@ export default function ProductDetailsPage({ slug: propSlug, initialProduct, ini
                     >
                       {packagingInfo.couriers}
                     </Typography>
-                    <Box
-                      sx={{
-                        mt: 2,
-                        display: "flex",
-                        flexDirection: "column",
-                        gap: 0.75,
-                      }}
+                    <Box variant="stack"
+                      sx={{ mt: 2,
+                        gap: 0.75 }}
                     >
                       <Typography
                         sx={{
@@ -1505,13 +1469,8 @@ export default function ProductDetailsPage({ slug: propSlug, initialProduct, ini
         {/* Related Products Carousel */}
         {relatedProducts.length > 0 && (
           <Box sx={{ mb: 6 }}>
-            <Box
-              sx={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-                mb: 3,
-              }}
+            <Box variant="rowBetween"
+              sx={{ mb: 3 }}
             >
               <Typography
                 sx={{
@@ -1564,7 +1523,7 @@ export default function ProductDetailsPage({ slug: propSlug, initialProduct, ini
           bgcolor: "rgba(255, 255, 255, 0.94)",
           backdropFilter: "blur(14px)",
           WebkitBackdropFilter: "blur(14px)",
-          borderTop: `1px solid ${tokens.borderDefault}`,
+          borderTop: tokens.borderLine,
           boxShadow: "0 -6px 24px rgba(15, 23, 42, 0.08)",
           transform: showStickyBar ? "translateY(0)" : "translateY(115%)",
           opacity: showStickyBar ? 1 : 0,
@@ -1584,7 +1543,7 @@ export default function ProductDetailsPage({ slug: propSlug, initialProduct, ini
             gap: { xs: 1.5, sm: 2.5 },
           }}
         >
-          <Box sx={{ display: "flex", alignItems: "center", gap: 1.25, minWidth: 0, flex: 1 }}>
+          <Box variant="row" sx={{ gap: 1.25, minWidth: 0, flex: 1 }}>
             {images[0] && (
               <Box
                 sx={{
@@ -1594,7 +1553,7 @@ export default function ProductDetailsPage({ slug: propSlug, initialProduct, ini
                   borderRadius: "8px",
                   overflow: "hidden",
                   bgcolor: tokens.bgCanvas,
-                  border: `1px solid ${tokens.borderSubtle}`,
+                  border: tokens.borderLineSubtle,
                   flexShrink: 0,
                 }}
               >

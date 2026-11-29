@@ -3,8 +3,8 @@
 import * as React from "react";
 import NextImage from "next/image";
 import { Link } from "@/i18n/routing";
-import Box from "@mui/material/Box";
-import Typography from "@mui/material/Typography";
+import { Box } from "@/components/ui/box";
+import { Typography } from "@/components/ui/typography";
 import { Skeleton } from "@/components/ui/skeleton";
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
@@ -14,6 +14,7 @@ import { Tooltip } from "@/components/ui/tooltip";
 import { IconButton } from "@/components/ui/icon-button";
 import { SectionContainer } from "@/components/common/SectionContainer";
 import { useCategories } from "@/query-client/categories";
+import { useHorizontalScroll } from "@/hooks/use-horizontal-scroll";
 import { getAssetUrl } from "@/lib/storage";
 
 function CategoryIcon({ src, alt }: { src: string; alt: string }) {
@@ -38,45 +39,12 @@ function CategoryIcon({ src, alt }: { src: string; alt: string }) {
 
 export function CategoryRibbon() {
   const { data: categories, isLoading } = useCategories();
-  const scrollContainerRef = React.useRef<HTMLDivElement>(null);
-  const [canScrollLeft, setCanScrollLeft] = React.useState(false);
-  const [canScrollRight, setCanScrollRight] = React.useState(false);
-
-  const checkScroll = React.useCallback(() => {
-    const el = scrollContainerRef.current;
-    if (!el) return;
-    const { scrollLeft, scrollWidth, clientWidth } = el;
-    setCanScrollLeft(scrollLeft > 6);
-    setCanScrollRight(scrollLeft < scrollWidth - clientWidth - 6);
-  }, []);
-
-  React.useEffect(() => {
-    const el = scrollContainerRef.current;
-    if (!el) return;
-
-    checkScroll();
-    el.addEventListener("scroll", checkScroll, { passive: true });
-    window.addEventListener("resize", checkScroll);
-
-    // Initial check after images/content settle
-    const timer = setTimeout(checkScroll, 150);
-
-    return () => {
-      clearTimeout(timer);
-      el.removeEventListener("scroll", checkScroll);
-      window.removeEventListener("resize", checkScroll);
-    };
-  }, [categories, checkScroll]);
-
-  const handleScroll = (direction: "left" | "right") => {
-    const el = scrollContainerRef.current;
-    if (!el) return;
-    const scrollAmount = Math.max(el.clientWidth * 0.55, 240);
-    el.scrollBy({
-      left: direction === "left" ? -scrollAmount : scrollAmount,
-      behavior: "smooth",
-    });
-  };
+  const {
+    scrollRef: scrollContainerRef,
+    canScrollLeft,
+    canScrollRight,
+    scrollByDirection: handleScroll,
+  } = useHorizontalScroll<HTMLDivElement>();
 
   const showRightArrow = canScrollRight || (isLoading && !categories);
   const showRightFade = canScrollRight || (isLoading && !categories);
@@ -109,9 +77,9 @@ export function CategoryRibbon() {
             position: "relative",
             width: "100%",
             bgcolor: tokens.bgPanel,
-            borderRadius: { xs: "22px", md: "28px" },
+            borderRadius: { xs: "22px", md: `${tokens.radiusXxl}px` },
             border: "none",
-            boxShadow: "0 4px 20px -2px rgba(15, 23, 42, 0.06)",
+            boxShadow: tokens.shadowBar,
             p: { xs: 1.25, sm: "12px 16px" },
             display: "flex",
             alignItems: "center",
@@ -185,33 +153,25 @@ export function CategoryRibbon() {
                       justifyContent: "center",
                       width: { xs: 60, sm: 70, md: 76 },
                       height: { xs: 60, sm: 70, md: 76 },
-                      borderRadius: { xs: "16px", sm: "20px" },
+                      borderRadius: { xs: `${tokens.radiusLg}px`, sm: "20px" },
                       bgcolor: tokens.bgSubtle,
-                      border: `1px solid ${tokens.borderSubtle}`,
+                      border: tokens.borderLineSubtle,
                       p: { xs: 1.15, sm: 1.4 },
                       overflow: "hidden",
                     }}
                   >
                     <Skeleton
                       variant="rounded"
-                      animation="wave"
-                      sx={{
+                      animation="wave" sx={{
                         width: "65%",
-                        height: "65%",
-                        borderRadius: "12px",
-                        bgcolor: "rgba(15, 23, 42, 0.05)",
-                      }}
+                        height: "65%",}}
                     />
                   </Box>
                   <Skeleton
                     variant="text"
-                    animation="wave"
-                    sx={{
+                    animation="wave" sx={{
                       width: "70%",
-                      height: 14,
-                      borderRadius: "6px",
-                      bgcolor: "rgba(15, 23, 42, 0.05)",
-                    }}
+                      height: 14,}}
                   />
                 </Box>
               ))
@@ -249,9 +209,9 @@ export function CategoryRibbon() {
                         justifyContent: "center",
                         width: { xs: 60, sm: 70, md: 76 },
                         height: { xs: 60, sm: 70, md: 76 },
-                        borderRadius: { xs: "16px", sm: "20px" },
+                        borderRadius: { xs: `${tokens.radiusLg}px`, sm: "20px" },
                         bgcolor: tokens.bgSubtle,
-                        border: `1px solid ${tokens.borderSubtle}`,
+                        border: tokens.borderLineSubtle,
                         transition: "background-color 0.2s ease, border-color 0.2s ease",
                         p: { xs: 1.15, sm: 1.4 },
                         overflow: "hidden",
@@ -302,8 +262,8 @@ export function CategoryRibbon() {
               transform: "translateY(-50%)",
               zIndex: 10,
               bgcolor: tokens.bgPanel,
-              border: `1px solid ${tokens.borderDefault}`,
-              boxShadow: "0 4px 14px rgba(15, 23, 42, 0.14)",
+              border: tokens.borderLine,
+              boxShadow: tokens.shadowControl,
               color: tokens.textPrimary,
               width: { xs: 34, sm: 38 },
               height: { xs: 34, sm: 38 },
@@ -331,8 +291,8 @@ export function CategoryRibbon() {
               transform: "translateY(-50%)",
               zIndex: 10,
               bgcolor: tokens.bgPanel,
-              border: `1px solid ${tokens.borderDefault}`,
-              boxShadow: "0 4px 14px rgba(15, 23, 42, 0.14)",
+              border: tokens.borderLine,
+              boxShadow: tokens.shadowControl,
               color: tokens.textPrimary,
               width: { xs: 34, sm: 38 },
               height: { xs: 34, sm: 38 },

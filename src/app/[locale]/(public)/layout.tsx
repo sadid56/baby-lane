@@ -1,4 +1,4 @@
-import Box from "@mui/material/Box";
+import { Box } from "@/components/ui/box";
 import { tokens } from "@/theme/theme";
 import { Navbar } from "@/components/layouts/navbar/navbar";
 import { Footer } from "@/components/layouts/Footer";
@@ -7,13 +7,9 @@ import { MobileBottomNav } from "@/components/layouts/MobileBottomNav";
 
 export default function PublicLayout({ children }: { children: React.ReactNode }) {
   return (
-    <Box
-      sx={{
-        display: "flex",
-        minHeight: "100vh",
-        flexDirection: "column",
-        bgcolor: tokens.bgCanvas,
-      }}
+    <Box variant="stack"
+      sx={{ minHeight: "100vh",
+        bgcolor: tokens.bgCanvas }}
     >
       <Navbar />
       <Box

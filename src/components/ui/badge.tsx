@@ -79,13 +79,13 @@ export function Badge({ variant = "default", color, sx, label, children, size = 
         return {
           bgcolor: tokens.infoSubtle,
           color: tokens.info,
-          border: `1px solid ${tokens.infoBorder}`,
+          border: tokens.borderLineInfo,
         };
       case "sale":
         return {
           bgcolor: tokens.badgeSaleSubtle,
           color: tokens.badgeSale,
-          border: `1px solid ${tokens.warningBorder}`,
+          border: tokens.borderLineWarning,
         };
       case "gaming":
         return {
@@ -99,38 +99,38 @@ export function Badge({ variant = "default", color, sx, label, children, size = 
         return {
           bgcolor: tokens.accentSubtle,
           color: tokens.primaryHover,
-          border: `1px solid ${tokens.primaryBorder}`,
+          border: tokens.borderLinePrimary,
         };
       case "secondary":
         return {
           bgcolor: tokens.bgSubtle,
           color: tokens.textSecondary,
-          border: `1px solid ${tokens.borderDefault}`,
+          border: tokens.borderLine,
         };
       case "destructive":
       case "danger":
         return {
           bgcolor: tokens.dangerSubtle,
           color: tokens.danger,
-          border: `1px solid ${tokens.dangerBorder}`,
+          border: tokens.borderLineDanger,
         };
       case "success":
         return {
           bgcolor: tokens.successSubtle,
           color: tokens.successText,
-          border: `1px solid ${tokens.successBorder}`,
+          border: tokens.borderLineSuccess,
         };
       case "warning":
         return {
           bgcolor: tokens.warningSubtle,
           color: tokens.warning,
-          border: `1px solid ${tokens.warningBorder}`,
+          border: tokens.borderLineWarning,
         };
       case "outline":
         return {
           bgcolor: "transparent",
           color: tokens.textPrimary,
-          border: `1px solid ${tokens.borderElevated}`,
+          border: tokens.borderLineElevated,
         };
       case "default":
       case "filled":
@@ -138,7 +138,7 @@ export function Badge({ variant = "default", color, sx, label, children, size = 
         return {
           bgcolor: tokens.primarySubtle,
           color: tokens.primary,
-          border: `1px solid ${tokens.primaryBorder}`,
+          border: tokens.borderLinePrimary,
         };
     }
   };

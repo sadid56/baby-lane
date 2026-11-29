@@ -1,5 +1,5 @@
 import React from "react";
-import Box, { type BoxProps } from "@mui/material/Box";
+import { Box, type BoxProps } from "@/components/ui/box";
 
 export interface SectionContainerProps extends BoxProps {
   children: React.ReactNode;

@@ -1,8 +1,8 @@
 "use client";
 
 import NextLink from "next/link";
-import Box from "@mui/material/Box";
-import Typography from "@mui/material/Typography";
+import { Box } from "@/components/ui/box";
+import { Typography } from "@/components/ui/typography";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import { keyframes } from "@emotion/react";
 import { Button } from "@/components/ui/button";
@@ -47,18 +47,13 @@ export function NewArrivalsSection({ products, isLoading }: NewArrivalsSectionPr
         px: { xs: 1, md: 2 },
       }}
     >
-      <Box
-        sx={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          mb: 3,
+      <Box variant="rowBetween"
+        sx={{ mb: 3,
           pb: 2,
           borderBottom: "2px solid",
-          borderColor: tokens.primaryBorder,
-        }}
+          borderColor: tokens.primaryBorder }}
       >
-        <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
+        <Box variant="row" sx={{ gap: 1.5 }}>
           <Box
             sx={{
               width: 4,
@@ -107,14 +102,10 @@ export function NewArrivalsSection({ products, isLoading }: NewArrivalsSectionPr
       </Box>
 
       {isLoading ? (
-        <Box
-          sx={{
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
+        <Box variant="stack"
+          sx={{ alignItems: "center",
             justifyContent: "center",
-            py: 10,
-          }}
+            py: 10 }}
         >
           <Box sx={{ position: "relative", width: 64, height: 64 }}>
             <CircularProgress size={64} thickness={3} sx={{ color: tokens.primary }} />

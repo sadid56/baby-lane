@@ -1,8 +1,8 @@
 "use client";
 
 import { useTheme } from "@mui/material/styles";
-import Box from "@mui/material/Box";
-import Typography from "@mui/material/Typography";
+import { Box } from "@/components/ui/box";
+import { Typography } from "@/components/ui/typography";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { tokens } from "@/theme/theme";
@@ -26,19 +26,15 @@ export function SalesChart({ data }: SalesChartProps) {
     >
       <CardHeader
         title={
-          <Typography
-            component='h3'
-            sx={{
-              fontSize: 18,
-              fontWeight: 700,
-              color: "text.primary",
-              lineHeight: 1.3,
-            }}
-          >
+          <Typography component='h3' preset='adminCardTitle'>
             Sales Overview
           </Typography>
         }
-        subheader={<Typography sx={{ fontSize: 14, color: "text.secondary", mt: 0.5 }}>Total sales over the last 30 days</Typography>}
+        subheader={
+          <Typography preset='adminCardSubtitle' sx={{ mt: 0.5 }}>
+            Total sales over the last 30 days
+          </Typography>
+        }
         sx={{ pb: 1 }}
       />
 
@@ -72,7 +68,7 @@ export function SalesChart({ data }: SalesChartProps) {
                       }}
                     >
                       <Box sx={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 1 }}>
-                        <Box sx={{ display: "flex", flexDirection: "column" }}>
+                        <Box variant="stack">
                           <Box
                             component='span'
                             sx={{
@@ -96,7 +92,7 @@ export function SalesChart({ data }: SalesChartProps) {
                             {label}
                           </Box>
                         </Box>
-                        <Box sx={{ display: "flex", flexDirection: "column" }}>
+                        <Box variant="stack">
                           <Box
                             component='span'
                             sx={{

@@ -2,11 +2,11 @@ import * as React from "react";
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import MoreHorizontalIcon from "@mui/icons-material/MoreHoriz";
-import Box, { type BoxProps } from "@mui/material/Box";
+import { Box, type BoxProps } from "@/components/ui/box";
 import ButtonBase, { type ButtonBaseProps } from "@mui/material/ButtonBase";
 import MuiPagination, { type PaginationProps as MuiPaginationProps } from "@mui/material/Pagination";
 import MuiPaginationItem, { type PaginationItemProps as MuiPaginationItemProps } from "@mui/material/PaginationItem";
-import Typography from "@mui/material/Typography";
+import { Typography } from "@/components/ui/typography";
 import { tokens } from "@/theme/theme";
 
 export type PaginationProps = MuiPaginationProps & Omit<BoxProps<"nav">, "onChange">;

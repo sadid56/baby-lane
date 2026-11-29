@@ -1,8 +1,8 @@
 "use client";
 
 import React, { createContext, useContext, useState, useCallback, useEffect, useRef } from "react";
-import Box from "@mui/material/Box";
-import Typography from "@mui/material/Typography";
+import { Box } from "@/components/ui/box";
+import { Typography } from "@/components/ui/typography";
 import IconButton from "@mui/material/IconButton";
 import CheckCircleRoundedIcon from "@mui/icons-material/CheckCircleRounded";
 import ErrorRoundedIcon from "@mui/icons-material/ErrorRounded";
@@ -152,7 +152,7 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
                     bgcolor: tokens.bgPanel,
                     color: tokens.textPrimary,
                     borderRadius: `${tokens.radiusLg}px`,
-                    border: `1px solid ${tokens.borderDefault}`,
+                    border: tokens.borderLine,
                     boxShadow: isHovered ? tokens.elevation3 : tokens.elevation2,
                     p: 1.5,
                     display: "flex",

@@ -33,7 +33,7 @@ export function Select<Value = unknown>({ sx, MenuProps, onOpen, ...props }: Sel
           paper: {
             sx: {
               bgcolor: tokens.bgPanel,
-              border: `1px solid ${tokens.borderDefault}`,
+              border: tokens.borderLine,
               borderRadius: `${tokens.radiusMd}px`,
               boxShadow: tokens.shadowPopover,
               mt: 0.5,

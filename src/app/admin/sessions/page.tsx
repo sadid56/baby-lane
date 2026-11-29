@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { format } from "date-fns";
 import { useToast } from "@/context/toast-context";
 
-import Box from "@mui/material/Box";
+import { Box } from "@/components/ui/box";
 import { DashboardHeader } from "@/components/admin/dashboard-header";
 import { DataTable, type DataTableColumn } from "@/components/ui/data-table";
 import { Dropdown } from "@/components/ui/dropdown";
@@ -47,7 +47,7 @@ export default function SessionsPage() {
         id: "user",
         header: "User",
         cell: (session) => (
-          <Box sx={{ display: "flex", flexDirection: "column" }}>
+          <Box variant="stack">
             <Box component='span' sx={{ fontWeight: 500, color: "text.primary" }}>
               {session.user?.name || "Unknown"}
             </Box>
@@ -64,13 +64,9 @@ export default function SessionsPage() {
           const isMobile = session.userAgent?.toLowerCase().includes("mobile");
           const DeviceIcon = isMobile ? SmartphoneIcon : MonitorIcon;
           return (
-            <Box
-              sx={{
-                display: "flex",
-                alignItems: "center",
-                gap: 1,
-                minWidth: 0,
-              }}
+            <Box variant="row"
+              sx={{ gap: 1,
+                minWidth: 0 }}
               title={session.userAgent ?? undefined}
             >
               <DeviceIcon sx={{ fontSize: 16, color: "text.secondary", flexShrink: 0 }} />
@@ -132,7 +128,7 @@ export default function SessionsPage() {
   );
 
   return (
-    <Box sx={{ display: "flex", flexDirection: "column", gap: 3 }}>
+    <Box variant="stack" sx={{ gap: 3 }}>
       {/* Dashboard Header */}
       <DashboardHeader
         title='Active Sessions'

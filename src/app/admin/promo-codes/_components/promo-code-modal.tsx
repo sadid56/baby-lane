@@ -6,10 +6,10 @@ import { useForm, type Resolver } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 
-import Box from "@mui/material/Box";
+import { Box } from "@/components/ui/box";
 import Switch from "@mui/material/Switch";
 import FormControlLabel from "@mui/material/FormControlLabel";
-import Typography from "@mui/material/Typography";
+import { Typography } from "@/components/ui/typography";
 
 import { Button } from "@/components/ui/button";
 import { TextField } from "@/components/ui/input";
@@ -149,7 +149,7 @@ export function PromoCodeModal({ open, editingPromo, isSaving, onClose, onSubmit
       fullWidth
     >
       <Form {...form}>
-        <Box component='form' onSubmit={form.handleSubmit(handleSave)} sx={{ display: "flex", flexDirection: "column" }}>
+        <Box variant="stack" component='form' onSubmit={form.handleSubmit(handleSave)}>
           <ModalTitle sx={{ fontWeight: 800, fontSize: 18, pb: 1 }}>
             {editingPromo ? `Edit Promo Code (${editingPromo.code})` : "Create Promo Code"}
           </ModalTitle>

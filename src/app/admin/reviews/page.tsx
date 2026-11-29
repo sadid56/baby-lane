@@ -3,7 +3,7 @@
 import { useCallback, useMemo, useState } from "react";
 import { format } from "date-fns";
 
-import Box from "@mui/material/Box";
+import { Box } from "@/components/ui/box";
 import { Button } from "@/components/ui/button";
 import { Modal, ModalTitle, ModalContent } from "@/components/ui/modal";
 import { DashboardHeader } from "@/components/admin/dashboard-header";
@@ -65,7 +65,7 @@ export default function AdminReviewsPage() {
         id: "customer",
         header: "Customer",
         cell: (review) => (
-          <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
+          <Box variant="row" sx={{ gap: 1.5 }}>
             {review.customerPic ? (
               <Box
                 component='img'
@@ -80,20 +80,15 @@ export default function AdminReviewsPage() {
                 }}
               />
             ) : (
-              <Box
-                sx={{
-                  height: 32,
+              <Box variant="center"
+                sx={{ height: 32,
                   width: 32,
                   borderRadius: "50%",
                   bgcolor: "action.hover",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
                   fontSize: 11,
                   fontWeight: 700,
                   color: "text.primary",
-                  flexShrink: 0,
-                }}
+                  flexShrink: 0 }}
               >
                 {review.customerName ? review.customerName.substring(0, 2).toUpperCase() : "??"}
               </Box>
@@ -108,7 +103,7 @@ export default function AdminReviewsPage() {
         id: "rating",
         header: "Rating",
         cell: (review) => (
-          <Box sx={{ display: "flex", alignItems: "center", color: tokens.warning }}>
+          <Box variant="row" sx={{ color: tokens.warning }}>
             <Box
               component='span'
               sx={{
@@ -211,7 +206,7 @@ export default function AdminReviewsPage() {
   );
 
   return (
-    <Box sx={{ display: "flex", flexDirection: "column", gap: 3 }}>
+    <Box variant="stack" sx={{ gap: 3 }}>
       {/* Dashboard Header */}
       <DashboardHeader
         title='Customer Reviews'

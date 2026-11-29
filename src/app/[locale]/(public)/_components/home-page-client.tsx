@@ -1,6 +1,6 @@
 "use client";
 
-import Box from "@mui/material/Box";
+import { Box } from "@/components/ui/box";
 import { tokens } from "@/theme/theme";
 
 import { Hero } from "./Hero";
@@ -13,14 +13,10 @@ import { FAQ } from "@/components/common/FAQ";
 
 export default function LandingPage() {
   return (
-    <Box
-      sx={{
-        display: "flex",
-        flexDirection: "column",
-        minHeight: "100vh",
+    <Box variant="stack"
+      sx={{ minHeight: "100vh",
         overflowX: "hidden",
-        bgcolor: tokens.bgCanvas,
-      }}
+        bgcolor: tokens.bgCanvas }}
     >
       {/* 1. Dark Ambient Lifestyle Hero Section */}
       <Hero />

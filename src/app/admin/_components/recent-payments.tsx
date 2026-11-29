@@ -1,7 +1,7 @@
 "use client";
 
-import Box from "@mui/material/Box";
-import Typography from "@mui/material/Typography";
+import { Box } from "@/components/ui/box";
+import { Typography } from "@/components/ui/typography";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
@@ -30,19 +30,15 @@ export function RecentPayments({ payments }: RecentPaymentsProps) {
     >
       <CardHeader
         title={
-          <Typography
-            component='h3'
-            sx={{
-              fontSize: 18,
-              fontWeight: 700,
-              color: "text.primary",
-              lineHeight: 1.3,
-            }}
-          >
+          <Typography component='h3' preset='adminCardTitle'>
             Recent Payments
           </Typography>
         }
-        subheader={<Typography sx={{ fontSize: 14, color: "text.secondary", mt: 0.5 }}>Latest financial transactions.</Typography>}
+        subheader={
+          <Typography preset='adminCardSubtitle' sx={{ mt: 0.5 }}>
+            Latest financial transactions.
+          </Typography>
+        }
         sx={{ pb: 1 }}
       />
 
@@ -52,9 +48,9 @@ export function RecentPayments({ payments }: RecentPaymentsProps) {
             <Typography sx={{ fontSize: 14 }}>No recent payments recorded.</Typography>
           </Box>
         ) : (
-          <Box sx={{ display: "flex", flexDirection: "column", gap: 3 }}>
+          <Box variant="stack" sx={{ gap: 3 }}>
             {payments.map((payment) => (
-              <Box key={payment.id} sx={{ display: "flex", alignItems: "center" }}>
+              <Box variant="row" key={payment.id}>
               <Avatar
                 src={payment.user?.image || "/avatars/01.png"}
                 alt={payment.user?.name || "Avatar"}
@@ -69,7 +65,7 @@ export function RecentPayments({ payments }: RecentPaymentsProps) {
                 {payment.user?.name?.[0]?.toUpperCase() || "U"}
               </Avatar>
 
-              <Box sx={{ ml: 2, display: "flex", flexDirection: "column", gap: 0.5, minWidth: 0 }}>
+              <Box variant="stack" sx={{ ml: 2, gap: 0.5, minWidth: 0 }}>
                 <Typography
                   sx={{
                     fontSize: 14,
@@ -94,14 +90,10 @@ export function RecentPayments({ payments }: RecentPaymentsProps) {
                 </Typography>
               </Box>
 
-              <Box
-                sx={{
-                  ml: "auto",
-                  display: "flex",
-                  flexDirection: "column",
+              <Box variant="stack"
+                sx={{ ml: "auto",
                   alignItems: "flex-end",
-                  gap: 0.5,
-                }}
+                  gap: 0.5 }}
               >
                 <Box component='span' sx={{ fontWeight: 500, fontSize: 14, color: "text.primary" }}>
                   {new Intl.NumberFormat("en-BD", {

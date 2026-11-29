@@ -1,8 +1,8 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import Box from "@mui/material/Box";
-import Typography from "@mui/material/Typography";
+import { Box } from "@/components/ui/box";
+import { Typography } from "@/components/ui/typography";
 import { useTranslations } from "next-intl";
 
 import { Divider } from "@/components/ui/divider";
@@ -106,7 +106,7 @@ export function SocialAuth({ mode, next, disabled = false, onLoadingChange, divi
 
   return (
     <>
-      <Box sx={{ display: "flex", flexDirection: "column", gap: 1.5 }}>
+      <Box variant="stack" sx={{ gap: 1.5 }}>
         {PROVIDERS.map((provider) => {
           const isLoading = loadingId === provider.id;
           return (

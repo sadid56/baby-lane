@@ -3,7 +3,7 @@
 import React from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
-import Box from "@mui/material/Box";
+import { Box } from "@/components/ui/box";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import SecurityOutlinedIcon from "@mui/icons-material/SecurityOutlined";
@@ -47,7 +47,7 @@ export function CheckoutStepperHeader({
       <Box
         sx={{
           bgcolor: tokens.bgPanel,
-          border: `1px solid ${tokens.borderDefault}`,
+          border: tokens.borderLine,
           borderRadius: "14px",
           py: { xs: 1.15, sm: 1.5 },
           px: { xs: 1.5, sm: 2.5 },

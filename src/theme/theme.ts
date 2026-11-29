@@ -43,6 +43,19 @@ export const tokens = {
   borderDark: "rgba(255, 255, 255, 0.09)",
   borderDarkSubtle: "rgba(232, 74, 138, 0.25)",
 
+  // Full 1px solid border shorthands
+  borderLine: "1px solid #EFE2E8",
+  borderLineSubtle: "1px solid #F7EEF2",
+  borderLineElevated: "1px solid #E0CDD6",
+  borderLinePrimary: "1px solid rgba(232, 74, 138, 0.28)",
+  borderLinePrimaryStrong: "1px solid rgba(232, 74, 138, 0.38)",
+  borderLineSuccess: "1px solid rgba(16, 185, 129, 0.28)",
+  borderLineWarning: "1px solid rgba(245, 158, 11, 0.28)",
+  borderLineDanger: "1px solid rgba(239, 68, 68, 0.28)",
+  borderLineInfo: "1px solid rgba(14, 165, 233, 0.28)",
+  borderLineDark: "1px solid rgba(255, 255, 255, 0.09)",
+  borderLineDarkSubtle: "1px solid rgba(232, 74, 138, 0.25)",
+
   // =========================================================================
   // MATERIAL YOU 3 (M3) PRIMARY & TONAL ROLES
   // =========================================================================
@@ -134,10 +147,19 @@ export const tokens = {
   shadowLg: "0 4px 8px 3px rgba(0, 0, 0, 0.06), 0 1px 3px 0 rgba(0, 0, 0, 0.08)",
   shadowElevated: "0 6px 12px 4px rgba(0, 0, 0, 0.06), 0 2px 4px 0 rgba(0, 0, 0, 0.08)",
   shadowPopover: "0 10px 24px -2px rgba(35, 22, 32, 0.10), 0 4px 10px -2px rgba(35, 22, 32, 0.06)",
+  shadowCard: "0 12px 36px -4px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.03)",
+  shadowCardSubtle: "0 2px 8px rgba(15, 23, 42, 0.04)",
+  shadowBar: "0 4px 20px -2px rgba(15, 23, 42, 0.06)",
+  shadowControl: "0 4px 14px rgba(15, 23, 42, 0.14)",
+  shadowHero: "0 18px 48px -12px rgba(35, 22, 32, 0.08), 0 4px 16px -2px rgba(35, 22, 32, 0.03)",
+  shadowHeroSearch: "0 6px 22px rgba(17, 24, 23, 0.08)",
+  shadowHeroDropdown: "0 14px 40px rgba(17, 24, 23, 0.13), 0 3px 12px rgba(17, 24, 23, 0.04)",
   shadowDrawerRight: "-8px 0 24px rgba(35, 22, 32, 0.07)",
   shadowDrawerLeft: "8px 0 24px rgba(35, 22, 32, 0.07)",
   shadowPrimary: "0 4px 16px rgba(232, 74, 138, 0.28)",
   shadowPrimaryHover: "0 6px 22px rgba(232, 74, 138, 0.38)",
+  shadowPrimarySubtle: "0 2px 10px rgba(232, 74, 138, 0.14)",
+  shadowPrimarySubtleHover: "0 3px 12px rgba(232, 74, 138, 0.18)",
 
   // =========================================================================
   // MATERIAL YOU 3 (M3) SHAPE TOKENS (CORNER RADII)

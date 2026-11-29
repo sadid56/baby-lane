@@ -3,7 +3,7 @@
 import * as React from "react";
 import MuiAvatar, { type AvatarProps as MuiAvatarProps } from "@mui/material/Avatar";
 import MuiAvatarGroup, { type AvatarGroupProps as MuiAvatarGroupProps } from "@mui/material/AvatarGroup";
-import Box, { type BoxProps } from "@mui/material/Box";
+import { Box, type BoxProps } from "@/components/ui/box";
 import { type SxProps, type Theme } from "@mui/material/styles";
 import { tokens } from "@/theme/theme";
 
@@ -73,16 +73,11 @@ function AvatarImage({
 
 function AvatarFallback({ sx, children, ...props }: BoxProps) {
   return (
-    <Box
-      sx={{
-        display: "flex",
-        width: "100%",
+    <Box variant="center"
+      sx={{ width: "100%",
         height: "100%",
-        alignItems: "center",
-        justifyContent: "center",
         fontWeight: 600,
-        ...sx,
-      }}
+        ...sx }}
       {...props}
     >
       {children}
@@ -127,17 +122,12 @@ function AvatarGroup({ sx, ...props }: MuiAvatarGroupProps) {
 
 function AvatarGroupCount({ sx, children, ...props }: BoxProps) {
   return (
-    <Box
-      sx={{
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        borderRadius: "50%",
+    <Box variant="center"
+      sx={{ borderRadius: "50%",
         bgcolor: tokens.bgSubtle,
         fontSize: 12,
         fontWeight: 600,
-        ...sx,
-      }}
+        ...sx }}
       {...props}
     >
       {children}

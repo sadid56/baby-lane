@@ -8,8 +8,8 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 
-import Box from "@mui/material/Box";
-import Typography from "@mui/material/Typography";
+import { Box } from "@/components/ui/box";
+import { Typography } from "@/components/ui/typography";
 import PersonOutlineIcon from "@mui/icons-material/PersonOutlined";
 import MailOutlinedIcon from "@mui/icons-material/MailOutlined";
 import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
@@ -26,24 +26,15 @@ import { signUpAction } from "@/server/actions/auth.action";
 import { supabase } from "@/lib/supabase";
 import { tokens } from "@/theme/theme";
 import { SocialAuth } from "./social-auth";
+import { USER_ROLE } from "@/constant/roles";
 
 const formSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
-  email: z.string().email("Please enter a valid email address"),
+  email: z.email("Please enter a valid email address"),
   password: z.string().min(6, "Password must be at least 6 characters"),
 });
 
 type FormValues = z.infer<typeof formSchema>;
-
-const cardSx = {
-  p: { xs: 2.25, sm: 4.25 },
-  borderRadius: `${tokens.radiusLg}px`,
-  bgcolor: tokens.bgPanel,
-  border: `1px solid ${tokens.borderDefault}`,
-  boxShadow: "0 12px 36px -4px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.03)",
-  position: "relative",
-  width: "100%",
-};
 
 export function SignUpForm() {
   const t = useTranslations("auth");
@@ -85,7 +76,7 @@ export function SignUpForm() {
           .catch(() => null);
       }
       toast.success("Account created successfully!");
-      const defaultDest = res.data?.role === "ADMIN" ? "/admin" : "/";
+      const defaultDest = res.data?.role === USER_ROLE.ADMIN ? "/admin" : "/";
       const target = next && next !== "/" ? next : defaultDest;
       router.push(target);
       router.refresh();
@@ -96,12 +87,12 @@ export function SignUpForm() {
   }
 
   return (
-    <Card sx={cardSx}>
+    <Card sx={{ width: "100%" }}>
       <Box sx={{ mb: { xs: 2.25, sm: 3.5 }, textAlign: "center" }}>
-        <Typography component="h1" sx={{ fontSize: { xs: 22, sm: 25 }, fontWeight: 800, letterSpacing: "-0.02em", color: tokens.textPrimary }}>
+        <Typography component='h1' preset='authTitle'>
           {t("signUpTitle")}
         </Typography>
-        <Typography sx={{ fontSize: 13.5, color: tokens.textSecondary, mt: 0.75 }}>
+        <Typography preset='authSubtitle' sx={{ mt: 0.75 }}>
           {t("signUpSubtitle")}
         </Typography>
       </Box>
@@ -109,7 +100,7 @@ export function SignUpForm() {
       <SocialAuth mode='signup' next={next} disabled={isLoading} onLoadingChange={setIsSocialLoading} dividerLabel={t("or")} />
 
       <Form {...form}>
-        <Box component='form' onSubmit={form.handleSubmit(onSubmit)} sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
+        <Box variant="stack" component='form' onSubmit={form.handleSubmit(onSubmit)} sx={{ gap: 2 }}>
           <FormField
             control={form.control}
             name='name'
@@ -190,18 +181,13 @@ export function SignUpForm() {
         </Box>
       </Form>
 
-      <Box
-        sx={{
-          mt: 3,
+      <Box variant="center"
+        sx={{ mt: 3,
           pt: 2.5,
-          borderTop: `1px solid ${tokens.borderSubtle}`,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
+          borderTop: tokens.borderLineSubtle,
           gap: 0.6,
           fontSize: 13.5,
-          color: tokens.textSecondary,
-        }}
+          color: tokens.textSecondary }}
       >
         <Box component='span'>{t("alreadyHaveAccount")}</Box>
         <Box

@@ -6,12 +6,13 @@ import {
   pgEnum,
 } from "drizzle-orm/pg-core";
 import { relations } from "drizzle-orm";
+import { USER_ROLE } from "@/constant/roles";
 import { order } from "./orders";
 
 // ==========================================
 // AUTH ENUMS
 // ==========================================
-export const roleEnum = pgEnum("Role", ["USER", "ADMIN"]);
+export const roleEnum = pgEnum("Role", [USER_ROLE.USER, USER_ROLE.ADMIN]);
 export type Role = (typeof roleEnum.enumValues)[number];
 
 // ==========================================
@@ -23,7 +24,7 @@ export const user = pgTable("User", {
   email: text("email").notNull().unique(),
   emailVerified: boolean("emailVerified").notNull(),
   image: text("image"),
-  role: roleEnum("role").default("USER").notNull(),
+  role: roleEnum("role").default(USER_ROLE.USER).notNull(),
   createdAt: timestamp("createdAt", { mode: "date" }).defaultNow().notNull(),
   updatedAt: timestamp("updatedAt", { mode: "date" })
     .notNull()

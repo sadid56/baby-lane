@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import NextLink from "next/link";
 import { useListQuery } from "@/hooks/use-list-query";
-import Box from "@mui/material/Box";
+import { Box } from "@/components/ui/box";
 
 import { Button } from "@/components/ui/button";
 import { IconButton } from "@/components/ui/icon-button";
@@ -189,7 +189,7 @@ export default function AdminProductsPage() {
         header: "Price",
         cell: (product) =>
           product.discountPrice ? (
-            <Box sx={{ display: "flex", flexDirection: "column" }}>
+            <Box variant="stack">
               <Box component='span' sx={{ fontWeight: 700, color: "text.primary" }}>
                 ৳{product.discountPrice.toString()}
               </Box>
@@ -255,7 +255,7 @@ export default function AdminProductsPage() {
   );
 
   return (
-    <Box sx={{ display: "flex", flexDirection: "column", gap: 3 }}>
+    <Box variant="stack" sx={{ gap: 3 }}>
       {/* Reusable Dashboard Header */}
       <DashboardHeader
         title='Products'
@@ -267,7 +267,7 @@ export default function AdminProductsPage() {
       />
 
       {/* Search Bar */}
-      <Box sx={{ display: "flex", alignItems: "center", gap: 1, maxWidth: 384 }}>
+      <Box variant="row" sx={{ gap: 1, maxWidth: 384 }}>
         <InputBase
           placeholder='Search products...'
           value={search}

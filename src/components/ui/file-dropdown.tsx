@@ -1,8 +1,8 @@
 "use client";
 
 import React, { useRef, useState } from "react";
-import Box from "@mui/material/Box";
-import Typography from "@mui/material/Typography";
+import { Box } from "@/components/ui/box";
+import { Typography } from "@/components/ui/typography";
 import CloudUploadOutlinedIcon from "@mui/icons-material/CloudUploadOutlined";
 import CloseIcon from "@mui/icons-material/Close";
 import { IconButton } from "@/components/ui/icon-button";
@@ -87,7 +87,7 @@ export function FileDropdown({
       : "Click to upload or drag & drop image";
 
   return (
-    <Box sx={{ display: "flex", flexDirection: "column", gap: 1.5 }}>
+    <Box variant="stack" sx={{ gap: 1.5 }}>
       {/* Previews */}
       {items.length > 0 && (
         <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1.5 }}>
@@ -216,18 +216,13 @@ export function FileDropdown({
           onChange={(e) => handleFiles(e.target.files)}
         />
 
-        <Box
-          sx={{
-            width: 44,
+        <Box variant="center"
+          sx={{ width: 44,
             height: 44,
             borderRadius: "50%",
             bgcolor: "rgba(232, 74, 138, 0.12)",
             color: tokens.primaryDark,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            mb: 1.25,
-          }}
+            mb: 1.25 }}
         >
           {uploading ? (
             <CircularProgress size={20} sx={{ color: tokens.primary }} />

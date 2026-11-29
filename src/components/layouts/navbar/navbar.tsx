@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
-import Box from "@mui/material/Box";
+import { Box } from "@/components/ui/box";
 import { IconButton } from "@/components/ui/icon-button";
 import { CountBadge as Badge } from "@/components/ui/badge";
 
@@ -241,7 +241,7 @@ export function Navbar() {
                 textDecoration: "none",
                 color: tokens.textPrimary,
                 bgcolor: "#FFFFFF",
-                border: `1px solid ${tokens.borderDefault}`,
+                border: tokens.borderLine,
                 transition: "all 0.2s ease",
                 "&:hover": {
                   color: tokens.primary,

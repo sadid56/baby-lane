@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import Box from "@mui/material/Box";
-import Typography from "@mui/material/Typography";
+import { Box } from "@/components/ui/box";
+import { Typography } from "@/components/ui/typography";
 import { Button } from "@/components/ui/button";
 import { InputBase } from "@/components/ui/input";
 import { AlertDialog } from "@/components/ui/alert-dialog";
@@ -146,7 +146,7 @@ export default function CartPage() {
                   px: 2.5,
                   py: 1.5,
                   bgcolor: "#F8FAFC",
-                  borderBottom: `1px solid ${tokens.borderSubtle}`,
+                  borderBottom: tokens.borderLineSubtle,
                   fontSize: 11,
                   fontWeight: 700,
                   color: tokens.textMuted,
@@ -187,7 +187,7 @@ export default function CartPage() {
                 p: { xs: 1.75, sm: 2.5 },
               }}
             >
-              <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 1.5 }}>
+              <Box variant="row" sx={{ gap: 1, mb: 1.5 }}>
                 <LocalOfferOutlinedIcon sx={{ fontSize: 16, color: tokens.primary }} />
                 <Typography sx={{ fontSize: 13, fontWeight: 700, color: tokens.textPrimary }}>
                   {t("havePromoCode")}
@@ -195,20 +195,15 @@ export default function CartPage() {
               </Box>
 
               {appliedPromo ? (
-                <Box
-                  sx={{
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                    gap: 1.5,
+                <Box variant="rowBetween"
+                  sx={{ gap: 1.5,
                     px: 2,
                     py: 1.25,
                     borderRadius: "8px",
                     bgcolor: tokens.successSubtle,
-                    border: `1px solid ${tokens.successBorder}`,
-                  }}
+                    border: tokens.borderLineSuccess }}
                 >
-                  <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+                  <Box variant="row" sx={{ gap: 1 }}>
                     <CheckCircleRoundedIcon sx={{ fontSize: 18, color: tokens.successText }} />
                     <Box>
                       <Typography sx={{ fontSize: 13, fontWeight: 700, color: tokens.textPrimary }}>

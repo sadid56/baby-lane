@@ -1,7 +1,7 @@
 "use client";
 
-import Box from "@mui/material/Box";
-import Typography from "@mui/material/Typography";
+import { Box } from "@/components/ui/box";
+import { Typography } from "@/components/ui/typography";
 import FormatQuoteIcon from "@mui/icons-material/FormatQuote";
 import StarIcon from "@mui/icons-material/Star";
 import { Avatar } from "@/components/ui/avatar";
@@ -60,7 +60,7 @@ export function ReviewCard({ review, className, sx }: ReviewCardProps) {
         <FormatQuoteIcon sx={{ fontSize: 48, transform: "rotate(180deg)" }} />
       </Box>
 
-      <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
+      <Box variant="row" sx={{ gap: 2 }}>
         <Avatar
           className='review-avatar'
           src={review.customerPic ? getAssetUrl(review.customerPic) : undefined}
@@ -82,7 +82,7 @@ export function ReviewCard({ review, className, sx }: ReviewCardProps) {
           <Typography component='h4' sx={{ fontWeight: 700, fontSize: 18, lineHeight: 1.2, color: tokens.textPrimary }}>
             {review.customerName}
           </Typography>
-          <Box sx={{ display: "flex", alignItems: "center", gap: 0.5, mt: 0.5 }}>
+          <Box variant="row" sx={{ gap: 0.5, mt: 0.5 }}>
             {Array.from({ length: 5 }).map((_, i) => (
               <StarIcon
                 key={i}

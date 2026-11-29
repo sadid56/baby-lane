@@ -6,8 +6,9 @@ import MuiCardActions, { type CardActionsProps as MuiCardActionsProps } from "@m
 import MuiCardMedia, { type CardMediaProps as MuiCardMediaProps } from "@mui/material/CardMedia";
 import MuiCardActionArea, { type CardActionAreaProps as MuiCardActionAreaProps } from "@mui/material/CardActionArea";
 import MuiPaper, { type PaperProps as MuiPaperProps } from "@mui/material/Paper";
-import Typography, { type TypographyProps } from "@mui/material/Typography";
+import { type TypographyProps } from "@/components/ui/typography";
 import { type SxProps, type Theme } from "@mui/material";
+import { Typography } from "@/components/ui/typography";
 import { tokens } from "@/theme/theme";
 
 export interface CardProps extends MuiCardProps {

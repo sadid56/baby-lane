@@ -2,8 +2,8 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
-import Box from "@mui/material/Box";
-import Typography from "@mui/material/Typography";
+import { Box } from "@/components/ui/box";
+import { Typography } from "@/components/ui/typography";
 import { Button } from "@/components/ui/button";
 import PercentIcon from "@mui/icons-material/Percent";
 import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
@@ -41,13 +41,13 @@ export default function OrderSummary({ totalPrice, totalCount, savings, promoCod
           fontWeight: 800,
           color: tokens.textPrimary,
           pb: 2,
-          borderBottom: `1px solid ${tokens.borderSubtle}`,
+          borderBottom: tokens.borderLineSubtle,
         }}
       >
         {t("orderSummary")}
       </Typography>
 
-      <Box sx={{ display: "flex", flexDirection: "column", gap: 1.5, py: 2 }}>
+      <Box variant="stack" sx={{ gap: 1.5, py: 2 }}>
         <Box sx={{ display: "flex", justifyContent: "space-between", fontSize: 14 }}>
           <Typography sx={{ fontSize: 14, color: tokens.textMuted }}>
             {t("subtotal")} ({locale === "bn" ? toBengaliNumber(totalCount) : totalCount})
@@ -89,7 +89,7 @@ export default function OrderSummary({ totalPrice, totalCount, savings, promoCod
         </Box>
       </Box>
 
-      <Box sx={{ pt: 2, borderTop: `1px solid ${tokens.borderDefault}`, mb: 3 }}>
+      <Box sx={{ pt: 2, borderTop: tokens.borderLine, mb: 3 }}>
         <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
           <Typography sx={{ fontSize: 15, fontWeight: 800, color: tokens.textPrimary }}>
             {t("total")}
@@ -131,7 +131,7 @@ export default function OrderSummary({ totalPrice, totalCount, savings, promoCod
           mt: 1.5,
           height: 42,
           borderRadius: "8px",
-          border: `1px solid ${tokens.borderDefault}`,
+          border: tokens.borderLine,
           color: tokens.textSecondary,
           fontWeight: 600,
           fontSize: 13,
@@ -142,15 +142,10 @@ export default function OrderSummary({ totalPrice, totalCount, savings, promoCod
         {t("exploreCollection")}
       </Button>
 
-      <Box
-        sx={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          gap: 0.75,
+      <Box variant="center"
+        sx={{ gap: 0.75,
           mt: 2.5,
-          color: tokens.textDisabled,
-        }}
+          color: tokens.textDisabled }}
       >
         <LockOutlinedIcon sx={{ fontSize: 14 }} />
         <Typography sx={{ fontSize: 11, fontWeight: 500 }}>

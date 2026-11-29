@@ -5,9 +5,9 @@ import { Suspense, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import Box from "@mui/material/Box";
+import { Box } from "@/components/ui/box";
 import { Button } from "@/components/ui/button";
-import Typography from "@mui/material/Typography";
+import { Typography } from "@/components/ui/typography";
 import { AlertDialog } from "@/components/ui/alert-dialog";
 import { CircularProgress } from "@/components/ui/spinner";
 
@@ -33,7 +33,131 @@ import CheckoutPageSkeleton from "./checkout-page-skeleton";
 import { useTranslations, useLocale } from "next-intl";
 import { formatPrice, toBengaliNumber } from "@/lib/i18n-utils";
 
-// ─── ConfirmDialog ─────────────────────────────────────────
+const formatCount = (val: number | string, locale: string): string => {
+  if (locale === "bn") return toBengaliNumber(val);
+  const n = typeof val === "string" ? Number(val) : val;
+  return Number.isFinite(n) ? n.toLocaleString("en-US") : String(val);
+};
+
+const parsePositiveInt = (value: string | null, fallback: number): number => {
+  const parsed = parseInt(value ?? "", 10);
+  return Number.isFinite(parsed) && parsed > 0 ? parsed : fallback;
+};
+
+const dialogProductRowSx = {
+  bgcolor: tokens.bgCanvas,
+  borderRadius: "8px",
+  p: 1.5,
+  gap: 1.5,
+  border: "none",
+};
+
+const dialogImgSx = {
+  width: 52,
+  height: 52,
+  borderRadius: "6px",
+  objectFit: "contain" as const,
+  bgcolor: tokens.bgPanel,
+  border: "none",
+  p: 0.5,
+  flexShrink: 0,
+};
+
+const dialogImgPlaceholderSx = {
+  width: 52,
+  height: 52,
+  borderRadius: "6px",
+  bgcolor: tokens.bgSubtle,
+  flexShrink: 0,
+};
+
+const dialogTitleSx = {
+  ...BN,
+  fontWeight: 800,
+  fontSize: 17,
+  color: tokens.textPrimary,
+};
+
+const dialogProductTitleSx = {
+  ...BN,
+  fontSize: 13,
+  fontWeight: 700,
+  color: tokens.textPrimary,
+  lineHeight: 1.35,
+  display: "-webkit-box",
+  WebkitLineClamp: 2,
+  WebkitBoxOrient: "vertical" as const,
+  overflow: "hidden",
+  mb: 0.5,
+};
+
+const successHeaderSx = {
+  ...BN,
+  fontSize: 18,
+  fontWeight: 800,
+  color: tokens.textPrimary,
+  letterSpacing: "-0.01em",
+};
+
+const successBoxSx = {
+  bgcolor: tokens.bgSubtle,
+  borderRadius: "12px",
+  p: 2,
+  border: tokens.borderLineSubtle,
+  gap: 1.1,
+  fontSize: 13,
+};
+
+const orderIdChipSx = {
+  fontFamily: "monospace",
+  fontSize: 12,
+  fontWeight: 700,
+  color: tokens.textPrimary,
+  bgcolor: tokens.bgPanel,
+  border: tokens.borderLine,
+  borderRadius: "6px",
+  px: 1,
+  py: 0.25,
+};
+
+const primaryActionSx = {
+  ...BN,
+  bgcolor: tokens.primary,
+  color: tokens.textWhite,
+  borderRadius: "8px",
+  fontWeight: 700,
+  fontSize: 14,
+  textTransform: "none" as const,
+  "&:hover": { bgcolor: tokens.primaryHover },
+};
+
+const mobileBarSx = {
+  position: "fixed" as const,
+  bottom: 0,
+  left: 0,
+  right: 0,
+  zIndex: 50,
+  display: { xs: "block", md: "none" },
+  bgcolor: tokens.bgPanel,
+  borderTop: tokens.borderLine,
+  p: 1.5,
+  boxShadow: tokens.shadowLg,
+};
+
+const mobileCtaSx = {
+  ...primaryActionSx,
+  py: 1.25,
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+  gap: 1,
+  "&.Mui-disabled": {
+    opacity: 0.6,
+    bgcolor: tokens.primary,
+    color: tokens.textWhite,
+  },
+};
+
 interface ConfirmDialogProps {
   open: boolean;
   onCancel: () => void;
@@ -44,7 +168,15 @@ interface ConfirmDialogProps {
   totalAmount: number;
 }
 
-function ConfirmDialog({ open, onCancel, onConfirm, img, title, count, totalAmount }: ConfirmDialogProps) {
+function ConfirmDialog({
+  open,
+  onCancel,
+  onConfirm,
+  img,
+  title,
+  count,
+  totalAmount,
+}: ConfirmDialogProps) {
   const t = useTranslations("checkout");
   const locale = useLocale();
 
@@ -54,31 +186,21 @@ function ConfirmDialog({ open, onCancel, onConfirm, img, title, count, totalAmou
       onClose={onCancel}
       onConfirm={onConfirm}
       title={
-        <Box sx={{ display: "flex", alignItems: "center", gap: 1.25 }}>
+        <Box variant="row" sx={{ gap: 1.25 }}>
           <Box
+            variant="center"
             sx={{
               width: 36,
               height: 36,
               borderRadius: "50%",
               bgcolor: tokens.primaryLight,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
               fontSize: 18,
               flexShrink: 0,
             }}
           >
             🛒
           </Box>
-          <Typography
-            component='span'
-            sx={{
-              ...BN,
-              fontWeight: 800,
-              fontSize: 17,
-              color: tokens.textPrimary,
-            }}
-          >
+          <Typography component="span" sx={dialogTitleSx}>
             {t("confirmOrderModalTitle")}
           </Typography>
         </Box>
@@ -86,86 +208,47 @@ function ConfirmDialog({ open, onCancel, onConfirm, img, title, count, totalAmou
       description={t("confirmOrderModalDesc")}
       cancelText={t("cancel")}
       confirmText={t("confirm")}
-      confirmVariant='primary'
+      confirmVariant="primary"
     >
       <Box sx={{ px: 3, pb: 1 }}>
-        <Box
-          sx={{
-            bgcolor: tokens.bgCanvas,
-            borderRadius: "8px",
-            p: 1.5,
-            display: "flex",
-            alignItems: "center",
-            gap: 1.5,
-            border: "none",
-          }}
-        >
+        <Box variant="row" sx={dialogProductRowSx}>
           {img ? (
             <Box
-              component='img'
+              component="img"
               src={getAssetUrl(img)}
               alt={title}
-              sx={{
-                width: 52,
-                height: 52,
-                borderRadius: "6px",
-                objectFit: "contain",
-                bgcolor: tokens.bgPanel,
-                border: "none",
-                p: 0.5,
-                flexShrink: 0,
-              }}
+              sx={dialogImgSx}
             />
           ) : (
-            <Box
-              sx={{
-                width: 52,
-                height: 52,
-                borderRadius: "6px",
-                bgcolor: tokens.bgSubtle,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                flexShrink: 0,
-              }}
-            >
-              <Inventory2OutlinedIcon sx={{ fontSize: 24, color: tokens.textMuted }} />
+            <Box variant="center" sx={dialogImgPlaceholderSx}>
+              <Inventory2OutlinedIcon
+                sx={{ fontSize: 24, color: tokens.textMuted }}
+              />
             </Box>
           )}
 
           <Box sx={{ flex: 1, minWidth: 0 }}>
-            <Typography
-              sx={{
-                ...BN,
-                fontSize: 13,
-                fontWeight: 700,
-                color: tokens.textPrimary,
-                lineHeight: 1.35,
-                display: "-webkit-box",
-                WebkitLineClamp: 2,
-                WebkitBoxOrient: "vertical",
-                overflow: "hidden",
-                mb: 0.5,
-              }}
-            >
-              {title}
-            </Typography>
-            <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-              <Typography sx={{ fontSize: 13, fontWeight: 800, color: tokens.primary }}>{formatPrice(totalAmount, locale)}</Typography>
+            <Typography sx={dialogProductTitleSx}>{title}</Typography>
+            <Box variant="row" sx={{ gap: 1 }}>
+              <Typography
+                sx={{ fontSize: 13, fontWeight: 800, color: tokens.primary }}
+              >
+                {formatPrice(totalAmount, locale)}
+              </Typography>
               <Box
                 sx={{
                   ...BN,
                   fontSize: 11,
                   color: tokens.textMuted,
                   bgcolor: tokens.bgPanel,
-                  border: `1px solid ${tokens.borderDefault}`,
+                  border: tokens.borderLine,
                   px: 0.75,
                   py: "1px",
                   borderRadius: "4px",
                   fontWeight: 600,
                 }}
               >
-                {t("itemsCount", { count: locale === "bn" ? toBengaliNumber(count) : count })}
+                {t("itemsCount", { count: formatCount(count, locale) })}
               </Box>
             </Box>
           </Box>
@@ -175,31 +258,205 @@ function ConfirmDialog({ open, onCancel, onConfirm, img, title, count, totalAmou
   );
 }
 
-// ─── Main page content ─────────────────────────────────────
+interface OrderSuccessDialogProps {
+  open: boolean;
+  orderId: string;
+  totalAmount: number;
+  onClose: () => void;
+  onContinue: () => void;
+}
+
+function OrderSuccessDialog({
+  open,
+  orderId,
+  totalAmount,
+  onClose,
+  onContinue,
+}: OrderSuccessDialogProps) {
+  const t = useTranslations("checkout");
+  const locale = useLocale();
+
+  return (
+    <AlertDialog
+      open={open}
+      onClose={onClose}
+      title={
+        <Box variant="row" sx={{ gap: 1.5 }}>
+          <Box
+            variant="center"
+            sx={{
+              width: 40,
+              height: 40,
+              borderRadius: "50%",
+              bgcolor: tokens.primaryLight,
+              border: tokens.borderLinePrimary,
+              color: tokens.primary,
+              flexShrink: 0,
+            }}
+          >
+            <CheckCircleRoundedIcon sx={{ fontSize: 22 }} />
+          </Box>
+          <Typography component="span" sx={successHeaderSx}>
+            {t("orderSuccessTitle")}
+          </Typography>
+        </Box>
+      }
+      description={t("orderSuccessDesc")}
+      cancelText={t("goToHome")}
+      confirmText={t("continueShopping")}
+      confirmVariant="primary"
+      onConfirm={onContinue}
+    >
+      <Box sx={{ px: 3, pb: 0.5 }}>
+        <Box variant="stack" sx={successBoxSx}>
+          {orderId && (
+            <Box variant="rowBetween">
+              <Box component="span" sx={{ ...BN, color: tokens.textMuted }}>
+                {t("orderId")}
+              </Box>
+              <Box
+                component="span"
+                title={orderId}
+                sx={orderIdChipSx}
+              >
+                #{orderId.slice(0, 8).toUpperCase()}
+              </Box>
+            </Box>
+          )}
+          <Box variant="rowBetween">
+            <Box component="span" sx={{ ...BN, color: tokens.textMuted }}>
+              {t("paymentMethodLabel")}
+            </Box>
+            <Box
+              component="span"
+              sx={{ ...BN, fontWeight: 700, color: tokens.textPrimary }}
+            >
+              {t("paymentMethodValue")}
+            </Box>
+          </Box>
+          <Box
+            sx={{
+              pt: 1.1,
+              mt: 0.25,
+              borderTop: `1px dashed ${tokens.borderDefault}`,
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+            }}
+          >
+            <Box
+              component="span"
+              sx={{ ...BN, fontWeight: 600, color: tokens.textSecondary }}
+            >
+              {t("totalPayable")}
+            </Box>
+            <Box
+              component="span"
+              sx={{ fontWeight: 800, color: tokens.primary, fontSize: 17 }}
+            >
+              {formatPrice(totalAmount, locale)}
+            </Box>
+          </Box>
+        </Box>
+      </Box>
+    </AlertDialog>
+  );
+}
+
+function ProductNotFoundView() {
+  const t = useTranslations("checkout");
+
+  return (
+    <Box
+      variant="stack"
+      sx={{
+        minHeight: "60vh",
+        alignItems: "center",
+        justifyContent: "center",
+        px: 2,
+        textAlign: "center",
+      }}
+    >
+      <Box
+        variant="center"
+        sx={{
+          width: 72,
+          height: 72,
+          borderRadius: "50%",
+          bgcolor: tokens.bgCanvas,
+          border: tokens.borderLine,
+          mb: 2.5,
+        }}
+      >
+        <Inventory2OutlinedIcon sx={{ fontSize: 32, color: tokens.textMuted }} />
+      </Box>
+      <Typography
+        sx={{
+          ...BN,
+          fontSize: 24,
+          fontWeight: 800,
+          color: tokens.textPrimary,
+          mb: 1,
+        }}
+      >
+        {t("productNotFound")}
+      </Typography>
+      <Typography
+        sx={{ ...BN, color: tokens.textMuted, mb: 3, fontSize: 14 }}
+      >
+        {t("productNotFoundDesc")}
+      </Typography>
+      <Button
+        component={Link}
+        href="/products"
+        disableElevation
+        sx={{ ...primaryActionSx, px: 3.5, py: 1.25 }}
+      >
+        {t("startShopping")}
+      </Button>
+    </Box>
+  );
+}
+
 function CheckoutPageContent() {
   const t = useTranslations("checkout");
   const locale = useLocale();
   const toast = useToast();
   const router = useRouter();
   const searchParams = useSearchParams();
+
   const buyNowSlug = searchParams.get("buyNow");
-  const buyNowQty = parseInt(searchParams.get("qty") || "1");
+  const isBuyNow = !!buyNowSlug;
+  const initialQty = parsePositiveInt(searchParams.get("qty"), 1);
 
-  const { cart, totalPrice: cartTotal, updateQty, removeItem, clearCart, isLoaded } = useCart();
-  const { data: buyNowProduct, isLoading: isLoadingProduct } = useProduct(buyNowSlug as string);
+  const {
+    cart,
+    totalPrice: cartTotal,
+    updateQty,
+    removeItem,
+    clearCart,
+    isLoaded,
+  } = useCart();
+  const { data: buyNowProduct, isLoading: isLoadingProduct } = useProduct(
+    buyNowSlug ?? "",
+  );
 
-  const [isBuyNow] = useState(!!buyNowSlug);
-  const [localQty, setLocalQty] = useState(buyNowQty);
-  const activeSubtotal = isBuyNow && buyNowProduct ? Number(buyNowProduct.discountPrice || buyNowProduct.price) * localQty : cartTotal;
-  const { appliedPromo, removePromoCode } = usePromoCode(activeSubtotal);
+  const [localQty, setLocalQty] = useState(initialQty);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isOrderConfirmed, setIsOrderConfirmed] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
   const [pendingData, setPendingData] = useState<CheckoutValues | null>(null);
-  const [confirmedOrder, setConfirmedOrder] = useState<{ orderId: string; totalAmount: number } | null>(null);
-  const { data: session } = authClient.useSession();
+  const [confirmedOrder, setConfirmedOrder] = useState<{
+    orderId: string;
+    totalAmount: number;
+  } | null>(null);
 
-  const formatNumber = (val: number | string) => (locale === "bn" ? toBengaliNumber(val) : val.toString());
+  const { data: session } = authClient.useSession();
+  const { appliedPromo, removePromoCode } = usePromoCode(
+    isBuyNow && buyNowProduct
+      ? Number(buyNowProduct.discountPrice || buyNowProduct.price) * localQty
+      : cartTotal,
+  );
 
   useEffect(() => {
     if (!isBuyNow && isLoaded && cart.length === 0 && !isOrderConfirmed) {
@@ -229,10 +486,9 @@ function CheckoutPageContent() {
   const locationValue = watch("location");
 
   useEffect(() => {
-    if (session?.user) {
-      if (session.user.name) setValue("name", session.user.name);
-      if (session.user.phoneNumber) setValue("phone", session.user.phoneNumber);
-    }
+    if (!session?.user) return;
+    if (session.user.name) setValue("name", session.user.name);
+    if (session.user.phoneNumber) setValue("phone", session.user.phoneNumber);
   }, [session, setValue]);
 
   const productsToOrder = isBuyNow
@@ -243,7 +499,9 @@ function CheckoutPageContent() {
             title: buyNowProduct.title,
             slug: buyNowProduct.slug,
             price: Number(buyNowProduct.price),
-            discountPrice: buyNowProduct.discountPrice ? Number(buyNowProduct.discountPrice) : undefined,
+            discountPrice: buyNowProduct.discountPrice
+              ? Number(buyNowProduct.discountPrice)
+              : undefined,
             images: buyNowProduct.images,
             qty: localQty,
           },
@@ -251,117 +509,60 @@ function CheckoutPageContent() {
       : []
     : cart;
 
-  if (isBuyNow && isLoadingProduct) {
+  if (isBuyNow && isLoadingProduct) return <CheckoutPageSkeleton />;
+  if (isBuyNow && !buyNowProduct) return <ProductNotFoundView />;
+  if (!isBuyNow && !isOrderConfirmed && !isLoaded)
     return <CheckoutPageSkeleton />;
-  }
+  if (!isBuyNow && !isOrderConfirmed && cart.length === 0) return null;
 
-  if (isBuyNow && !buyNowProduct && !isLoadingProduct) {
-    return (
-      <Box
-        sx={{
-          minHeight: "60vh",
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          justifyContent: "center",
-          px: 2,
-          textAlign: "center",
-        }}
-      >
-        <Box
-          sx={{
-            width: 72,
-            height: 72,
-            borderRadius: "50%",
-            bgcolor: tokens.bgCanvas,
-            border: `1px solid ${tokens.borderDefault}`,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            mb: 2.5,
-          }}
-        >
-          <Inventory2OutlinedIcon sx={{ fontSize: 32, color: tokens.textMuted }} />
-        </Box>
-        <Typography
-          sx={{
-            ...BN,
-            fontSize: 24,
-            fontWeight: 800,
-            color: tokens.textPrimary,
-            mb: 1,
-          }}
-        >
-          {t("productNotFound")}
-        </Typography>
-        <Typography sx={{ ...BN, color: tokens.textMuted, mb: 3, fontSize: 14 }}>{t("productNotFoundDesc")}</Typography>
-        <Button
-          component={Link}
-          href='/products'
-          disableElevation
-          sx={{
-            ...BN,
-            px: 3.5,
-            py: 1.25,
-            bgcolor: tokens.primary,
-            color: tokens.textWhite,
-            borderRadius: "8px",
-            fontWeight: 700,
-            fontSize: 14,
-            textTransform: "none",
-            "&:hover": { bgcolor: tokens.primaryHover },
-          }}
-        >
-          {t("startShopping")}
-        </Button>
-      </Box>
-    );
-  }
-
-  if (!isBuyNow && !isOrderConfirmed && !isLoaded) {
-    return <CheckoutPageSkeleton />;
-  }
-
-  if (!isBuyNow && !isOrderConfirmed && cart.length === 0) {
-    return null;
-  }
-
-  const confirmedProduct = productsToOrder[0];
-  const confirmedImg = confirmedProduct?.images?.[0] ?? "";
-  const confirmedCount = productsToOrder.reduce((s, p) => s + (isBuyNow ? localQty : p.qty), 0);
-
-  const dialogImg = confirmedImg;
-  const dialogTitle =
-    productsToOrder.length > 1
-      ? t("productsCount", { count: formatNumber(productsToOrder.length), items: formatNumber(confirmedCount) })
-      : (confirmedProduct?.title ?? "");
-
-  const subtotal = activeSubtotal;
-  const originalSubtotal = productsToOrder.reduce((sum, item) => sum + Number(item.price) * (isBuyNow ? localQty : item.qty), 0);
-  const discountAmount = Math.max(originalSubtotal - subtotal, 0);
+  const activeSubtotal = productsToOrder.reduce(
+    (sum, item) =>
+      sum + Number(item.discountPrice || item.price) * item.qty,
+    0,
+  );
+  const originalSubtotal = productsToOrder.reduce(
+    (sum, item) => sum + Number(item.price) * item.qty,
+    0,
+  );
+  const discountAmount = Math.max(originalSubtotal - activeSubtotal, 0);
   const promoDiscount = appliedPromo?.discountAmount ?? 0;
   const deliveryCharge = locationValue === "inside_dhaka" ? 80 : 130;
-  const totalAmount = Math.max(subtotal - promoDiscount, 0) + deliveryCharge;
+  const totalAmount = Math.max(activeSubtotal - promoDiscount, 0) + deliveryCharge;
+
+  const firstItem = productsToOrder[0];
+  const dialogImg = firstItem?.images?.[0] ?? "";
+  const totalItemCount = productsToOrder.reduce((s, p) => s + p.qty, 0);
+  const dialogTitle =
+    productsToOrder.length > 1
+      ? t("productsCount", {
+          count: formatCount(productsToOrder.length, locale),
+          items: formatCount(totalItemCount, locale),
+        })
+      : (firstItem?.title ?? "");
 
   const handleIncreaseQty = (id: string) => {
     if (isBuyNow) {
       setLocalQty((prev) => prev + 1);
-    } else {
-      const item = cart.find((i) => i.id === id);
-      if (item) updateQty(id, item.qty + 1);
+      return;
     }
+    const item = cart.find((i) => i.id === id);
+    if (item) updateQty(id, item.qty + 1);
   };
 
   const handleDecreaseQty = (id: string) => {
     if (isBuyNow) {
       setLocalQty((prev) => Math.max(1, prev - 1));
-    } else {
-      const item = cart.find((i) => i.id === id);
-      if (item) updateQty(id, Math.max(1, item.qty - 1));
+      return;
     }
+    const item = cart.find((i) => i.id === id);
+    if (item) updateQty(id, Math.max(1, item.qty - 1));
   };
 
   const handleRemoveItem = (id: string) => {
+    if (isBuyNow) {
+      router.push(`/products/${buyNowProduct?.slug ?? ""}`);
+      return;
+    }
     removeItem(id);
   };
 
@@ -372,7 +573,7 @@ function CheckoutPageContent() {
       const orderItems = productsToOrder.map((item) => ({
         id: item.id,
         title: item.title,
-        qty: isBuyNow ? localQty : item.qty,
+        qty: item.qty,
         price: Number(item.discountPrice || item.price),
         image: item.images?.[0] || "",
       }));
@@ -390,7 +591,7 @@ function CheckoutPageContent() {
       });
 
       if (!res.success) {
-        toast.error(res.message || "Something went wrong! Please try again.");
+        toast.error(res.message || t("genericError"));
         return;
       }
 
@@ -399,15 +600,13 @@ function CheckoutPageContent() {
         totalAmount: res.data?.totalAmount ?? totalAmount,
       });
 
-      if (!isBuyNow) {
-        clearCart();
-      }
+      if (!isBuyNow) clearCart();
       removePromoCode();
-
       reset();
       setIsOrderConfirmed(true);
-    } catch {
-      toast.error("Network error! Please try again.");
+    } catch (err) {
+      console.error("[checkout] createOrder failed:", err);
+      toast.error(t("networkError"));
     } finally {
       setIsSubmitting(false);
     }
@@ -419,15 +618,24 @@ function CheckoutPageContent() {
   };
 
   const handleInvalidSubmit = (formErrors: typeof errors) => {
-    const firstError = Object.values(formErrors)[0];
-    if (firstError?.message) {
-      toast.error(firstError.message);
+    for (const [key, value] of Object.entries(formErrors)) {
+      if (key === "root") continue;
+      const message = (value as { message?: string } | undefined)?.message;
+      if (message) {
+        toast.error(message);
+        return;
+      }
     }
   };
 
   return (
-    <Box sx={{ bgcolor: tokens.bgCanvas, minHeight: "100vh", pb: { xs: 12, md: 8 } }}>
-      {/* Step 1: Pre-order Confirmation Dialog */}
+    <Box
+      sx={{
+        bgcolor: tokens.bgCanvas,
+        minHeight: "100vh",
+        pb: { xs: 12, md: 8 },
+      }}
+    >
       <ConfirmDialog
         open={showConfirm}
         onCancel={() => setShowConfirm(false)}
@@ -436,133 +644,34 @@ function CheckoutPageContent() {
         }}
         img={dialogImg}
         title={dialogTitle}
-        count={confirmedCount}
+        count={totalItemCount}
         totalAmount={totalAmount}
       />
 
-      {/* Step 2: Post-order Success Dialog */}
-      <AlertDialog
+      <OrderSuccessDialog
         open={isOrderConfirmed}
+        orderId={confirmedOrder?.orderId ?? ""}
+        totalAmount={confirmedOrder?.totalAmount ?? totalAmount}
         onClose={() => {
           setIsOrderConfirmed(false);
           router.push("/");
         }}
-        title={
-          <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
-            <Box
-              sx={{
-                width: 40,
-                height: 40,
-                borderRadius: "50%",
-                bgcolor: tokens.primaryLight,
-                border: `1px solid ${tokens.primaryBorder}`,
-                color: tokens.primary,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                flexShrink: 0,
-              }}
-            >
-              <CheckCircleRoundedIcon sx={{ fontSize: 22 }} />
-            </Box>
-            <Typography
-              component='span'
-              sx={{
-                ...BN,
-                fontSize: 18,
-                fontWeight: 800,
-                color: tokens.textPrimary,
-                letterSpacing: "-0.01em",
-              }}
-            >
-              {t("orderSuccessTitle")}
-            </Typography>
-          </Box>
-        }
-        description={t("orderSuccessDesc")}
-        cancelText={t("goToHome")}
-        confirmText={t("continueShopping")}
-        confirmVariant='primary'
-        onConfirm={() => {
+        onContinue={() => {
           setIsOrderConfirmed(false);
           router.push("/products");
         }}
-      >
-        <Box sx={{ px: 3, pb: 0.5 }}>
-          <Box
-            sx={{
-              bgcolor: tokens.bgSubtle,
-              borderRadius: "12px",
-              p: 2,
-              border: `1px solid ${tokens.borderSubtle}`,
-              display: "flex",
-              flexDirection: "column",
-              gap: 1.1,
-              fontSize: 13,
-            }}
-          >
-            {confirmedOrder?.orderId && (
-              <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                <Box component='span' sx={{ ...BN, color: tokens.textMuted }}>
-                  Order ID
-                </Box>
-                <Box
-                  component='span'
-                  sx={{
-                    fontFamily: "monospace",
-                    fontSize: 12,
-                    fontWeight: 700,
-                    color: tokens.textPrimary,
-                    bgcolor: tokens.bgPanel,
-                    border: `1px solid ${tokens.borderDefault}`,
-                    borderRadius: "6px",
-                    px: 1,
-                    py: 0.25,
-                  }}
-                >
-                  #{confirmedOrder.orderId.slice(0, 8).toUpperCase()}
-                </Box>
-              </Box>
-            )}
-            <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-              <Box component='span' sx={{ ...BN, color: tokens.textMuted }}>
-                {t("paymentMethodLabel")}
-              </Box>
-              <Box component='span' sx={{ ...BN, fontWeight: 700, color: tokens.textPrimary }}>
-                {t("paymentMethodValue")}
-              </Box>
-            </Box>
-            <Box
-              sx={{
-                pt: 1.1,
-                mt: 0.25,
-                borderTop: `1px dashed ${tokens.borderDefault}`,
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "center",
-              }}
-            >
-              <Box component='span' sx={{ ...BN, fontWeight: 600, color: tokens.textSecondary }}>
-                {t("totalPayable")}
-              </Box>
-              <Box component='span' sx={{ fontWeight: 800, color: tokens.primary, fontSize: 17 }}>
-                {formatPrice(confirmedOrder?.totalAmount ?? totalAmount, locale)}
-              </Box>
-            </Box>
-          </Box>
-        </Box>
-      </AlertDialog>
+      />
 
-      {/* Universal Stepper Header */}
       <CheckoutStepperHeader
-        currentStep='checkout'
-        backHref={isBuyNow ? `/products/${buyNowProduct?.slug || ""}` : "/cart"}
+        currentStep="checkout"
+        backHref={
+          isBuyNow ? `/products/${buyNowProduct?.slug ?? ""}` : "/cart"
+        }
         backLabel={isBuyNow ? t("backToProduct") : t("backToCart")}
       />
 
-      {/* Main Container */}
       <Box
-        component='main'
+        component="main"
         sx={{
           maxWidth: 1200,
           mx: "auto",
@@ -578,19 +687,20 @@ function CheckoutPageContent() {
             alignItems: "start",
           }}
         >
-          {/* Left: Form */}
           <Box>
             <CheckoutForm
               register={register}
               errors={errors}
               locationValue={locationValue}
               setValue={setValue}
-              onSubmit={handleSubmit(handleInitialSubmit, handleInvalidSubmit)}
+              onSubmit={handleSubmit(
+                handleInitialSubmit,
+                handleInvalidSubmit,
+              )}
             />
           </Box>
 
-          {/* Right: Order Summary */}
-          <Box sx={{ display: "flex", flexDirection: "column", gap: 3 }}>
+          <Box variant="stack" sx={{ gap: 3 }}>
             <OrderSummary
               products={productsToOrder}
               isBuyNow={isBuyNow}
@@ -610,41 +720,19 @@ function CheckoutPageContent() {
         </Box>
       </Box>
 
-      {/* Mobile Sticky Bottom Checkout Bar */}
-      <Box
-        sx={{
-          position: "fixed",
-          bottom: 0,
-          left: 0,
-          right: 0,
-          zIndex: 50,
-          display: { xs: "block", md: "none" },
-          bgcolor: tokens.bgPanel,
-          borderTop: `1px solid ${tokens.borderDefault}`,
-          p: 1.5,
-          boxShadow: tokens.shadowLg,
-        }}
-      >
+      <Box sx={mobileBarSx}>
         <Box sx={{ maxWidth: 600, mx: "auto" }}>
-          <Box
-            sx={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-              mb: 1,
-            }}
-          >
+          <Box variant="rowBetween" sx={{ mb: 1 }}>
             <Box sx={{ display: "flex", alignItems: "baseline", gap: 0.75 }}>
-              <Box component='span' sx={{ ...BN, fontSize: 13, color: tokens.textSecondary }}>
+              <Box
+                component="span"
+                sx={{ ...BN, fontSize: 13, color: tokens.textSecondary }}
+              >
                 {t("totalLabel")}
               </Box>
               <Box
-                component='span'
-                sx={{
-                  fontSize: 18,
-                  fontWeight: 800,
-                  color: tokens.textPrimary,
-                }}
+                component="span"
+                sx={{ fontSize: 18, fontWeight: 800, color: tokens.textPrimary }}
               >
                 {formatPrice(totalAmount, locale)}
               </Box>
@@ -665,27 +753,12 @@ function CheckoutPageContent() {
           </Box>
 
           <Button
-            type='submit'
-            form='checkout-form'
+            type="submit"
+            form="checkout-form"
             disabled={isSubmitting}
             fullWidth
             disableElevation
-            sx={{
-              ...BN,
-              bgcolor: tokens.primary,
-              color: tokens.textWhite,
-              py: 1.25,
-              borderRadius: "8px",
-              fontWeight: 700,
-              fontSize: 14,
-              textTransform: "none",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              gap: 1,
-              "&:hover": { bgcolor: tokens.primaryHover },
-              "&.Mui-disabled": { opacity: 0.6, bgcolor: tokens.primary, color: tokens.textWhite },
-            }}
+            sx={mobileCtaSx}
           >
             {isSubmitting ? (
               <>
@@ -702,7 +775,6 @@ function CheckoutPageContent() {
   );
 }
 
-// ─── Page shell ────────────────────────────────────────────
 export default function CheckoutPage() {
   return (
     <Suspense fallback={<CheckoutPageSkeleton />}>

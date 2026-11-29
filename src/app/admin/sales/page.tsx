@@ -4,7 +4,7 @@ import { useCallback, useMemo, useState } from "react";
 import { endOfDay, startOfDay, subDays, subMonths } from "date-fns";
 import { parseAsString } from "nuqs";
 
-import Box from "@mui/material/Box";
+import { Box } from "@/components/ui/box";
 import AddIcon from "@mui/icons-material/Add";
 import SearchIcon from "@mui/icons-material/Search";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
@@ -207,7 +207,7 @@ export default function SalesPage() {
           />
         </Box>
 
-        <Box sx={{ display: "flex", alignItems: "center", gap: 1, flexWrap: "wrap" }}>
+        <Box variant="row" sx={{ gap: 1, flexWrap: "wrap" }}>
           <Dropdown
             align='left'
             trigger={

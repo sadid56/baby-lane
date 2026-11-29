@@ -8,7 +8,7 @@ import MuiTableContainer from "@mui/material/TableContainer";
 import MuiTableHead from "@mui/material/TableHead";
 import MuiTableRow from "@mui/material/TableRow";
 import MuiTablePagination from "@mui/material/TablePagination";
-import Box from "@mui/material/Box";
+import { Box } from "@/components/ui/box";
 import { type SxProps, type Theme } from "@mui/material/styles";
 import { tokens } from "@/theme/theme";
 import { EmptyState } from "./empty-state";
