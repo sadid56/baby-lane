@@ -115,7 +115,7 @@ export class GetDashboardStatsUseCase {
 
   private buildSalesChartData(sales: { date: Date | string; sellPrice: string | number }[], since: Date, until: Date) {
     const map = new Map<string, number>();
-    for (let d = new Date(since); d <= until; d.setDate(d.getDate() + 1)) {
+    for (const d = new Date(since); d <= until; d.setDate(d.getDate() + 1)) {
       map.set(formatDay(d), 0);
     }
     for (const s of sales) {

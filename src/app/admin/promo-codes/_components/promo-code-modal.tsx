@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { format, isValid } from "date-fns";
-import { useForm, type Resolver } from "react-hook-form";
+import { useForm, useWatch, type Resolver } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 
@@ -117,7 +117,7 @@ export function PromoCodeModal({ open, editingPromo, isSaving, onClose, onSubmit
     }
   }, [open, editingPromo, form]);
 
-  const discountType = form.watch("discountType");
+  const discountType = useWatch({ control: form.control, name: "discountType" });
 
   const handleSave = async (values: PromoFormValues) => {
     await onSubmit({

@@ -20,13 +20,19 @@ export function usePromoCode(subtotal: number) {
   // Load saved promo code on mount and re-validate against current subtotal
   useEffect(() => {
     if (typeof window === "undefined") return;
+    let cancelled = false;
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw || subtotal <= 0) {
-      if (!raw) setAppliedPromo(null);
-      return;
+      if (!raw) {
+        Promise.resolve().then(() => {
+          if (!cancelled) setAppliedPromo(null);
+        });
+      }
+      return () => {
+        cancelled = true;
+      };
     }
 
-    let cancelled = false;
     try {
       const parsed = JSON.parse(raw) as { code?: string };
       if (!parsed?.code) return;

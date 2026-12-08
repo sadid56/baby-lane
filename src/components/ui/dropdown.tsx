@@ -118,13 +118,21 @@ export function Dropdown({
             disabled: disabled || triggerProps?.disabled,
           })
         ) : (
-          <span
+          <button
+            type='button'
+            disabled={disabled}
             onClick={handleOpen}
             onMouseEnter={isHover ? handleOpen : undefined}
             onMouseLeave={isHover ? scheduleClose : undefined}
+            style={{
+              all: "unset",
+              display: "inline-flex",
+              alignItems: "center",
+              cursor: disabled ? "not-allowed" : "pointer",
+            }}
           >
             {trigger}
-          </span>
+          </button>
         )
       ) : (
         <IconButton

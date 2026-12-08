@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useForm, type Resolver } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useToast } from "@/context/toast-context";
@@ -48,6 +48,7 @@ const STATUS_OPTIONS = [
 
 export function PaymentDialog({ initialData, open, onOpenChange, onSuccess }: PaymentDialogProps) {
   const toast = useToast();
+  const [defaultDate] = useState(() => new Date());
   const form = useForm<CreatePaymentInput>({
     resolver: zodResolver(createPaymentInputSchema) as Resolver<CreatePaymentInput>,
     defaultValues: {
@@ -56,7 +57,7 @@ export function PaymentDialog({ initialData, open, onOpenChange, onSuccess }: Pa
       status: "COMPLETED",
       transactionId: "",
       note: "",
-      date: new Date(),
+      date: defaultDate,
     },
   });
 

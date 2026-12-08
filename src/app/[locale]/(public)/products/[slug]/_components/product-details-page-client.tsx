@@ -130,6 +130,15 @@ export default function ProductDetailsPage({ slug: propSlug, initialProduct, ini
   const [isZoomed, setIsZoomed] = useState(false);
   const [zoomOrigin, setZoomOrigin] = useState({ x: 50, y: 50 });
   const [showStickyBar, setShowStickyBar] = useState(false);
+  const [prevSlug, setPrevSlug] = useState(slug);
+  if (prevSlug !== slug) {
+    setPrevSlug(slug);
+    setQty(1);
+    setActiveImg(0);
+    setActiveTab("specs");
+    setMediaMode("photos");
+    setShowStickyBar(false);
+  }
   const tabsSectionRef = useRef<HTMLDivElement | null>(null);
   const buyBoxCtaRef = useRef<HTMLDivElement | null>(null);
 
@@ -190,14 +199,6 @@ export default function ProductDetailsPage({ slug: propSlug, initialProduct, ini
     },
     [locale],
   );
-
-  useEffect(() => {
-    setQty(1);
-    setActiveImg(0);
-    setActiveTab("specs");
-    setMediaMode("photos");
-    setShowStickyBar(false);
-  }, [slug]);
 
   useEffect(() => {
     const el = buyBoxCtaRef.current;

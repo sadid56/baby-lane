@@ -15,7 +15,10 @@ export function useClickOutside<T extends HTMLElement>(
 ) {
   const { enabled = true, closeOnEscape = true } = options;
   const onOutsideRef = useRef(onOutside);
-  onOutsideRef.current = onOutside;
+
+  useEffect(() => {
+    onOutsideRef.current = onOutside;
+  }, [onOutside]);
 
   useEffect(() => {
     if (!enabled) return;

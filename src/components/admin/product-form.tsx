@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-import { useForm, type Resolver } from "react-hook-form";
+import React, { useState } from "react";
+import { useForm, useWatch, type Resolver } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
 import dynamic from "next/dynamic";
@@ -109,12 +109,14 @@ export function ProductForm({ initialData }: ProductFormProps) {
   const [specsList, setSpecsList] = useState<{ id: string; key: string; value: string }[]>(() =>
     parseInitialSpecifications(initialData?.specifications)
   );
+  const [prevSpecsProp, setPrevSpecsProp] = useState(initialData?.specifications);
 
-  useEffect(() => {
+  if (prevSpecsProp !== initialData?.specifications) {
+    setPrevSpecsProp(initialData?.specifications);
     if (initialData?.specifications) {
       setSpecsList(parseInitialSpecifications(initialData.specifications));
     }
-  }, [initialData?.specifications]);
+  }
 
   const handleAddAttributeRow = () => {
     setSpecsList((prev) => [...prev, { id: crypto.randomUUID(), key: "", value: "" }]);
@@ -177,6 +179,9 @@ export function ProductForm({ initialData }: ProductFormProps) {
           markdown_description: "",
         },
   });
+
+  const watchedImages = useWatch({ control: form.control, name: "images" });
+  const watchedMarkdownDescription = useWatch({ control: form.control, name: "markdown_description" });
 
   const onSubmit = (values: ProductFormValues) => {
     const validSpecs = specsList
@@ -665,7 +670,7 @@ export function ProductForm({ initialData }: ProductFormProps) {
         </Label>
         <FileDropdown
           multiple
-          value={form.watch("images")}
+          value={watchedImages}
           onFilesSelect={handleImageUpload}
           onRemove={(idx) => {
             const updated = [...form.getValues("images")];
@@ -689,7 +694,7 @@ export function ProductForm({ initialData }: ProductFormProps) {
         </Typography>
         <Box data-color-mode='dark' sx={{ borderRadius: "8px", overflow: "hidden", border: "1px solid", borderColor: "divider" }}>
           <MDEditor
-            value={form.watch("markdown_description") || ""}
+            value={watchedMarkdownDescription || ""}
             onChange={(v) => form.setValue("markdown_description", v ?? "")}
             height={400}
           />

@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "react", "nextjs", "jsx-a11y", "import"],
+  "ignorePatterns": [".next/**", "out/**", "build/**", "next-env.d.ts"],
+  "settings": {
+    "react": {
+      "version": "19.3"
+    }
+  },
+  "rules": {
+    "typescript/no-explicit-any": "error",
+    "nextjs/no-img-element": "off"
+  }
+}

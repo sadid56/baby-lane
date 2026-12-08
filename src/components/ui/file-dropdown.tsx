@@ -58,7 +58,7 @@ export function FileDropdown({
     }
   };
 
-  const handleDragOver = (e: React.DragEvent<HTMLDivElement>) => {
+  const handleDragOver = (e: React.DragEvent<HTMLButtonElement>) => {
     e.preventDefault();
     e.stopPropagation();
     if (isInteractive && !isDragging) {
@@ -66,13 +66,13 @@ export function FileDropdown({
     }
   };
 
-  const handleDragLeave = (e: React.DragEvent<HTMLDivElement>) => {
+  const handleDragLeave = (e: React.DragEvent<HTMLButtonElement>) => {
     e.preventDefault();
     e.stopPropagation();
     setIsDragging(false);
   };
 
-  const handleDrop = (e: React.DragEvent<HTMLDivElement>) => {
+  const handleDrop = (e: React.DragEvent<HTMLButtonElement>) => {
     e.preventDefault();
     e.stopPropagation();
     setIsDragging(false);
@@ -166,20 +166,27 @@ export function FileDropdown({
       )}
 
       {/* Drag & Drop Zone */}
+      <input
+        ref={inputRef}
+        type="file"
+        accept={accept}
+        multiple={multiple}
+        hidden
+        disabled={!isInteractive}
+        onChange={(e) => handleFiles(e.target.files)}
+      />
+
       <Box
-        role="button"
-        tabIndex={isInteractive ? 0 : -1}
+        component="button"
+        type="button"
+        disabled={!isInteractive}
         onClick={() => isInteractive && inputRef.current?.click()}
-        onKeyDown={(e) => {
-          if (isInteractive && (e.key === "Enter" || e.key === " ")) {
-            e.preventDefault();
-            inputRef.current?.click();
-          }
-        }}
         onDragOver={handleDragOver}
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
         sx={{
+          width: "100%",
+          fontFamily: "inherit",
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
@@ -206,23 +213,17 @@ export function FileDropdown({
             : undefined,
         }}
       >
-        <input
-          ref={inputRef}
-          type="file"
-          accept={accept}
-          multiple={multiple}
-          hidden
-          disabled={!isInteractive}
-          onChange={(e) => handleFiles(e.target.files)}
-        />
-
-        <Box variant="center"
-          sx={{ width: 44,
+        <Box
+          component="span"
+          variant="center"
+          sx={{
+            width: 44,
             height: 44,
             borderRadius: "50%",
             bgcolor: "rgba(232, 74, 138, 0.12)",
             color: tokens.primaryDark,
-            mb: 1.25 }}
+            mb: 1.25,
+          }}
         >
           {uploading ? (
             <CircularProgress size={20} sx={{ color: tokens.primary }} />
@@ -232,7 +233,9 @@ export function FileDropdown({
         </Box>
 
         <Typography
+          component="span"
           sx={{
+            display: "block",
             fontSize: 13.5,
             fontWeight: 600,
             color: tokens.textPrimary,
@@ -243,7 +246,9 @@ export function FileDropdown({
         </Typography>
 
         <Typography
+          component="span"
           sx={{
+            display: "block",
             fontSize: 12,
             color: tokens.textMuted,
           }}

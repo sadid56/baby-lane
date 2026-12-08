@@ -48,7 +48,6 @@ function Pagination({ count, page, onChange, sx, children, ...props }: Paginatio
   return (
     <Box
       component='nav'
-      role='navigation'
       aria-label='pagination'
       sx={{
         mx: "auto",

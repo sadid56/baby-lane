@@ -3,7 +3,7 @@
 import { Link, useRouter } from "@/i18n/routing";
 import { Suspense, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Box } from "@/components/ui/box";
 import { Button } from "@/components/ui/button";
@@ -467,10 +467,10 @@ function CheckoutPageContent() {
   const schema = useMemo(() => getCheckoutSchema(t), [t]);
 
   const {
+    control,
     register,
     handleSubmit,
     setValue,
-    watch,
     reset,
     formState: { errors },
   } = useForm<CheckoutValues>({
@@ -483,7 +483,7 @@ function CheckoutPageContent() {
     },
   });
 
-  const locationValue = watch("location");
+  const locationValue = useWatch({ control, name: "location" });
 
   useEffect(() => {
     if (!session?.user) return;

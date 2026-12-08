@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { useForm, type Resolver } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { format } from "date-fns";
@@ -27,6 +27,7 @@ import { createExpenseInputSchema, type CreateExpenseInput } from "@/server/sche
 export default function ExpenseSummaryPage() {
   const { data: summary, isLoading } = useExpenseSummary();
   const { mutateAsync: createExpense, isPending: saving } = useCreateExpense();
+  const [defaultDate] = useState(() => format(new Date(), "yyyy-MM-dd"));
 
   const form = useForm<CreateExpenseInput>({
     resolver: zodResolver(createExpenseInputSchema) as Resolver<CreateExpenseInput>,
@@ -34,7 +35,7 @@ export default function ExpenseSummaryPage() {
       category: "General",
       amount: undefined,
       note: "",
-      date: format(new Date(), "yyyy-MM-dd"),
+      date: defaultDate,
     },
   });
 

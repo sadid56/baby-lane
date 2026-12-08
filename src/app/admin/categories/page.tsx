@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useMemo, useState } from "react";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useToast } from "@/context/toast-context";
 
@@ -166,7 +166,7 @@ export default function CategoriesPage() {
     }
   };
 
-  const watchedIcon = form.watch("icon");
+  const watchedIcon = useWatch({ control: form.control, name: "icon" });
   const isSubmitting = isCreating || isUpdating || uploading;
 
   const columns: DataTableColumn<CategoryItem>[] = useMemo(

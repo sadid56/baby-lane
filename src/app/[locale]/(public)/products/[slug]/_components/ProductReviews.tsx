@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Box } from "@/components/ui/box";
 import { Typography } from "@/components/ui/typography";
 import Chip from "@mui/material/Chip";
@@ -464,6 +464,13 @@ function ReviewItemCard({
   isSubmittingReply,
 }: ReviewItemCardProps) {
   const isDirectReplyOpen = replyingToReviewId === review.id && !replyingToParentId;
+  const directReplyInputRef = useRef<HTMLInputElement | null>(null);
+
+  useEffect(() => {
+    if (isDirectReplyOpen) {
+      directReplyInputRef.current?.focus();
+    }
+  }, [isDirectReplyOpen]);
 
   return (
     <Box
@@ -587,12 +594,12 @@ function ReviewItemCard({
       {isDirectReplyOpen && (
         <Box sx={{ display: "flex", gap: 1.5, mt: 1, pl: { sm: 2 } }}>
           <TextField
+            inputRef={directReplyInputRef}
             placeholder={`Reply to ${review.userName}...`}
             value={replyText}
             onChange={(e) => onReplyTextChange(e.target.value)}
             fullWidth
             size="small"
-            autoFocus
           />
           <Button
             variant="primary"
@@ -683,6 +690,13 @@ function ReplyItemComponent({
 }: ReplyItemComponentProps) {
   const isNestedReplyOpen = replyingToReviewId === reviewId && replyingToParentId === reply.id;
   const isAdmin = reply.userRole === "ADMIN";
+  const nestedReplyInputRef = useRef<HTMLInputElement | null>(null);
+
+  useEffect(() => {
+    if (isNestedReplyOpen) {
+      nestedReplyInputRef.current?.focus();
+    }
+  }, [isNestedReplyOpen]);
 
   return (
     <Box
@@ -830,12 +844,12 @@ function ReplyItemComponent({
               }}
             >
               <TextField
+                inputRef={nestedReplyInputRef}
                 placeholder={`Reply to ${reply.userName}...`}
                 value={replyText}
                 onChange={(e) => onReplyTextChange(e.target.value)}
                 fullWidth
                 size="small"
-                autoFocus
                 sx={{
                   "& .MuiOutlinedInput-root": {
                     bgcolor: tokens.bgPanel,

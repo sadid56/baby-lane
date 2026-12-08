@@ -58,7 +58,10 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const [toasts, setToasts] = useState<ToastItem[]>([]);
   const [isHovered, setIsHovered] = useState(false);
   const hoverRef = useRef(false);
-  hoverRef.current = isHovered;
+
+  useEffect(() => {
+    hoverRef.current = isHovered;
+  }, [isHovered]);
 
   const removeToast = useCallback((id: string) => {
     setToasts((prev) => prev.filter((t) => t.id !== id));

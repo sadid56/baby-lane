@@ -39,9 +39,11 @@ export function Navbar() {
     let ticking = false;
     const SCROLL_THRESHOLD = 8;
 
-    if (lastY > 20) {
-      setNavState("visible");
-    }
+    const initRaf = requestAnimationFrame(() => {
+      if (lastY > 20) {
+        setNavState("visible");
+      }
+    });
 
     const onScroll = () => {
       if (ticking) return;
@@ -84,6 +86,7 @@ export function Navbar() {
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("babylane:show-navbar", showNavbar);
     return () => {
+      cancelAnimationFrame(initRaf);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("babylane:show-navbar", showNavbar);
     };

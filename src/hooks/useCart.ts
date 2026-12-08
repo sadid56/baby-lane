@@ -1,9 +1,10 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useCallback, useSyncExternalStore } from "react";
 import { useToast } from "@/context/toast-context";
 
 const CART_KEY = "cart";
+const EMPTY_CART: CartItem[] = [];
 
 export interface CartItem {
   id: string;
@@ -15,34 +16,49 @@ export interface CartItem {
   qty: number;
 }
 
-function readCart(): CartItem[] {
-  if (typeof window === "undefined") return [];
+let cachedRaw: string | null = null;
+let cachedCart: CartItem[] = EMPTY_CART;
+
+function readCartSnapshot(): CartItem[] {
+  if (typeof window === "undefined") return EMPTY_CART;
   const raw = localStorage.getItem(CART_KEY);
-  if (!raw) return [];
+  if (!raw) {
+    cachedRaw = null;
+    cachedCart = EMPTY_CART;
+    return EMPTY_CART;
+  }
+  if (raw === cachedRaw) {
+    return cachedCart;
+  }
   try {
-    return JSON.parse(raw) as CartItem[];
+    cachedRaw = raw;
+    cachedCart = JSON.parse(raw) as CartItem[];
+    return cachedCart;
   } catch (e) {
     console.error("Failed to parse cart", e);
-    return [];
+    cachedRaw = raw;
+    cachedCart = EMPTY_CART;
+    return EMPTY_CART;
   }
 }
 
+function subscribeCart(callback: () => void): () => void {
+  if (typeof window === "undefined") return () => {};
+  window.addEventListener("storage", callback);
+  return () => window.removeEventListener("storage", callback);
+}
+
+const subscribeNoop = () => () => {};
+const getServerCart = () => EMPTY_CART;
+const getClientLoaded = () => true;
+const getServerLoaded = () => false;
+
 export function useCart() {
   const toast = useToast();
-  const [cart, setCart] = useState<CartItem[]>([]);
-  const [isLoaded, setIsLoaded] = useState(false);
-
-  useEffect(() => {
-    setCart(readCart());
-    setIsLoaded(true);
-
-    const handleStorageChange = () => setCart(readCart());
-    window.addEventListener("storage", handleStorageChange);
-    return () => window.removeEventListener("storage", handleStorageChange);
-  }, []);
+  const cart = useSyncExternalStore(subscribeCart, readCartSnapshot, getServerCart);
+  const isLoaded = useSyncExternalStore(subscribeNoop, getClientLoaded, getServerLoaded);
 
   const saveCart = useCallback((newCart: CartItem[]) => {
-    setCart(newCart);
     localStorage.setItem(CART_KEY, JSON.stringify(newCart));
     window.dispatchEvent(new Event("storage"));
   }, []);

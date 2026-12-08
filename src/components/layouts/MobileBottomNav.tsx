@@ -206,7 +206,7 @@ function MobileBottomNavContent() {
               border: "none",
               bgcolor: "transparent",
               cursor: "pointer",
-              color: Boolean(accountAnchorEl) ? tokens.primaryDark : tokens.textSecondary,
+              color: accountAnchorEl ? tokens.primaryDark : tokens.textSecondary,
               fontFamily: "inherit",
             }}
           >

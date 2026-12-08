@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
@@ -26,6 +27,7 @@ const linkSx = {
 };
 
 export function Footer() {
+  const [currentYear] = useState(() => new Date().getFullYear());
   const pathname = usePathname();
   const t = useTranslations("footer");
   if (pathname.startsWith("/admin")) return null;
@@ -199,7 +201,7 @@ export function Footer() {
           }}
         >
           <Typography sx={{ fontSize: 12.5, color: tokens.textDarkMuted }}>
-            © {new Date().getFullYear()} Baby Lane. {t("copyright")}
+            © {currentYear} Baby Lane. {t("copyright")}
           </Typography>
 
           <LanguageSwitcher variant="footer" />

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useForm, type Resolver } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useToast } from "@/context/toast-context";
@@ -58,6 +58,7 @@ const gridThree = {
 
 export function SaleDialog({ initialData, open, onOpenChange, onSuccess }: SaleDialogProps) {
   const toast = useToast();
+  const [defaultDate] = useState(() => new Date());
   const form = useForm<CreateSaleInput>({
     resolver: zodResolver(createSaleInputSchema) as Resolver<CreateSaleInput>,
     defaultValues: {
@@ -71,7 +72,7 @@ export function SaleDialog({ initialData, open, onOpenChange, onSuccess }: SaleD
       address: "",
       sellerName: "",
       status: "COMPLETED",
-      date: new Date(),
+      date: defaultDate,
     },
   });
 

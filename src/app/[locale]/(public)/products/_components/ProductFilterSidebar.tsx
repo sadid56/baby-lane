@@ -292,8 +292,8 @@ interface ToggleRowProps {
 
 function ToggleRow({ label, checked, onToggle }: ToggleRowProps) {
   return (
-    <Box component='button' type='button' role='checkbox' aria-checked={checked} onClick={onToggle} sx={toggleRowSx}>
-      <Checkbox checked={checked} size='small' tabIndex={-1} sx={{ pointerEvents: "none" }} />
+    <Box component='label' sx={toggleRowSx}>
+      <Checkbox checked={checked} onChange={onToggle} size='small' />
       <Typography sx={{ fontSize: "0.8125rem", color: tokens.textPrimary }}>{label}</Typography>
     </Box>
   );
@@ -501,18 +501,18 @@ export function ProductFilterSidebar({
                 return (
                   <Box
                     key={b.name}
-                    component='button'
-                    type='button'
-                    role='checkbox'
-                    aria-checked={isChecked}
-                    onClick={() => {
-                      onBrandChange(isChecked ? "" : b.name);
-                      closeIfMobile();
-                    }}
+                    component='label'
                     sx={brandRowSx(isChecked)}
                   >
                     <Box variant='row' sx={{ gap: 0.75 }}>
-                      <Checkbox checked={isChecked} size='small' tabIndex={-1} sx={{ pointerEvents: "none" }} />
+                      <Checkbox
+                        checked={isChecked}
+                        onChange={() => {
+                          onBrandChange(isChecked ? "" : b.name);
+                          closeIfMobile();
+                        }}
+                        size='small'
+                      />
                       <Typography
                         sx={{
                           fontSize: "0.8125rem",
@@ -551,8 +551,7 @@ export function ProductFilterSidebar({
                   key={val}
                   component='button'
                   type='button'
-                  role='checkbox'
-                  aria-checked={isActive}
+                  aria-pressed={isActive}
                   onClick={() => {
                     onRatingChange(isActive ? null : val);
                     closeIfMobile();

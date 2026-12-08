@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useForm, type Resolver } from "react-hook-form";
+import { useForm, useWatch, type Resolver } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
 import { Box } from "@/components/ui/box";
@@ -42,9 +42,6 @@ export function ReviewForm({ initialData, onSuccess }: ReviewFormProps) {
   const [products, setProducts] = useState<{ id: string; title: string }[]>([]);
   const [uploadingPic, setUploadingPic] = useState(false);
   const [uploadingMedia, setUploadingMedia] = useState(false);
-  const [picPreview, setPicPreview] = useState("");
-  const [mediaPreview, setMediaPreview] = useState("");
-  const [mediaTypeState, setMediaTypeState] = useState("");
 
   const isPending = isCreating || isUpdating || uploadingPic || uploadingMedia;
 
@@ -80,6 +77,10 @@ export function ReviewForm({ initialData, onSuccess }: ReviewFormProps) {
     },
   });
 
+  const picPreview = useWatch({ control: form.control, name: "customerPic" }) || "";
+  const mediaPreview = useWatch({ control: form.control, name: "mediaUrl" }) || "";
+  const mediaTypeState = useWatch({ control: form.control, name: "mediaType" }) || "";
+
   useEffect(() => {
     if (initialData) {
       form.reset({
@@ -92,9 +93,6 @@ export function ReviewForm({ initialData, onSuccess }: ReviewFormProps) {
         status: (initialData.status as "PENDING" | "APPROVED" | "REJECTED") || "APPROVED",
         productId: initialData.productId || "",
       });
-      setPicPreview(initialData.customerPic || "");
-      setMediaPreview(initialData.mediaUrl || "");
-      setMediaTypeState(initialData.mediaType || "");
     }
   }, [initialData, form]);
 
@@ -127,9 +125,6 @@ export function ReviewForm({ initialData, onSuccess }: ReviewFormProps) {
 
     const resetForm = () => {
       form.reset();
-      setPicPreview("");
-      setMediaPreview("");
-      setMediaTypeState("");
       onSuccess();
     };
 
@@ -196,12 +191,10 @@ export function ReviewForm({ initialData, onSuccess }: ReviewFormProps) {
                 if (file) {
                   uploadFile(file, "reviews/pics", setUploadingPic, (url) => {
                     form.setValue("customerPic", url);
-                    setPicPreview(url);
                   });
                 }
               }}
               onRemove={() => {
-                setPicPreview("");
                 form.setValue("customerPic", "");
               }}
               uploading={uploadingPic}
@@ -221,10 +214,7 @@ export function ReviewForm({ initialData, onSuccess }: ReviewFormProps) {
                       size='small'
                       {...field}
                       value={field.value || ""}
-                      onChange={(e) => {
-                        field.onChange(e);
-                        setPicPreview(e.target.value);
-                      }}
+                      onChange={field.onChange}
                     />
                   </FormControl>
                   <FormMessage />
@@ -247,14 +237,10 @@ export function ReviewForm({ initialData, onSuccess }: ReviewFormProps) {
                 uploadFile(file, "reviews/media", setUploadingMedia, (url, type) => {
                   form.setValue("mediaUrl", url);
                   form.setValue("mediaType", type || "image");
-                  setMediaPreview(url);
-                  setMediaTypeState(type || "image");
                 });
               }
             }}
             onRemove={() => {
-              setMediaPreview("");
-              setMediaTypeState("");
               form.setValue("mediaUrl", "");
               form.setValue("mediaType", "");
             }}

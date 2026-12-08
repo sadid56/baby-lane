@@ -201,6 +201,7 @@ export function DateTimePicker({
   disabled = false,
 }: DateTimePickerProps) {
   const [anchorEl, setAnchorEl] = React.useState<HTMLElement | null>(null);
+  const [fallbackDate] = React.useState(() => new Date());
 
   const parsedDate = React.useMemo(() => {
     if (!value) return undefined;
@@ -208,7 +209,7 @@ export function DateTimePicker({
     return Number.isNaN(d.getTime()) ? undefined : d;
   }, [value]);
 
-  const activeDate = parsedDate ?? new Date();
+  const activeDate = parsedDate ?? fallbackDate;
   const hours = activeDate.getHours();
   const minutes = activeDate.getMinutes();
 

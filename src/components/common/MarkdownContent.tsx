@@ -73,12 +73,12 @@ const CodeBlock = ({ className, children }: CodeBlockProps) => {
 export const useMarkdownComponents = (): Components => {
   return {
     // Headings
-    h1: ({ node: _node, ...props }) => <h1 className='text-3xl md:text-4xl font-black tracking-tight mb-6 text-foreground' {...props} />,
-    h2: ({ node: _node, ...props }) => <h2 className='text-2xl md:text-3xl font-extrabold tracking-tight mt-10 mb-4 text-foreground' {...props} />,
-    h3: ({ node: _node, ...props }) => <h3 className='text-xl md:text-2xl font-bold mt-8 mb-3 text-foreground' {...props} />,
-    h4: ({ node: _node, ...props }) => <h4 className='text-lg md:text-xl font-bold mt-6 mb-3 text-foreground' {...props} />,
-    h5: ({ node: _node, ...props }) => <h5 className='text-base md:text-lg font-semibold mt-5 mb-2 text-foreground' {...props} />,
-    h6: ({ node: _node, ...props }) => <h6 className='text-sm md:text-base font-semibold mt-4 mb-2 text-foreground' {...props} />,
+    h1: ({ node: _node, children, ...props }) => <h1 className='text-3xl md:text-4xl font-black tracking-tight mb-6 text-foreground' {...props}>{children}</h1>,
+    h2: ({ node: _node, children, ...props }) => <h2 className='text-2xl md:text-3xl font-extrabold tracking-tight mt-10 mb-4 text-foreground' {...props}>{children}</h2>,
+    h3: ({ node: _node, children, ...props }) => <h3 className='text-xl md:text-2xl font-bold mt-8 mb-3 text-foreground' {...props}>{children}</h3>,
+    h4: ({ node: _node, children, ...props }) => <h4 className='text-lg md:text-xl font-bold mt-6 mb-3 text-foreground' {...props}>{children}</h4>,
+    h5: ({ node: _node, children, ...props }) => <h5 className='text-base md:text-lg font-semibold mt-5 mb-2 text-foreground' {...props}>{children}</h5>,
+    h6: ({ node: _node, children, ...props }) => <h6 className='text-sm md:text-base font-semibold mt-4 mb-2 text-foreground' {...props}>{children}</h6>,
 
     // Paragraph
     p: ({ node, children, ...props }) => {

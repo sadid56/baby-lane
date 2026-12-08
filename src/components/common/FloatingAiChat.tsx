@@ -108,17 +108,27 @@ function getProductQuickQuestions(isBn: boolean) {
 const FLOATING_HINTS_EN = [
   "How can we help you today?",
   "Find the best baby care for your budget",
+  "Track your order status with order ID",
   "Looking for a baby nail trimmer or bath tub?",
-  "Ask about warranty & COD delivery",
-  "Need a newborn gift idea?",
+  "Ask about 7-day replacement warranty",
+  "Delivery: ৳70 in Rajshahi, ৳120 nationwide",
+  "Need a newborn gift idea under ৳1,500?",
+  "Compare baby bath thermometers & sleeping bags",
+  "Looking for a baby head-shaping pillow?",
+  "Ask about feeding essentials & teething toys",
 ] as const;
 
 const FLOATING_HINTS_BN = [
   "আমরা কীভাবে সাহায্য করতে পারি?",
   "বাজেট অনুযায়ী সেরা বেবি প্রোডাক্ট খুঁজুন",
+  "অর্ডার আইডি দিয়ে আপনার অর্ডার ট্র্যাক করুন",
   "নবজাতকের গোসল বা নখ কাটার সেট খুঁজছেন?",
-  "ডেলিভারি চার্জ ও ওয়ারেন্টি জানুন",
-  "নবজাতকের গিফটের জন্য ইউনিক আইটেম খুঁজছেন?",
+  "৭ দিনের রিপ্লেসমেন্ট ওয়ারেন্টি সম্পর্কে জানুন",
+  "ডেলিভারি: রাজশাহীতে ৳৭০, সারাদেশে ৳১২০",
+  "৳১,৫০০-এর মধ্যে নিউবর্ন গিফট আইডিয়া চান?",
+  "বাথ থার্মোমিটার বা স্লিপিং ব্যাগ তুলনা করুন",
+  "বেবির মাথা গোল রাখার বালিশ খুঁজছেন?",
+  "ফিডিং ও টিথিং খেলনা সম্পর্কে জিজ্ঞেস করুন",
 ] as const;
 
 export function FloatingAiChat() {
@@ -133,17 +143,27 @@ export function FloatingAiChat() {
   const [statusText, setStatusText] = useState<string | null>(null);
   const [hintText, setHintText] = useState<string | null>(null);
   const [hintVisible, setHintVisible] = useState(false);
+  const [hintsDismissed, setHintsDismissed] = useState(false);
 
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
   const messagesRef = useRef<ChatMessage[]>([]);
-  messagesRef.current = messages;
 
   const [activeProductContext, setActiveProductContext] = useState<AiProductContext | null>(null);
   const activeProductContextRef = useRef<AiProductContext | null>(null);
-  activeProductContextRef.current = activeProductContext;
 
   const isLoadingRef = useRef(false);
-  isLoadingRef.current = isLoading;
+
+  useEffect(() => {
+    messagesRef.current = messages;
+  }, [messages]);
+
+  useEffect(() => {
+    activeProductContextRef.current = activeProductContext;
+  }, [activeProductContext]);
+
+  useEffect(() => {
+    isLoadingRef.current = isLoading;
+  }, [isLoading]);
 
   const abortControllerRef = useRef<AbortController | null>(null);
 
@@ -419,6 +439,7 @@ export function FloatingAiChat() {
         activeProductContextRef.current = nextContext;
         setActiveProductContext(nextContext);
       }
+      setHintVisible(false);
       setIsOpen(true);
       if (custom.detail?.prompt) {
         sendMessage(custom.detail.prompt, nextContext ?? activeProductContextRef.current);
@@ -430,8 +451,7 @@ export function FloatingAiChat() {
 
   // Periodic locale-aware floating hint bubble when drawer is closed
   useEffect(() => {
-    if (isOpen) {
-      setHintVisible(false);
+    if (isOpen || hintsDismissed) {
       return;
     }
 
@@ -452,19 +472,19 @@ export function FloatingAiChat() {
 
         hideTimer = setTimeout(() => {
           setHintVisible(false);
-          const nextDelay = 9000 + Math.floor(Math.random() * 8000);
+          const nextDelay = 22000 + Math.floor(Math.random() * 13000);
           scheduleNext(nextDelay);
-        }, 5500);
+        }, 6500);
       }, delayMs);
     };
 
-    scheduleNext(3500);
+    scheduleNext(12000);
 
     return () => {
       clearTimeout(showTimer);
       clearTimeout(hideTimer);
     };
-  }, [isOpen, isBn]);
+  }, [isOpen, isBn, hintsDismissed]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -492,39 +512,72 @@ export function FloatingAiChat() {
           }}
         >
           {/* Periodic Random Helpful Prompt Pill */}
-          {hintText && (
+          {hintText && !hintsDismissed && (
             <Box
-              component='button'
-              type='button'
-              onClick={() => {
-                setHintVisible(false);
-                setIsOpen(true);
-              }}
               sx={{
                 display: "inline-flex",
                 alignItems: "center",
-                gap: 0.75,
-                maxWidth: { xs: 215, sm: 265 },
-                px: 1.5,
-                py: 0.9,
+                gap: 0.5,
+                maxWidth: { xs: 235, sm: 295 },
+                pl: 1.5,
+                pr: 0.65,
+                py: 0.65,
                 borderRadius: "18px 18px 4px 18px",
                 bgcolor: tokens.bgPanel,
                 border: tokens.borderLinePrimary,
                 boxShadow: "0 8px 24px rgba(15, 23, 42, 0.12)",
-                color: tokens.textPrimary,
-                fontSize: 12,
-                fontWeight: 600,
-                lineHeight: 1.35,
-                textAlign: "left",
-                cursor: "pointer",
                 opacity: hintVisible ? 1 : 0,
                 transform: hintVisible ? "translateX(0)" : "translateX(10px)",
                 pointerEvents: hintVisible ? "auto" : "none",
                 transition: "opacity 240ms ease, transform 240ms ease",
               }}
             >
-              <AutoAwesomeRoundedIcon sx={{ fontSize: 15, color: tokens.primary, flexShrink: 0 }} />
-              <span>{hintText}</span>
+              <Box
+                component='button'
+                type='button'
+                onClick={() => {
+                  setHintVisible(false);
+                  setIsOpen(true);
+                }}
+                sx={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 0.75,
+                  p: 0,
+                  border: 0,
+                  bgcolor: "transparent",
+                  color: tokens.textPrimary,
+                  fontSize: 12,
+                  fontWeight: 600,
+                  lineHeight: 1.35,
+                  textAlign: "left",
+                  cursor: "pointer",
+                }}
+              >
+                <AutoAwesomeRoundedIcon sx={{ fontSize: 15, color: tokens.primary, flexShrink: 0 }} />
+                <span>{hintText}</span>
+              </Box>
+              <IconButton
+                size='small'
+                aria-label={isBn ? "সাজেশন বন্ধ করুন" : "Dismiss suggestion"}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setHintVisible(false);
+                  setHintText(null);
+                  setHintsDismissed(true);
+                }}
+                sx={{
+                  p: 0.35,
+                  flexShrink: 0,
+                  color: tokens.textSecondary,
+                  "&:hover": {
+                    color: tokens.textPrimary,
+                    bgcolor: "rgba(15, 23, 42, 0.06)",
+                  },
+                }}
+              >
+                <CloseRoundedIcon sx={{ fontSize: 14 }} />
+              </IconButton>
             </Box>
           )}
 
@@ -532,7 +585,10 @@ export function FloatingAiChat() {
           <Box
             component='button'
             type='button'
-            onClick={() => setIsOpen(true)}
+            onClick={() => {
+              setHintVisible(false);
+              setIsOpen(true);
+            }}
             aria-label={isBn ? "AI শপিং অ্যাসিস্ট্যান্ট" : "Open AI Assistant"}
             sx={{
               position: "relative",
