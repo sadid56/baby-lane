@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Box } from "@/components/ui/box";
 import { Typography } from "@/components/ui/typography";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -14,6 +14,7 @@ import { IconButton } from "@/components/ui/icon-button";
 import { Avatar } from "@/components/ui/avatar";
 import { SectionContainer } from "@/components/common/SectionContainer";
 import { useTestimonials } from "@/query-client/testimonials";
+import { useHorizontalScroll } from "@/hooks/use-horizontal-scroll";
 import { getAssetUrl } from "@/lib/storage";
 import { useTranslations } from "next-intl";
 
@@ -54,29 +55,52 @@ function TestimonialSkeleton() {
 export function TestimonialsSection() {
   const t = useTranslations("home");
   const { data: reviews, isLoading } = useTestimonials(8);
-  const [startIndex, setStartIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
 
   const reviewList = reviews ?? [];
   const total = reviewList.length;
 
+  const { scrollRef, canScrollLeft, canScrollRight, scrollByDirection } = useHorizontalScroll<HTMLDivElement>({
+    scrollFactor: 0.34,
+    minScrollAmount: 260,
+  });
+
   const handlePrev = () => {
-    if (total === 0) return;
-    setStartIndex((prev) => (prev === 0 ? total - 1 : prev - 1));
+    const el = scrollRef.current;
+    if (!el || total <= 1) return;
+    if (!canScrollLeft) {
+      el.scrollTo({ left: el.scrollWidth, behavior: "smooth" });
+      return;
+    }
+    scrollByDirection("left");
   };
 
   const handleNext = () => {
-    if (total === 0) return;
-    setStartIndex((prev) => (prev === total - 1 ? 0 : prev + 1));
+    const el = scrollRef.current;
+    if (!el || total <= 1) return;
+    if (!canScrollRight) {
+      el.scrollTo({ left: 0, behavior: "smooth" });
+      return;
+    }
+    scrollByDirection("right");
   };
 
-  const visibleReviews =
-    total <= 3
-      ? reviewList
-      : [
-          reviewList[startIndex % total],
-          reviewList[(startIndex + 1) % total],
-          reviewList[(startIndex + 2) % total],
-        ];
+  useEffect(() => {
+    if (isPaused || total <= 1) return;
+
+    const timer = setInterval(() => {
+      const el = scrollRef.current;
+      if (!el) return;
+      const atEnd = el.scrollLeft >= el.scrollWidth - el.clientWidth - 8;
+      if (atEnd) {
+        el.scrollTo({ left: 0, behavior: "smooth" });
+      } else {
+        scrollByDirection("right");
+      }
+    }, 3800);
+
+    return () => clearInterval(timer);
+  }, [isPaused, total, scrollRef, scrollByDirection]);
 
   return (
     <SectionContainer
@@ -112,8 +136,12 @@ export function TestimonialsSection() {
         </Box>
 
         {/* Carousel buttons */}
-        {total > 3 && (
-          <Box sx={{ display: "flex", gap: 1 }}>
+        {total > 1 && (
+          <Box
+            onMouseEnter={() => setIsPaused(true)}
+            onMouseLeave={() => setIsPaused(false)}
+            sx={{ display: "flex", gap: 1 }}
+          >
             <IconButton
               onClick={handlePrev}
               size="small"
@@ -154,24 +182,46 @@ export function TestimonialsSection() {
         )}
       </Box>
 
-      {/* 3 Review Cards Grid */}
+      {/* Smooth Horizontal Auto-Scroll Review Carousel */}
       <Box
+        ref={scrollRef}
+        onMouseEnter={() => setIsPaused(true)}
+        onMouseLeave={() => setIsPaused(false)}
+        onFocusCapture={() => setIsPaused(true)}
+        onBlurCapture={() => setIsPaused(false)}
+        onTouchStart={() => setIsPaused(true)}
+        onTouchEnd={() => setIsPaused(false)}
         sx={{
-          display: "grid",
-          gridTemplateColumns: {
-            xs: "repeat(1, 1fr)",
-            md: `repeat(${Math.min(visibleReviews.length || 3, 3)}, 1fr)`,
-          },
+          display: "flex",
+          alignItems: "stretch",
           gap: { xs: 2, sm: 2.5 },
+          overflowX: "auto",
+          scrollSnapType: "x mandatory",
+          scrollBehavior: "smooth",
+          scrollbarWidth: "none",
+          "&::-webkit-scrollbar": { display: "none" },
+          pb: 0.5,
         }}
       >
         {isLoading && total === 0 ? (
-          Array.from({ length: 3 }).map((_, idx) => <TestimonialSkeleton key={`test-skel-${idx}`} />)
-        ) : visibleReviews.length > 0 ? (
-          visibleReviews.map((review, i) => (
+          Array.from({ length: 3 }).map((_, idx) => (
             <Box
-              key={`${review.id}-${startIndex}-${i}`}
+              key={`test-skel-${idx}`}
               sx={{
+                flex: { xs: "0 0 100%", sm: "0 0 calc((100% - 20px) / 2)", md: "0 0 calc((100% - 40px) / 3)" },
+                scrollSnapAlign: "start",
+              }}
+            >
+              <TestimonialSkeleton />
+            </Box>
+          ))
+        ) : reviewList.length > 0 ? (
+          reviewList.map((review) => (
+            <Box
+              key={review.id}
+              sx={{
+                flex: { xs: "0 0 100%", sm: "0 0 calc((100% - 20px) / 2)", md: "0 0 calc((100% - 40px) / 3)" },
+                scrollSnapAlign: "start",
                 bgcolor: tokens.bgPanel,
                 borderRadius: "20px",
                 border: "none",
@@ -313,11 +363,11 @@ export function TestimonialsSection() {
         ) : (
           <Box
             sx={{
-              gridColumn: "1 / -1",
+              width: "100%",
               py: 6,
               textAlign: "center",
               bgcolor: tokens.bgPanel,
-              borderRadius: "16px",
+              borderRadius: `${tokens.radiusLg}px`,
               border: `1px dashed ${tokens.borderDefault}`,
             }}
           >

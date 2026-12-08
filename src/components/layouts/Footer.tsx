@@ -37,7 +37,7 @@ export function Footer() {
         bgcolor: tokens.bgDark,
         color: tokens.textWhite,
         pt: { xs: 8, md: 10 },
-        pb: 4,
+        pb: { xs: "calc(96px + env(safe-area-inset-bottom))", md: 4 },
         borderTopLeftRadius: { xs: 24, md: 36 },
         borderTopRightRadius: { xs: 24, md: 36 },
         borderTop: tokens.borderLineDarkSubtle,

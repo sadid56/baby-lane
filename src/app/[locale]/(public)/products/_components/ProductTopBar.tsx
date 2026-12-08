@@ -51,9 +51,9 @@ const mobileFilterSlotSx = {
 
 const mobileFilterBtnSx = {
   whiteSpace: "nowrap",
-  px: 1.5,
+  px: { xs: 1.5, sm: 1.75 },
   py: 0.65,
-  minHeight: 36,
+  minHeight: { xs: 42, md: 36 },
   fontSize: "0.8125rem",
 };
 
@@ -63,9 +63,9 @@ const searchWrapperSx = {
   height: 42,
   bgcolor: "#F8FAFC",
   borderRadius: "999px",
-  px: 2,
-  width: { xs: "100%", md: "auto" },
-  flex: { md: 1 },
+  px: { xs: 1.5, sm: 2 },
+  flex: 1,
+  minWidth: 0,
   maxWidth: { md: 420, lg: 480 },
   order: { xs: 1, md: 2 },
   border: tokens.borderLine,

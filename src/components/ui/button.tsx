@@ -130,13 +130,13 @@ export const Button: React.FC<ButtonProps> = ({
       case "outlined":
       case "outline":
         return {
-          bgcolor: "transparent",
+          bgcolor: tokens.bgPanel,
           color: color === "error" ? tokens.danger : tokens.textPrimary,
-          border: `1px solid ${color === "error" ? tokens.dangerBorder : tokens.borderDefault}`,
+          border: `1px solid ${color === "error" ? tokens.dangerBorder : tokens.borderElevated}`,
           fontWeight: 600,
           "&:hover": {
             bgcolor: color === "error" ? tokens.dangerSubtle : tokens.bgSubtle,
-            borderColor: color === "error" ? tokens.dangerBorder : tokens.borderDefault,
+            borderColor: color === "error" ? tokens.danger : tokens.borderHover,
             color: color === "error" ? tokens.danger : tokens.primary,
             outline: "none",
             boxShadow: "none",
